@@ -1,0 +1,25 @@
+#![enable(implicit_some)]
+// Written by tools/gen-lights.py: edit that, not this.
+(
+    format_version: 4,
+    lights: {
+        // General illumination: a warm incandescent bulb, shadowless, as a
+        // table's hundred lamps must be (Neopin's docs/notes/lighting.md).
+        "bulb_warm": (purpose: "Bulb", light_color: (r: 1.00, g: 0.78, b: 0.52), energy: 0.8, range_mm: 210.0),
+        // Flashers: bright and far, and casting, the only lamps that do.
+        "flasher_white": (purpose: "Flasher", light_color: (r: 1.00, g: 1.00, b: 1.00), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        "flasher_red": (purpose: "Flasher", light_color: (r: 1.00, g: 0.03, b: 0.02), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        "flasher_amber": (purpose: "Flasher", light_color: (r: 1.00, g: 0.50, b: 0.25), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        "flasher_yellow": (purpose: "Flasher", light_color: (r: 1.00, g: 0.90, b: 0.25), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        "flasher_green": (purpose: "Flasher", light_color: (r: 0.25, g: 1.00, b: 0.25), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        "flasher_blue": (purpose: "Flasher", light_color: (r: 0.00, g: 0.07, b: 1.00), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        "flasher_purple": (purpose: "Flasher", light_color: (r: 0.82, g: 0.15, b: 1.00), energy: 4.0, range_mm: 700.0, shadow: (kind: "Dynamic")),
+        // Inserts: a short reach keeps a lit insert off its neighbours.
+        "insert_white": (purpose: "Insert", light_color: (r: 1.00, g: 1.00, b: 1.00), range_mm: 90.0),
+        "insert_red": (purpose: "Insert", light_color: (r: 1.00, g: 0.15, b: 0.07), range_mm: 90.0),
+        "insert_amber": (purpose: "Insert", light_color: (r: 1.00, g: 0.50, b: 0.25), range_mm: 90.0),
+        "insert_yellow": (purpose: "Insert", light_color: (r: 1.00, g: 0.90, b: 0.25), range_mm: 90.0),
+        "insert_green": (purpose: "Insert", light_color: (r: 0.25, g: 1.00, b: 0.25), range_mm: 90.0),
+        "insert_blue": (purpose: "Insert", light_color: (r: 0.12, g: 0.50, b: 1.00), range_mm: 90.0),
+    },
+)

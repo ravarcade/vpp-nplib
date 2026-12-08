@@ -222,6 +222,68 @@ def blend_order(obj):
     mesh.update()
 
 
+def simplify(points, tolerance):
+    """Ramer-Douglas-Peucker on an open run of points."""
+    if len(points) < 3:
+        return points
+    (ax, ay), (bx, by) = points[0], points[-1]
+    dx, dy = bx - ax, by - ay
+    length = math.hypot(dx, dy) or 1e-9
+    far, index = 0.0, 0
+    for i, (px, py) in enumerate(points[1:-1], 1):
+        d = abs(dy * px - dx * py + bx * ay - by * ax) / length
+        if d > far:
+            far, index = d, i
+    if far <= tolerance:
+        return [points[0], points[-1]]
+    return simplify(points[:index + 1], tolerance)[:-1] + simplify(points[index:], tolerance)
+
+
+def outline(obj, role, tolerance_mm=0.1):
+    """The outline of the top of what `role` wears, in Neopin's frame (y
+    mirrored, as the export mirrors it), mm: an insert's lens, which is the
+    hole Neopin cuts for it. The loop round the most area, simplified."""
+    names = [s.material.name if s.material else "" for s in obj.material_slots]
+    if role not in names:
+        sys.exit("%s: outline_of %r is none of its roles %s" % (obj.name, role, names))
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.normal_update()
+    mine = [f for f in bm.faces if names[f.material_index] == role]
+    top = max(v.co.z for f in mine for v in f.verts)
+    faces = {f for f in mine if f.normal.z > 0.5 and all(v.co.z > top - 0.0005 for v in f.verts)}
+    edges = [e for e in {e for f in faces for e in f.edges} if sum(1 for f in e.link_faces if f in faces) == 1]
+    nexts = {}
+    for e in edges:
+        a, b = e.verts
+        nexts.setdefault(a, []).append(b)
+        nexts.setdefault(b, []).append(a)
+    loops, seen = [], set()
+    for start in nexts:
+        if start in seen:
+            continue
+        loop, prev, cur = [start], None, start
+        seen.add(start)
+        while True:
+            step = [v for v in nexts[cur] if v is not prev]
+            if not step or step[0] is start or step[0] in seen:
+                break
+            prev, cur = cur, step[0]
+            seen.add(cur)
+            loop.append(cur)
+        loops.append([(v.co.x * 1000.0, -v.co.y * 1000.0) for v in loop])
+    bm.free()
+
+    def area(pts):
+        return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))) / 2.0
+
+    best = max(loops, key=area)
+    # Closed: split at the point farthest from the first, simplify each half.
+    far = max(range(len(best)), key=lambda i: math.dist(best[0], best[i]))
+    run = simplify(best[:far + 1], tolerance_mm)[:-1] + simplify(best[far:] + best[:1], tolerance_mm)[:-1]
+    return [[round(x, 3), round(y, 3)] for x, y in run]
+
+
 def convert(part):
     src = bpy.data.objects.get(part["object"])
     if src is None:
@@ -235,6 +297,7 @@ def convert(part):
     worn = [s.material.name if s.material else None for s in obj.material_slots]
     roles(obj, part.get("slots", {}))
     lo, hi, rise = place(obj, part)
+    lens = outline(obj, part["outline_of"]) if "outline_of" in part else None
 
     before = triangles(obj)
     # The smallest that applies: the part's own, its kind's, the profile's.
@@ -268,6 +331,7 @@ def convert(part):
         "upstream_materials": worn,
         "materials": [s.material.name if s.material else None for s in obj.material_slots],
         "files": written,
+        **({"outline_mm": lens} if lens else {}),
     }
 
 

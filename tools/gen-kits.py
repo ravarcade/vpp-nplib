@@ -10,6 +10,7 @@ measurements are tools/parts.toml's `params`, which is also what the element
 is given, so a kit draws its model unscaled.
 """
 
+import json
 import os
 import tomllib
 
@@ -18,6 +19,9 @@ OUT = os.path.join(ROOT, "library", "vpp", "kits.ron")
 
 with open(os.path.join(ROOT, "tools", "parts.toml"), "rb") as f:
     PARTS = {p["name"]: p for p in tomllib.load(f)["part"]}
+#: Each insert's lens outline, Neopin's frame, mm: written by tools/convert.py.
+with open(os.path.join(ROOT, "tools", "outlines.json"), encoding="utf-8") as f:
+    OUTLINES = json.load(f)
 
 #: Plastic posts: a clear body with its steel screw. (part, comment)
 PLASTIC_POSTS = [
@@ -188,6 +192,32 @@ KICKERS = [
 ]
 #: The rim of a kicker's hole, as Neopin's base kicker cuts it.
 KICKER_EDGE = "[(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]"
+
+#: Bulbs: (kit, comment, part, glass material, light's height mm: the middle
+#: of its glass's round top, over where it meets its socket).
+BULBS = [
+    ("bulb_44", "A #44 bulb, clear, standing out of its socket.", "bulb_44", "bulb_clear", 6.3),
+    ("bulb_44_sleeved", "A #44 bulb in a red sleeve.", "bulb_44_sleeved", "bulb_clear", 6.3),
+    ("bulb_555", "A #555 wedge bulb, clear.", "bulb_555", "bulb_clear", 6.3),
+    ("bulb_89", "A #89 bulb, clear, large.", "bulb_89", "bulb_clear", 7.8),
+    ("bulb_906", "A #906 wedge bulb, clear, tall.", "bulb_906", "bulb_clear", 12.9),
+    ("bulb_flat_head", "A flat-headed bulb, frosted.", "bulb_flat_head", "bulb_frost", 6.7),
+]
+#: Flashers: (kit, comment, slots {slot: (part, role, material or None for
+#: the dome's colour)}, light's height mm).
+FLASHERS = [
+    ("flasher", "A flasher dome on its tabs", {"flasher": ("flasher", None, None)}, 10.0),
+    ("flasher_dome", "A low flasher dome on its tabs", {"flasher": ("flasher_dome", None, None)}, 6.0),
+    ("flasher_octo", "An octagonal flasher dome on its tabs", {"flasher": ("flasher_octo", None, None)}, 10.0),
+    ("flasher_globe", "A flasher globe, its foot set into the playfield",
+     {"flasher": ("flasher_globe", None, None), "foot": ("flasher_globe_foot", None, None)}, 15.0),
+    ("flasher_lockable", "A flasher dome locked onto its base",
+     {"flasher": ("flasher_lockable", None, None), "flange": ("flasher_lockable_base", "flange", None),
+      "socket": ("flasher_lockable_base", "socket", "plastic_black")}, 7.0),
+]
+FLASHER_KIT_COLOURS = ["red", "amber", "yellow", "green", "blue", "purple", "white"]
+#: Inserts: every one in clear white, and the 1" circle in every colour.
+INSERT_KIT_COLOURS = ["red", "amber", "yellow", "green", "blue"]
 
 #: How a standing target's face moves when hit, as Neopin's base leaf target.
 LEAF_TRAVEL_MM = 3.0
@@ -381,6 +411,59 @@ def kicker(name, comment, radius_mm, turn, slots):
     return wrap(name, comment, "Kicker", element("kicker", item, visual))
 
 
+def bulb(name, comment, part, glass, height):
+    # The roles a bulb really wears, by the models the converter wrote: one
+    # material is one model under the part's own name, and it is the glass.
+    def made(stem):
+        return os.path.exists(os.path.join(ROOT, "library", "vpp", "assets", stem + ".npmesh"))
+
+    looks = {"bulb": (glass, "Emission"), "mount": ("steel", None), "sleeve": ("bulb_sleeve_red", "Emission")}
+    slots = [slot(role, "%s_%s" % (part, role), mat, bind) for role, (mat, bind) in looks.items()
+             if made("%s_%s" % (part, role))]
+    if not slots:
+        slots = [slot("bulb", part, glass, "Emission")]
+    return wrap(name, comment, "Light", element("bulb", [
+        '                        kind: "Light",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        offset_mm: (x: 0.0, y: 0.0, z: %s)," % height,
+        '                        style: "bulb_warm",',
+    ], slots))
+
+
+def flasher(name, comment, slots, height, colour):
+    visual = []
+    for key, (part, role, material) in slots.items():
+        visual.append(slot(key, model(part, role) if role else part, material or "flasher_" + colour,
+                           None if material else "Emission"))
+    return wrap(name, comment, "Light", element("flasher", [
+        '                        kind: "Light",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        offset_mm: (x: 0.0, y: 0.0, z: %s)," % height,
+        '                        style: "flasher_%s",' % colour,
+    ], visual))
+
+
+def insert(name, comment, part, colour):
+    points = OUTLINES[part]
+    xs = [x for x, _ in points]
+    if part.startswith("insert_circle"):
+        shape = "                        lens_diameter_mm: %s," % round(max(xs) - min(xs), 2)
+    else:
+        shape = ('                        shape: (kind: "Polygon", points: [%s]),'
+                 % ", ".join("(at: (x: %s, y: %s))" % (x, y) for x, y in points))
+    return wrap(name, comment, "Insert", element("insert", [
+        '                        kind: "Insert",',
+        "                        center: (x: 0.0, y: 0.0),",
+        shape,
+        "                        offset_mm: (x: 0.0, y: 0.0, z: 1.0),",
+        '                        style: "insert_%s",' % colour,
+        # The model brings the hole's walls: the cut's rim runs straight down
+        # the outline and encloses nothing, so it draws no wall of its own.
+        "                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -1.0))]),",
+    ], [slot("lens", model(part, "lens"), "insert_" + colour, "Emission"),
+        slot("well", model(part, "well"), "insert_well")]))
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -418,6 +501,19 @@ def main():
         kits.append(standing_target(*row))
     for row in KICKERS:
         kits.append(kicker(*row))
+    for row in BULBS:
+        kits.append(bulb(*row))
+    for name, comment, slots, height in FLASHERS:
+        for colour in FLASHER_KIT_COLOURS:
+            kits.append(flasher("%s_%s" % (name, colour), "%s, %s." % (comment, colour), slots, height, colour))
+    for part in sorted(OUTLINES):
+        # Upstream's own name, its typos mended: "Starbust", "Lightn ing".
+        words = (PARTS[part]["object"].replace("Insert - ", "").replace(" - High Poly", "")
+                 .replace(" - High poly", "").replace("Starbust", "Starburst").replace("Lightn ing", "Lightning"))
+        kits.append(insert(part, "An insert: %s, clear white." % words, part, "white"))
+    for colour in INSERT_KIT_COLOURS:
+        kits.append(insert("insert_circle_starburst_1_" + colour, 'An insert: a 1" starburst circle, %s.' % colour,
+                           "insert_circle_starburst_1", colour))
 
     text = (
         "#![enable(implicit_some)]\n"

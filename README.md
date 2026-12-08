@@ -7,6 +7,7 @@ converted into a Neopin library, and the tables that show them.
 ```
 library/vpp/   the library: kits, materials, meshes; CC BY-SA 4.0
 tables/demo/   a table built from it
+tables/lamps/  its bulbs, flashers and inserts, lit
 tools/         the converter and helpers
 upstream/      the source .blend files (not committed: tools/fetch-upstream.ps1)
 ```
@@ -46,14 +47,17 @@ holds, for finding an object's name and materials.
 Materials are not converted: `library/vpp/materials.ron` is written by
 `python tools/gen-materials.py` from a palette of upstream's own numbers,
 which `tools/blender/materials.py` reads out of a .blend. The kits are
-written by `python tools/gen-kits.py`, and `project.ron` by the converter.
+written by `python tools/gen-kits.py`, the lamp styles by
+`python tools/gen-lights.py`, and `project.ron` by the converter, which also
+keeps each insert's lens outline in `tools/outlines.json` for the kits.
 
 `tools/blender/reference.py` renders upstream parts in Cycles, to hold a
 Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
 --shot-camera 2`; the demo's cameras 2 and 3 look at the posts, 4 and 5 at the
 bumpers, 6 and 7 at the gates and spinners,
 8 and 9 at the targets,
-10 and 11 at the kickers and scoops). Spacing 0 stands the parts together, as one assembly.
+10 and 11 at the kickers and scoops; `tables/lamps` 2 and 3 at the bulbs and
+flashers and the inserts, and `--lamps 1` lights them). Spacing 0 stands the parts together, as one assembly.
 
 ## Two builds
 

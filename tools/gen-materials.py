@@ -91,6 +91,19 @@ KICKER = {
     "wood_cut": ("The playfield's wood where a hole is cut through it.", (0.3, 0.17, 0.07), 0.8),
 }
 
+#: Lamps' glass, lit by their own light: every one casts no shadow (a table
+#: carries a hundred) and names the diffuser it is, as Neopin's lamps do.
+#: Upstream's colour groups, linear: Flasher - Colors and Insert - Colors.
+FLASHER_COLOURS = {
+    "white": (0.9, 0.9, 0.9), "red": (0.9, 0.03, 0.019), "amber": (1.0, 0.503, 0.25),
+    "yellow": (0.8, 0.72, 0.202), "green": (0.25, 1.0, 0.25), "blue": (0.0, 0.062, 0.85),
+    "purple": (0.653, 0.121, 0.8),
+}
+INSERT_COLOURS = {
+    "white": (0.9, 0.9, 0.9), "red": (1.0, 0.153, 0.07), "amber": (1.0, 0.503, 0.25),
+    "yellow": (1.0, 0.9, 0.25), "green": (0.25, 1.0, 0.25), "blue": (0.125, 0.5, 1.0),
+}
+
 #: Rubbers: (comment, linear colour, roughness).
 RUBBERS = {
     "rubber_black": ("Black rubber.", (0.0093, 0.0092, 0.009), 0.6),
@@ -189,6 +202,27 @@ def main():
     out.append("        // --- kickers " + "-" * 59)
     for name, (comment, lin, rough) in KICKER.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))
+    out.append("        // --- lamps: bulbs, flashers, inserts " + "-" * 35)
+    lamp = [("casts_shadow", "false"), ("shadow_from_back", "false")]
+    out.append(entry("bulb_clear", "A bulb's clear glass.", [
+        ("albedo", rgba((0.95, 0.95, 0.95), 0.25)), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.05"),
+        ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
+    out.append(entry("bulb_frost", "A bulb's frosted glass, seen at rather than through.", [
+        ("albedo", rgba((0.8, 0.8, 0.8))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.45"),
+        *lamp, ("diffuser", '"Matte"')]))
+    out.append(entry("bulb_sleeve_red", "A red sleeve over a bulb.", [
+        ("albedo", rgba((0.8, 0.02, 0.02), 0.6)), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.1"),
+        ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
+    for colour, lin in FLASHER_COLOURS.items():
+        out.append(entry("flasher_" + colour, "A flasher's %s dome." % colour, [
+            ("albedo", rgba(lin, 0.7)), *backlight(0.6), ("metallic", "0.0"), ("roughness", "0.15"),
+            ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
+    for colour, lin in INSERT_COLOURS.items():
+        out.append(entry("insert_" + colour, "An insert's %s lens." % colour, [
+            ("albedo", rgba(lin, 0.55)), *backlight(0.7), ("metallic", "0.0"), ("roughness", "0.18"),
+            ("transparency", '"Blend"'), *lamp, ("diffuser", '"Patterned"')]))
+    out.append(entry("insert_well", "The well under an insert's lens: its reflector, seen through the lens.", [
+        ("albedo", rgba((0.6, 0.6, 0.6))), ("metallic", "0.0"), ("roughness", "0.5"), *lamp]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

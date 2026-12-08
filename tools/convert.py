@@ -100,6 +100,8 @@ def main():
             f.write(json.dumps(row) + "\n")
 
     write_project(parts, profile, library)
+    if profile["library"] == MAIN:
+        keep_outlines(report, os.path.join(ROOT, "tools", "outlines.json"))
     if profile["library"] != MAIN:
         # A second build is the same library at another budget: everything
         # that is not a model is the main one's, by the same names.
@@ -112,7 +114,24 @@ def main():
 #: The library the documents are written into; other profiles copy them.
 MAIN = "vpp"
 #: What a second build takes from the main one unchanged.
-SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron", "physics.ron")
+SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron", "physics.ron", "lights.ron")
+
+
+def keep_outlines(report, path):
+    """Each converted part's lens outline (outline_of) into tools/outlines.json,
+    which gen-kits reads; a narrowed run keeps the others'."""
+    known = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            known = json.load(f)
+    with open(report, encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            if "outline_mm" in row:
+                known[row["name"]] = row["outline_mm"]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(dict(sorted(known.items())), f, indent=1)
+        f.write("\n")
 
 
 def write_project(parts, profile, library):

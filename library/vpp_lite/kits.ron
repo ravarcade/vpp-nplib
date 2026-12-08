@@ -652,5 +652,329 @@
                 ),
             },
         ),
+        // A bumper under a clear red 3" cap, on a red skirt.
+        "bumper_red": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_red", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear amber 3" cap.
+        "bumper_amber": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_amber", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear yellow 3" cap.
+        "bumper_yellow": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_yellow", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear green 3" cap.
+        "bumper_green": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_green", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear blue 3" cap.
+        "bumper_blue": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_blue", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear clear 3" cap.
+        "bumper_clear": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a sharp-edged clear 3" cap.
+        "bumper_sharp": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_sharp_3in", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a red cap ringed with circles.
+        "bumper_circled": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_circled", material: "bumper_cap_red", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a red daisy cap with a white dome.
+        "bumper_daisy": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_daisy_cap", material: "bumper_red", bind: (effect: "Emission")),
+                        "dome": (mesh: "bumper_cap_daisy_dome", material: "bumper_white", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a red daisy cap, its petals sloped.
+        "bumper_daisy_inclined": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_daisy_inclined_cap", material: "bumper_red", bind: (effect: "Emission")),
+                        "dome": (mesh: "bumper_cap_daisy_inclined_dome", material: "bumper_white", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a black-rimmed white cap.
+        "bumper_deco": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_deco_cap", material: "bumper_black", bind: (effect: "Emission")),
+                        "dome": (mesh: "bumper_cap_deco_dome", material: "bumper_white", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a black-rimmed white cap, sloped.
+        "bumper_deco_inclined": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_deco_inclined_cap", material: "bumper_black", bind: (effect: "Emission")),
+                        "dome": (mesh: "bumper_cap_deco_inclined_dome", material: "bumper_white", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a white cap.
+        "bumper_white": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_white", material: "bumper_white", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A Gottlieb-style bumper: a wide body under a stippled clear cap.
+        "bumper_gottlieb": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 30.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_gottlieb", material: "bumper_body"),
+                        "base": (mesh: "bumper_base_gottlieb", material: "bumper_body"),
+                        "cap": (mesh: "bumper_cap_gottlieb", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
     },
 )

@@ -87,6 +87,28 @@ COLOURLESS_ALPHA = 0.2
 CLEAR_ROUGHNESS = 0.1
 
 
+#: A bumper's own: (comment, linear colour, roughness, alpha, backlight).
+#: **None of them casts a shadow.** The bumper's light stands among its parts,
+#: and a light that sees the closest thing round it draws body, ring and cap as
+#: one shadow over half the table (Neopin's base bumper says the same).
+#: Upstream's bumper plastics: red 0.2809/0.01/0.0068, white 0.9 letting light
+#: through; caps take the clear colours above.
+BUMPER = {
+    "bumper_body": ("A bumper's body, the white column under the cap.", (0.6, 0.6, 0.6), 0.3, 1.0, None),
+    "bumper_red": ("A bumper's red plastic: the skirt, a daisy cap's petals.",
+                   (0.2809, 0.01, 0.0068), 0.14, 1.0, None),
+    "bumper_white": ("A bumper's white plastic: a skirt, a cap's dome, lit from inside.",
+                     (0.8, 0.8, 0.8), 0.2, 1.0, 0.6),
+    "bumper_black": ("A bumper's black glossy plastic: a deco cap's rim.", (0.01, 0.01, 0.01), 0.14, 1.0, None),
+    "bumper_ring": ("A bumper's ring: steel, and the part seen moving.", (0.56, 0.57, 0.58), 0.25, 1.0, None),
+}
+#: The clear caps' colours, of CLEAR_COLOURS, and how much they cover: more than
+#: a post's, a cap is thick moulding with its lamp behind it.
+CAP_COLOURS = ["clear", "red", "amber", "yellow", "green", "blue"]
+CAP_ALPHA = 0.6
+CAP_COLOURLESS_ALPHA = 0.3
+
+
 def srgb(c):
     c = max(0.0, min(1.0, c))
     return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
@@ -95,6 +117,12 @@ def srgb(c):
 def rgba(lin, a=1.0):
     r, g, b = (srgb(x) for x in lin)
     return "(r: %.3f, g: %.3f, b: %.3f, a: %.2f)" % (r, g, b, a)
+
+
+def backlight(amount):
+    """Light from behind let through, as Neopin's base bumper cap has it."""
+    return [("backlight", "(r: %.2f, g: %.2f, b: %.2f)" % (amount, amount, amount)),
+            ("backlight_scatter", "0.6"), ("backlight_clear", "0.3"), ("backlight_sharpness", "12.0")]
 
 
 def entry(name, comment, fields):
@@ -119,6 +147,20 @@ def main():
         out.append(entry("clear_" + colour, comment, [
             ("albedo", rgba(lin, COLOURLESS_ALPHA if colour == "clear" else CLEAR_ALPHA)), ("metallic", "0.0"),
             ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"')]))
+    out.append("        // --- bumpers: no shadow, see BUMPER " + "-" * 36)
+    for name, (comment, lin, rough, alpha, back) in BUMPER.items():
+        fields = [("albedo", rgba(lin, alpha)), ("metallic", "%.2f" % (METALLIC if name == "bumper_ring" else 0.0)),
+                  ("roughness", "%.2f" % rough)]
+        if back:
+            fields += backlight(back)
+        fields.append(("casts_shadow", "false"))
+        out.append(entry(name, comment, fields))
+    for colour in CAP_COLOURS:
+        comment = "A clear %s bumper cap, lit from inside." % colour if colour != "clear" else             "A clear bumper cap, lit from inside."
+        out.append(entry("bumper_cap_" + colour, comment, [
+            ("albedo", rgba(CLEAR_COLOURS[colour], CAP_COLOURLESS_ALPHA if colour == "clear" else CAP_ALPHA)),
+            ("metallic", "0.0"), ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"'),
+            *backlight(0.6), ("casts_shadow", "false")]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

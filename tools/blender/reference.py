@@ -3,7 +3,9 @@
     blender -b --disable-autoexec <file.blend> --python tools/blender/reference.py -- \\
         <out.png> <spacing mm> <object> [<object> ...]
 
-The named objects are lined up along X, `spacing` apart, standing on a flat
+Spacing 0 stands them on one axis, at the heights they have in the file: one
+assembly (a bumper's base, ring, skirt and cap). Otherwise the named objects are lined up along X,
+`spacing` apart, standing on a flat
 wooden-brown floor, lit by a soft sky and one sun, and seen from in front and
 above — roughly the angle a player has. Cycles, few samples, denoised: a
 reference for shape and material, not a beauty shot. Nothing is saved.
@@ -23,15 +25,27 @@ for obj in list(scene.objects):
     if obj not in keep:
         obj.hide_render = True
 
-for i, obj in enumerate(keep):
-    obj.hide_render = False
-    corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
-    lo = Vector([min(c[k] for c in corners) for k in range(3)])
-    hi = Vector([max(c[k] for c in corners) for k in range(3)])
-    obj.parent = None
-    obj.location += Vector((i * spacing - (lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
+if spacing > 0.0:
+    for i, obj in enumerate(keep):
+        obj.hide_render = False
+        corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+        lo = Vector([min(c[k] for c in corners) for k in range(3)])
+        hi = Vector([max(c[k] for c in corners) for k in range(3)])
+        obj.parent = None
+        obj.location += Vector((i * spacing - (lo.x + hi.x) / 2, -(lo.y + hi.y) / 2, -lo.z))
+    width = (len(keep) - 1) * spacing
+else:
+    # Spacing 0: one assembly. Every object's own axis goes to the middle and
+    # upstream's own z = 0 stays the floor, so parts lying apart in the file
+    # stand together as they would on a playfield.
+    for obj in keep:
+        obj.hide_render = False
+        obj.parent = None
+        m = obj.matrix_world.copy()
+        m.translation.x, m.translation.y = 0.0, 0.0
+        obj.matrix_world = m
+    spacing, width = 0.1, 0.0
 
-width = (len(keep) - 1) * spacing
 floor_mesh = bpy.data.meshes.new("vpp floor")
 floor_mesh.from_pydata([(-1, -1, 0), (1, -1, 0), (1, 1, 0), (-1, 1, 0)], [], [(0, 1, 2, 3)])
 floor = bpy.data.objects.new("vpp floor", floor_mesh)

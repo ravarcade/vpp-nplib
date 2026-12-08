@@ -23,5 +23,19 @@
             target: (x: 150.0, y: 150.0, z: 10.0),
             fov_deg: 40.0,
         ),
+        // The bumpers below the posts.
+        (
+            name: "bumpers",
+            eye: (x: 260.0, y: 880.0, z: 300.0),
+            target: (x: 260.0, y: 545.0, z: 20.0),
+            fov_deg: 40.0,
+        ),
+        // The first bumper close up: cap, ring and skirt.
+        (
+            name: "bumper",
+            eye: (x: 70.0, y: 560.0, z: 110.0),
+            target: (x: 70.0, y: 450.0, z: 25.0),
+            fov_deg: 40.0,
+        ),
     ],
 )

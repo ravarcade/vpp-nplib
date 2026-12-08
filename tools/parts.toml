@@ -14,6 +14,8 @@
 #   origin    base (default): the middle of the footprint, on the lowest point
 #             top:            the same, on the highest point
 #             object:         upstream's own origin
+#             axis:           upstream's own axis, at upstream's z = 0 (the
+#                             parts of one assembly keep their heights)
 #   offset_mm moved by this much after the origin, in Blender's axes (+Y away)
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
@@ -35,13 +37,13 @@ library = "vpp"
 name = "vpp"
 tris = 10000
 # A table may stand 50 posts: one is worth a few thousand triangles, not ten.
-kinds = { Post = 4000 }
+kinds = { Post = 4000, Bumper = 10000 }
 
 [profile.lite]
 library = "vpp_lite"
 name = "vpp lite"
 tris = 2000
-kinds = { Post = 1000 }
+kinds = { Post = 1000, Bumper = 2000 }
 
 # --- posts: plastic, a clear body and its screw ------------------------------
 
@@ -286,3 +288,134 @@ object = 'Post - Metal - 1" - Wood Screw'
 kind = "Post"
 params = { radius_mm = 4.05 }
 slots = { "Metal - Steel with AO dirt" = "body" }
+
+# --- bumpers: body, skirt, ring and cap, standing as upstream assembles them --
+#
+# Every part keeps its height on the bumper's axis (origin axis): the skirt
+# lies 5 mm up, the ring hangs under the cap, the caps sit on their bodies.
+# body_radius_mm is the column where a ball's centre passes it, 13.5 mm up.
+
+[[part]]
+name = "bumper_body"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Base"
+origin = "axis"
+kind = "Bumper"
+slot = "body"
+params = { body_radius_mm = 16, height_mm = 37 }
+
+[[part]]
+name = "bumper_body_classic"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Base - Williams/Bally"
+origin = "axis"
+kind = "Bumper"
+slot = "body"
+params = { body_radius_mm = 16, height_mm = 37.5 }
+
+[[part]]
+name = "bumper_body_gottlieb"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Base - Gottlieb body simplified"
+origin = "axis"
+kind = "Bumper"
+slot = "body"
+params = { body_radius_mm = 16, height_mm = 37.5 }
+
+[[part]]
+name = "bumper_base_gottlieb"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Base - Gottlieb base"
+origin = "axis"
+kind = "Bumper"
+slot = "base"
+
+[[part]]
+name = "bumper_skirt"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Socket"
+origin = "axis"
+kind = "Bumper"
+slot = "skirt"
+params = { skirt_radius_mm = 30 }
+
+[[part]]
+name = "bumper_ring"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Ring"
+origin = "axis"
+kind = "Bumper"
+slot = "ring"
+params = { ring_radius_mm = 30 }
+
+[[part]]
+name = "bumper_cap_3in"
+blend = "Bumpers/Bumpers.blend"
+object = 'Bumper Cap - Clear 3"'
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_sharp_3in"
+blend = "Bumpers/Bumpers.blend"
+object = 'Bumper Cap - Sharp & Clear 3"'
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_circled"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Data East Circled"
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_gottlieb"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Gottlieb Stipple"
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_white"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - White"
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_daisy"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Daisey round"
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Plastic Red" = "cap", "Bumper - Plastic White" = "dome" }
+
+[[part]]
+name = "bumper_cap_daisy_inclined"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Daisey inclined"
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Plastic Red" = "cap", "Bumper - Plastic White" = "dome" }
+
+[[part]]
+name = "bumper_cap_deco"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Deco round"
+origin = "axis"
+kind = "Bumper"
+slots = { "Plastic - Black Glossy" = "cap", "Bumper - Plastic White" = "dome" }
+
+[[part]]
+name = "bumper_cap_deco_inclined"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Deco inclined"
+origin = "axis"
+kind = "Bumper"
+slots = { "Plastic - Black Glossy" = "cap", "Bumper - Plastic White" = "dome" }

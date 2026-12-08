@@ -71,6 +71,45 @@ RUBBER_POSTS = [
 ]
 
 
+#: Bumpers: the body each era's caps sit on, and the kits. A kit's slots are
+#: (slot, part, role, material); the element takes the body's measurements and
+#: the skirt's and ring's radii. (kit, comment, body part, slots)
+RING_DROP_MM = 18.0
+MODERN = [("skirt", "bumper_skirt", None, "bumper_red"), ("ring", "bumper_ring", None, "bumper_ring")]
+WHITE_SKIRT = [("skirt", "bumper_skirt", None, "bumper_white"), ("ring", "bumper_ring", None, "bumper_ring")]
+BUMPERS = [
+    ("bumper_red", 'A bumper under a clear red 3" cap, on a red skirt.', "bumper_body",
+     MODERN + [("cap", "bumper_cap_3in", None, "bumper_cap_red")]),
+    *[("bumper_" + c, 'A bumper under a clear %s 3" cap.' % c, "bumper_body",
+       WHITE_SKIRT + [("cap", "bumper_cap_3in", None, "bumper_cap_" + c)])
+      for c in ("amber", "yellow", "green", "blue", "clear")],
+    ("bumper_sharp", 'A bumper under a sharp-edged clear 3" cap.', "bumper_body",
+     WHITE_SKIRT + [("cap", "bumper_cap_sharp_3in", None, "bumper_cap_clear")]),
+    ("bumper_circled", "A bumper under a red cap ringed with circles.", "bumper_body",
+     MODERN + [("cap", "bumper_cap_circled", None, "bumper_cap_red")]),
+    ("bumper_daisy", "An older bumper under a red daisy cap with a white dome.", "bumper_body_classic",
+     MODERN + [("cap", "bumper_cap_daisy", "cap", "bumper_red"),
+               ("dome", "bumper_cap_daisy", "dome", "bumper_white")]),
+    ("bumper_daisy_inclined", "An older bumper under a red daisy cap, its petals sloped.", "bumper_body_classic",
+     MODERN + [("cap", "bumper_cap_daisy_inclined", "cap", "bumper_red"),
+               ("dome", "bumper_cap_daisy_inclined", "dome", "bumper_white")]),
+    ("bumper_deco", "An older bumper under a black-rimmed white cap.", "bumper_body_classic",
+     WHITE_SKIRT + [("cap", "bumper_cap_deco", "cap", "bumper_black"),
+                    ("dome", "bumper_cap_deco", "dome", "bumper_white")]),
+    ("bumper_deco_inclined", "An older bumper under a black-rimmed white cap, sloped.", "bumper_body_classic",
+     WHITE_SKIRT + [("cap", "bumper_cap_deco_inclined", "cap", "bumper_black"),
+                    ("dome", "bumper_cap_deco_inclined", "dome", "bumper_white")]),
+    ("bumper_white", "An older bumper under a white cap.", "bumper_body_classic",
+     WHITE_SKIRT + [("cap", "bumper_cap_white", None, "bumper_white")]),
+    # No skirt and no ring: the wide flange of the body is what a ball meets.
+    ("bumper_gottlieb", "A Gottlieb-style bumper: a wide body under a stippled clear cap.",
+     "bumper_body_gottlieb",
+     [("base", "bumper_base_gottlieb", None, "bumper_body"), ("cap", "bumper_cap_gottlieb", None, "bumper_cap_clear")]),
+]
+#: What moves and glows, as Neopin's base bumper binds it.
+BUMPER_BIND = {"skirt": "Tilt", "ring": "Stroke", "cap": "Emission", "dome": "Emission"}
+
+
 def model(part, role):
     """The asset a part's role is, as convert.py names it."""
     p = PARTS[part]
@@ -120,6 +159,41 @@ def kit(name, comment, part, slots, rubber=None, physics=None):
     return "\n".join(out)
 
 
+def bumper(name, comment, body, slots):
+    def p(part, key):
+        return float(PARTS[part]["params"][key])
+
+    item = [
+        '                        kind: "Bumper",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        body_radius_mm: %s," % p(body, "body_radius_mm"),
+        "                        skirt_radius_mm: %s," % p("bumper_skirt", "skirt_radius_mm"),
+        "                        ring_radius_mm: %s," % p("bumper_ring", "ring_radius_mm"),
+        "                        height_mm: %s," % p(body, "height_mm"),
+    ]
+    if any(slot == "ring" for slot, *_ in slots):
+        item.append("                        ring_drop_mm: %s," % RING_DROP_MM)
+    visual = ['                        "body": (mesh: "%s", material: "bumper_body"),' % body]
+    for slot, part, role, material in slots:
+        bind = ', bind: (effect: "%s")' % BUMPER_BIND[slot] if slot in BUMPER_BIND else ""
+        visual.append('                        "%s": (mesh: "%s", material: "%s"%s),'
+                      % (slot, model(part, role or slot), material, bind))
+    return "\n".join(["        // %s" % comment,
+                      '        "%s": (' % name,
+                      '            category: "Bumper",',
+                      "            elements: {",
+                      '                "bumper": (',
+                      "                    item: (",
+                      *item,
+                      "                    ),",
+                      "                    visual: {",
+                      *visual,
+                      "                    },",
+                      "                ),",
+                      "            },",
+                      "        ),"])
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -144,6 +218,9 @@ def main():
         kits.append(kit(name, comment, part, {
             "body": (model(part, "body"), "steel"),
             "rubber": (None, "rubber_white")}, rubber=(width, height), physics="rubber"))
+
+    for name, comment, body, slots in BUMPERS:
+        kits.append(bumper(name, comment, body, slots))
 
     text = (
         "#![enable(implicit_some)]\n"

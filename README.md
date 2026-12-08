@@ -50,7 +50,8 @@ written by `python tools/gen-kits.py`, and `project.ron` by the converter.
 
 `tools/blender/reference.py` renders upstream parts in Cycles, to hold a
 Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
---shot-camera 2`; the demo's second camera looks at its parts gallery).
+--shot-camera 2`; the demo's cameras 2 and 3 look at the posts, 4 and 5 at the
+bumpers). Spacing 0 stands the parts together, as one assembly.
 
 ## Two builds
 
@@ -58,11 +59,14 @@ Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
 names (`--profile lite`). A table takes it with one line,
 `(name: "vpp_lite", version: "0.1.0", alias: "vpp")`, and
 `python tools/lite-table.py tables/demo` makes such a copy in `build/tables/`,
-to hold one frame time against the other:
+to hold one GPU time against the other:
 
 ```powershell
 ./tools/np.ps1 player --table C:\work\vpp\build\tables\demo_lite --perf 600 --perf-size 3840x2160
 ```
+
+Read `render_gpu_ms_mean`, not the frame time: at 240 Hz the frame is held to
+4.17 ms by the display, whatever the scene costs.
 
 ## Licence
 

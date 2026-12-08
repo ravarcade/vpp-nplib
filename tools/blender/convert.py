@@ -139,6 +139,7 @@ def place(obj, part):
     """Bake rotation and scale into the mesh, then put the origin where the
     part asks, leaving the object at the world origin unrotated."""
     mw = obj.matrix_world
+    floor = mw.translation.z
     turn = Matrix.Rotation(math.radians(part.get("turn_deg", 0.0)), 4, "Z")
     origin_mode = part.get("origin", "base")
     # Rotation and scale into the mesh; the object's own location becomes the
@@ -158,8 +159,12 @@ def place(obj, part):
         at = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z))
     elif origin_mode == "object":
         at = Vector((0.0, 0.0, 0.0))
+    elif origin_mode == "axis":
+        # The object's own axis, at upstream's z = 0: parts of one assembly
+        # (a bumper's body, ring, skirt and cap) keep their heights.
+        at = Vector((0.0, 0.0, -floor))
     else:
-        sys.exit("%s: origin %r is none of base, top, object" % (part["name"], origin_mode))
+        sys.exit("%s: origin %r is none of base, top, object, axis" % (part["name"], origin_mode))
     offset = Vector(part.get("offset_mm", (0.0, 0.0, 0.0))) / 1000.0
     obj.data.transform(Matrix.Translation(offset - at))
     return lo - at + offset, hi - at + offset

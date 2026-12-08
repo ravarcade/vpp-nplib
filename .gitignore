@@ -1,0 +1,12 @@
+# The source library, cloned by tools/fetch-upstream.ps1. Its .blend files are
+# the input of the converter, never part of what this repository ships.
+/upstream/
+
+# The converter's intermediates, rebuilt from upstream on every run.
+/build/
+
+# Table-project editor cache; lives inside a table folder, never part of it.
+.np/
+
+# `np svg` output beside the table it draws.
+/tables/*.svg

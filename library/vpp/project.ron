@@ -1,0 +1,14 @@
+#![enable(implicit_some)]
+// Pinball parts for Neopin: the models of the pinball-parts Blender library,
+// converted by this repository's tools. CC BY-SA 4.0, as the models are — see
+// LICENSE.md and CREDITS.md beside this file, which travel in the package.
+(
+    format_version: 5,
+    name: "vpp",
+    author: "vpp",
+    version: "0.1.0",
+    min_player_version: "0.0.1",
+    layers: {},
+    assets: {},
+    libraries: [],
+)

@@ -239,6 +239,42 @@ def simplify(points, tolerance):
     return simplify(points[:index + 1], tolerance)[:-1] + simplify(points[index:], tolerance)
 
 
+def split_top(obj, spec):
+    """Part the top of what `spec["role"]` wears from the rest of it, which
+    becomes `spec["under"]`, turned inside out if `spec["flip"]`: an insert's
+    lens is a flat top the eye looks through and a moulded underside that
+    throws its lamp's light, and Neopin lets light through a surface only
+    from behind it (`backlight`), so the underside faces up, toward the eye,
+    with its lamp below it. Returns how deep the role reached, m."""
+    names = [s.material.name if s.material else "" for s in obj.material_slots]
+    role, under = spec["role"], spec["under"]
+    if role not in names:
+        sys.exit("%s: split_top %r is none of its roles %s" % (obj.name, role, names))
+    mat = bpy.data.materials.get(under) or bpy.data.materials.new(under)
+    obj.data.materials.append(mat)
+    under_index = len(obj.data.materials) - 1
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    bm.normal_update()
+    mine = [f for f in bm.faces if names[f.material_index] == role]
+    top = max(v.co.z for f in mine for v in f.verts)
+    floor = min(v.co.z for f in mine for v in f.verts)
+    rest = [f for f in mine if not (f.normal.z > 0.5 and all(v.co.z > top - 0.0005 for v in f.verts))]
+    for f in rest:
+        f.material_index = under_index
+    if spec.get("flip", False):
+        bmesh.ops.reverse_faces(bm, faces=rest)
+    bm.to_mesh(obj.data)
+    bm.free()
+    if obj.data.has_custom_normals:
+        # Custom normals do not turn with the faces: dropped, as the flip
+        # would otherwise light the underside from the wrong side.
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    obj.data.update()
+    return floor
+
+
 def outline(obj, role, tolerance_mm=0.1):
     """The outline of the top of what `role` wears, in Neopin's frame (y
     mirrored, as the export mirrors it), mm: an insert's lens, which is the
@@ -297,6 +333,7 @@ def convert(part):
     worn = [s.material.name if s.material else None for s in obj.material_slots]
     roles(obj, part.get("slots", {}))
     lo, hi, rise = place(obj, part)
+    floor = split_top(obj, part["split_top"]) if "split_top" in part else None
     lens = outline(obj, part["outline_of"]) if "outline_of" in part else None
 
     before = triangles(obj)
@@ -332,6 +369,7 @@ def convert(part):
         "materials": [s.material.name if s.material else None for s in obj.material_slots],
         "files": written,
         **({"outline_mm": lens} if lens else {}),
+        **({"floor_mm": round(floor * 1000.0, 2)} if floor is not None else {}),
     }
 
 

@@ -23,5 +23,19 @@
             target: (x: 240.0, y: 420.0, z: 0.0),
             fov_deg: 50.0,
         ),
+        // The round inserts close up, lit.
+        (
+            name: "insert close",
+            eye: (x: 230.0, y: 330.0, z: 110.0),
+            target: (x: 230.0, y: 260.0, z: 0.0),
+            fov_deg: 40.0,
+        ),
+        // The arrows close up.
+        (
+            name: "arrows",
+            eye: (x: 210.0, y: 590.0, z: 140.0),
+            target: (x: 210.0, y: 480.0, z: 0.0),
+            fov_deg: 40.0,
+        ),
     ],
 )

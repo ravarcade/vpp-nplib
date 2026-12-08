@@ -443,8 +443,14 @@ def flasher(name, comment, slots, height, colour):
     ], visual))
 
 
+#: Where an insert's lamp stands, mm: upstream's own, deep in the well under
+#: the lens, so it lights the inside and nothing on the playfield's top.
+INSERT_LAMP_Z_MM = -19.2
+
+
 def insert(name, comment, part, colour):
-    points = OUTLINES[part]
+    points = OUTLINES[part]["outline"]
+    lamp_z = INSERT_LAMP_Z_MM
     xs = [x for x, _ in points]
     if part.startswith("insert_circle"):
         shape = "                        lens_diameter_mm: %s," % round(max(xs) - min(xs), 2)
@@ -455,12 +461,13 @@ def insert(name, comment, part, colour):
         '                        kind: "Insert",',
         "                        center: (x: 0.0, y: 0.0),",
         shape,
-        "                        offset_mm: (x: 0.0, y: 0.0, z: 1.0),",
+        "                        offset_mm: (x: 0.0, y: 0.0, z: %s)," % lamp_z,
         '                        style: "insert_%s",' % colour,
         # The model brings the hole's walls: the cut's rim runs straight down
         # the outline and encloses nothing, so it draws no wall of its own.
         "                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -1.0))]),",
-    ], [slot("lens", model(part, "lens"), "insert_" + colour, "Emission"),
+    ], [slot("lens", model(part, "lens"), "insert_" + colour),
+        slot("moulding", "%s_facets" % part, "insert_%s_moulding" % colour, "Emission"),
         slot("well", model(part, "well"), "insert_well")]))
 
 

@@ -217,12 +217,24 @@ def main():
         out.append(entry("flasher_" + colour, "A flasher's %s dome." % colour, [
             ("albedo", rgba(lin, 0.7)), *backlight(0.6), ("metallic", "0.0"), ("roughness", "0.15"),
             ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
+    # An insert's lens is two surfaces: a flat top the eye looks through,
+    # tinted, reflecting little; and the moulding under it, turned to face
+    # the eye, whose facets catch the light each its own way, which is what
+    # draws the pattern. No backlight on the moulding: through it, the facets
+    # burnt to one white whether the lamp was lit or not (first insert stills).
     for colour, lin in INSERT_COLOURS.items():
-        out.append(entry("insert_" + colour, "An insert's %s lens." % colour, [
-            ("albedo", rgba(lin, 0.55)), *backlight(0.7), ("metallic", "0.0"), ("roughness", "0.18"),
-            ("transparency", '"Blend"'), *lamp, ("diffuser", '"Patterned"')]))
+        out.append(entry("insert_" + colour, "An insert's %s lens: its top, looked through." % colour, [
+            ("albedo", rgba(lin, 0.15)), ("metallic", "0.0"), ("roughness", "0.05"),
+            ("transparency", '"Blend"'), *lamp]))
+        out.append(entry("insert_%s_moulding" % colour, "The moulding under an insert's %s lens, lit through "
+                         "from its lamp below." % colour, [
+            ("albedo", rgba(lin, 0.7)), ("metallic", "0.0"), ("roughness", "0.25"), ("transparency", '"Blend"'), *lamp,
+            ("diffuser", '"Patterned"')]))
+    # Both sides: upstream models the well as a solid, and the eye sees its
+    # inside through the lens.
     out.append(entry("insert_well", "The well under an insert's lens: its reflector, seen through the lens.", [
-        ("albedo", rgba((0.6, 0.6, 0.6))), ("metallic", "0.0"), ("roughness", "0.5"), *lamp]))
+        ("albedo", rgba((0.6, 0.6, 0.6))), ("metallic", "0.0"), ("roughness", "0.5"), *lamp,
+        ("cull", '"Disabled"')]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

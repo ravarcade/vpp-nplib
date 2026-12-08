@@ -118,8 +118,9 @@ SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron", "physics.ron"
 
 
 def keep_outlines(report, path):
-    """Each converted part's lens outline (outline_of) into tools/outlines.json,
-    which gen-kits reads; a narrowed run keeps the others'."""
+    """Each converted part's lens outline (outline_of), and how deep its lens
+    reaches (split_top), into tools/outlines.json, which gen-kits reads; a
+    narrowed run keeps the others'."""
     known = {}
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -128,7 +129,7 @@ def keep_outlines(report, path):
         for line in f:
             row = json.loads(line)
             if "outline_mm" in row:
-                known[row["name"]] = row["outline_mm"]
+                known[row["name"]] = {"outline": row["outline_mm"], "floor_mm": row.get("floor_mm")}
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dict(sorted(known.items())), f, indent=1)
         f.write("\n")
@@ -144,7 +145,10 @@ def write_project(parts, profile, library):
     head = parts["library"]
     rows = []
     for part in parts["part"]:
-        roles = sorted(set(part.get("slots", {}).values()))
+        roles = set(part.get("slots", {}).values())
+        if "split_top" in part:
+            roles.add(part["split_top"]["under"])
+        roles = sorted(roles)
         found = []
         if part["name"] + ".npmesh" in present:
             found.append((part["name"], part.get("slot", "body")))

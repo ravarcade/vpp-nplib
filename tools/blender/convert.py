@@ -30,6 +30,7 @@ import os
 import sys
 import tomllib
 
+import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
@@ -170,6 +171,29 @@ def place(obj, part):
     return lo - at + offset, hi - at + offset
 
 
+def blend_order(obj):
+    """Order the triangles for a see-through part, which Neopin composites in
+    triangle order within one model: what faces down or sideways first (the
+    underside and the moulding inside, seen through the top), then what faces
+    up, each lowest first, so the outer top is drawn last, over the rest.
+
+    The modifiers (the budget's decimate) are applied first: the order is the
+    final mesh's."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    obj.modifiers.clear()
+    old, obj.data = obj.data, mesh
+    bpy.data.meshes.remove(old)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.normal_update()
+    # One number, as bmesh asks: facing up adds a metre, more than any part is tall.
+    bm.faces.sort(key=lambda f: (1.0 if f.normal.z > 0.3 else 0.0) + f.calc_center_median().z)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+
+
 def convert(part):
     src = bpy.data.objects.get(part["object"])
     if src is None:
@@ -196,6 +220,8 @@ def convert(part):
         while triangles(obj) > limit and mod.ratio > 0.01:
             mod.ratio *= 0.97
     after = triangles(obj)
+    if part.get("blend_order", False):
+        blend_order(obj)
 
     # The build directory starts empty each run (convert.ps1), so what is new
     # after the export is exactly what this part wrote.

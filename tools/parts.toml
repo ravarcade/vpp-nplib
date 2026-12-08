@@ -20,6 +20,9 @@
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
 #   tris      a budget of its own, below the profile's
+#   blend_order  true: triangles ordered for a see-through material, which
+#             Neopin composites in triangle order: what faces down or sideways
+#             first, the top last, each lowest first
 #   kind      the element kind its models fit (project.ron's `fits`); each
 #             role's model fits the slot named for the role, a model of one
 #             material the slot `slot` names (default "body")
@@ -350,6 +353,7 @@ params = { ring_radius_mm = 30 }
 
 [[part]]
 name = "bumper_cap_3in"
+blend_order = true
 blend = "Bumpers/Bumpers.blend"
 object = 'Bumper Cap - Clear 3"'
 origin = "axis"
@@ -358,6 +362,7 @@ slot = "cap"
 
 [[part]]
 name = "bumper_cap_sharp_3in"
+blend_order = true
 blend = "Bumpers/Bumpers.blend"
 object = 'Bumper Cap - Sharp & Clear 3"'
 origin = "axis"
@@ -366,6 +371,7 @@ slot = "cap"
 
 [[part]]
 name = "bumper_cap_circled"
+blend_order = true
 blend = "Bumpers/Bumpers.blend"
 object = "Bumper Cap - Data East Circled"
 origin = "axis"
@@ -374,6 +380,7 @@ slot = "cap"
 
 [[part]]
 name = "bumper_cap_gottlieb"
+blend_order = true
 blend = "Bumpers/Bumpers.blend"
 object = "Bumper Cap - Gottlieb Stipple"
 origin = "axis"

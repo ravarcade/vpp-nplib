@@ -43,6 +43,10 @@ scripts disabled, writes Neopin's intermediate through Neopin's own
 come from the Neopin checkout. `tools/blender/inventory.py` lists what a .blend
 holds, for finding an object's name and materials.
 
+Materials are not converted: `library/vpp/materials.ron` is written by
+`python tools/gen-materials.py` from a palette of upstream's own numbers,
+which `tools/blender/materials.py` reads out of a .blend.
+
 ## Licence
 
 `library/vpp` is CC BY-SA 4.0, as the models it is made from are: see its

@@ -48,8 +48,10 @@ Materials are not converted: `library/vpp/materials.ron` is written by
 `python tools/gen-materials.py` from a palette of upstream's own numbers,
 which `tools/blender/materials.py` reads out of a .blend. The kits are
 written by `python tools/gen-kits.py`, the lamp styles by
-`python tools/gen-lights.py`, and `project.ron` by the converter, which also
-keeps each insert's lens outline in `tools/outlines.json` for the kits.
+`python tools/gen-lights.py`, the few textures we draw ourselves by
+`python tools/gen-textures.py` (into `library/*/textures/`), and
+`project.ron` by the converter, which also keeps each insert's lens outline
+in `tools/outlines.json` for the kits.
 
 `tools/blender/reference.py` renders upstream parts in Cycles, to hold a
 Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>

@@ -18,6 +18,9 @@
 #                             parts of one assembly keep their heights)
 #             pivot:          the origin of the object `pivot` names, in the
 #                             world's axes: a bracket on its flap's axis
+#             middle:         the middle of the box round the mesh, or
+#                             round the role `middle_of` names
+#   middle_of a role: with origin middle, the box is round what it wears
 #   pivot     the object whose origin `origin = "pivot"` takes
 #   tilt_deg  with origin pivot: turned about X after turn_deg, so a flap
 #             upstream shows swung open hangs straight down
@@ -45,13 +48,13 @@ library = "vpp"
 name = "vpp"
 tris = 10000
 # A table may stand 50 posts: one is worth a few thousand triangles, not ten.
-kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000 }
+kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000, DropTarget = 4000, LeafTarget = 4000 }
 
 [profile.lite]
 library = "vpp_lite"
 name = "vpp lite"
 tris = 2000
-kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000 }
+kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000, DropTarget = 1000, LeafTarget = 1000 }
 
 # --- posts: plastic, a clear body and its screw ------------------------------
 
@@ -571,3 +574,106 @@ origin = "pivot"
 pivot = 'Spinner - Capcom Plate'
 kind = "Spinner"
 slots = { "Metal - Steel with AO dirt" = "bracket", "Plastic - Black Glossy" = "switch" }
+
+# --- targets: the plate on the frame it rides ----------------------------------
+#
+# A target's plate rides a frame whose origin is the middle of its collider
+# (np-build's SurfaceFrame::DropTarget), so each model is centred on its plate:
+# a drop target on itself, a standing target on its face, its spring and pad
+# riding with it.
+
+[[part]]
+name = "drop_target"
+blend = "Switches/Switches.blend"
+object = 'Drop Target'
+origin = "middle"
+kind = "DropTarget"
+slot = "plate"
+params = { "collider.width_mm" = 19.0, "collider.height_mm" = 59.1, "collider.offset_mm" = -28.2, "collider.thickness_mm" = 3.4 }
+
+[[part]]
+name = "drop_target_beveled"
+blend = "Switches/Switches.blend"
+object = 'Drop Target - Beveled'
+origin = "middle"
+kind = "DropTarget"
+slot = "plate"
+params = { "collider.width_mm" = 18.2, "collider.height_mm" = 58.2, "collider.offset_mm" = -28.2, "collider.thickness_mm" = 8.6 }
+
+[[part]]
+name = "drop_target_thick"
+blend = "Switches/Switches.blend"
+object = 'Drop Target - Thick'
+origin = "middle"
+kind = "DropTarget"
+slot = "plate"
+params = { "collider.width_mm" = 18.2, "collider.height_mm" = 58.2, "collider.offset_mm" = -28.2, "collider.thickness_mm" = 6.0 }
+
+[[part]]
+name = "drop_target_capcom"
+blend = "Switches/Switches.blend"
+object = 'Drop Target - Capcom 1"'
+origin = "middle"
+kind = "DropTarget"
+slot = "plate"
+params = { "collider.width_mm" = 25.4, "collider.height_mm" = 80.8, "collider.offset_mm" = -50.8, "collider.thickness_mm" = 9.5 }
+
+[[part]]
+name = "target_rect_fat"
+blend = "Switches/Switches.blend"
+object = "Target Rect Fat"
+origin = "middle"
+middle_of = "plate"
+kind = "LeafTarget"
+slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
+params = { "collider.width_mm" = 27.6, "collider.height_mm" = 20.7, "collider.offset_mm" = 10.3, "collider.thickness_mm" = 7.8 }
+
+[[part]]
+name = "target_rect_thin"
+blend = "Switches/Switches.blend"
+object = "Target Rect Thin"
+origin = "middle"
+middle_of = "plate"
+kind = "LeafTarget"
+slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
+params = { "collider.width_mm" = 23.3, "collider.height_mm" = 19.4, "collider.offset_mm" = 9.1, "collider.thickness_mm" = 1.9 }
+
+[[part]]
+name = "target_round"
+blend = "Switches/Switches.blend"
+object = 'Target Round 1"'
+origin = "middle"
+middle_of = "plate"
+kind = "LeafTarget"
+slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
+params = { "collider.width_mm" = 25.4, "collider.height_mm" = 25.4, "collider.offset_mm" = 6.2, "collider.thickness_mm" = 1.9 }
+
+[[part]]
+name = "target_round_80s"
+blend = "Switches/Switches.blend"
+object = "Target Round 80's"
+origin = "middle"
+middle_of = "plate"
+kind = "LeafTarget"
+slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
+params = { "collider.width_mm" = 25.2, "collider.height_mm" = 25.2, "collider.offset_mm" = 1.0, "collider.thickness_mm" = 3.5 }
+
+[[part]]
+name = "target_thin"
+blend = "Switches/Switches.blend"
+object = "Target Thin"
+origin = "middle"
+middle_of = "plate"
+kind = "LeafTarget"
+slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
+params = { "collider.width_mm" = 13.3, "collider.height_mm" = 21.1, "collider.offset_mm" = 11.4, "collider.thickness_mm" = 2.1 }
+
+[[part]]
+name = "target_500_5835"
+blend = "Switches/Switches.blend"
+object = "Target 500-5835-xx"
+origin = "middle"
+middle_of = "plate"
+kind = "LeafTarget"
+slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
+params = { "collider.width_mm" = 25.4, "collider.height_mm" = 25.3, "collider.offset_mm" = 6.2, "collider.thickness_mm" = 1.9 }

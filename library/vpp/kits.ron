@@ -1195,5 +1195,372 @@
                 ),
             },
         ),
+        // A drop target, white.
+        "drop_target": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target", material: "target_white", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A drop target, yellow.
+        "drop_target_yellow": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target", material: "target_yellow", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A drop target, red.
+        "drop_target_red": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target", material: "target_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A drop target, blue.
+        "drop_target_blue": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target", material: "target_blue", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A drop target, green.
+        "drop_target_green": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target", material: "target_green", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A drop target with a bevelled face, white.
+        "drop_target_beveled": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 18.2, height_mm: 58.2, thickness_mm: 8.6, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target_beveled", material: "target_white", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A thick drop target, white.
+        "drop_target_thick": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 18.2, height_mm: 58.2, thickness_mm: 6.0, offset_mm: -28.2),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target_thick", material: "target_white", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 1" drop target, wide and tall, white.
+        "drop_target_capcom": (
+            category: "DropTarget",
+            elements: {
+                "drop_target": (
+                    item: (
+                        kind: "DropTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 80.8, thickness_mm: 9.5, offset_mm: -50.8),
+                    ),
+                    visual: {
+                        "plate": (mesh: "drop_target_capcom", material: "target_white", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a fat rectangular face, red.
+        "target_rect_fat": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 27.6, height_mm: 20.7, thickness_mm: 7.8, offset_mm: 10.3),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_rect_fat_plate", material: "target_red", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_rect_fat_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_rect_fat_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a thin rectangular face, red.
+        "target_rect_thin": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 23.3, height_mm: 19.4, thickness_mm: 1.9, offset_mm: 9.1),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_rect_thin_plate", material: "target_red", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_rect_thin_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_rect_thin_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round 1" face, red.
+        "target_round": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_plate", material: "target_red", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round 1" face, yellow.
+        "target_round_yellow": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_plate", material: "target_yellow", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round 1" face, white.
+        "target_round_white": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_plate", material: "target_white", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round 1" face, blue.
+        "target_round_blue": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_plate", material: "target_blue", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round 1" face, green.
+        "target_round_green": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_plate", material: "target_green", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round 1" face, orange.
+        "target_round_orange": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_plate", material: "target_orange", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target with a round face on a tall spring, red.
+        "target_round_80s": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.2, height_mm: 25.2, thickness_mm: 3.5, offset_mm: 1.0),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_round_80s_plate", material: "target_red", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_round_80s_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_round_80s_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A narrow standing target, red.
+        "target_thin": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 13.3, height_mm: 21.1, thickness_mm: 2.1, offset_mm: 11.4),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_thin_plate", material: "target_red", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_thin_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_thin_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A standing target on its own bracket, red.
+        "target_500_5835": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 25.4, height_mm: 25.3, thickness_mm: 1.9, offset_mm: 6.2),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 20.0,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_500_5835_plate", material: "target_red", bind: (effect: "Ride")),
+                        "pad": (mesh: "target_500_5835_pad", material: "rubber_black", bind: (effect: "Ride")),
+                        "spring": (mesh: "target_500_5835_spring", material: "steel", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
     },
 )

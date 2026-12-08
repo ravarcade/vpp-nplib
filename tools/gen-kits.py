@@ -145,6 +145,30 @@ SPINNERS = [
 ]
 
 
+#: Drop targets: (kit, comment, part, colour).
+DROP_TARGETS = [
+    ("drop_target", "A drop target, white.", "drop_target", "white"),
+    *[("drop_target_" + c, "A drop target, %s." % c, "drop_target", c) for c in ("yellow", "red", "blue", "green")],
+    ("drop_target_beveled", "A drop target with a bevelled face, white.", "drop_target_beveled", "white"),
+    ("drop_target_thick", "A thick drop target, white.", "drop_target_thick", "white"),
+    ("drop_target_capcom", 'A 1" drop target, wide and tall, white.', "drop_target_capcom", "white"),
+]
+#: Standing targets, Neopin's leaf targets: (kit, comment, part, colour).
+STANDING_TARGETS = [
+    ("target_rect_fat", "A standing target with a fat rectangular face, red.", "target_rect_fat", "red"),
+    ("target_rect_thin", "A standing target with a thin rectangular face, red.", "target_rect_thin", "red"),
+    ("target_round", 'A standing target with a round 1" face, red.', "target_round", "red"),
+    *[("target_round_" + c, 'A standing target with a round 1" face, %s.' % c, "target_round", c)
+      for c in ("yellow", "white", "blue", "green", "orange")],
+    ("target_round_80s", "A standing target with a round face on a tall spring, red.", "target_round_80s", "red"),
+    ("target_thin", "A narrow standing target, red.", "target_thin", "red"),
+    ("target_500_5835", "A standing target on its own bracket, red.", "target_500_5835", "red"),
+]
+#: How a standing target's face moves when hit, as Neopin's base leaf target.
+LEAF_TRAVEL_MM = 3.0
+LEAF_PIVOT_DEPTH_MM = 20.0
+
+
 def model(part, role):
     """The asset a part's role is, as convert.py names it."""
     p = PARTS[part]
@@ -291,6 +315,30 @@ def spinner(name, comment, plate, stand, axis_mm):
         slot("switch", model(stand, "switch"), "plastic_black")]))
 
 
+def drop_target(name, comment, part, colour):
+    line, _ = collider(part)
+    return wrap(name, comment, "DropTarget", element("drop_target", [
+        '                        kind: "DropTarget",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        rotation_deg: 0.0,",
+        line,
+    ], [slot("plate", model(part, "plate"), "target_" + colour, "Ride")]))
+
+
+def standing_target(name, comment, part, colour):
+    line, _ = collider(part)
+    return wrap(name, comment, "LeafTarget", element("leaf_target", [
+        '                        kind: "LeafTarget",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        rotation_deg: 0.0,",
+        line,
+        "                        travel_mm: %s," % LEAF_TRAVEL_MM,
+        "                        pivot_depth_mm: %s," % LEAF_PIVOT_DEPTH_MM,
+    ], [slot("plate", model(part, "plate"), "target_" + colour, "Ride"),
+        slot("pad", model(part, "pad"), "rubber_black", "Ride"),
+        slot("spring", model(part, "spring"), "steel", "Ride")]))
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -322,6 +370,10 @@ def main():
         kits.append(gate(*row))
     for row in SPINNERS:
         kits.append(spinner(*row))
+    for row in DROP_TARGETS:
+        kits.append(drop_target(*row))
+    for row in STANDING_TARGETS:
+        kits.append(standing_target(*row))
 
     text = (
         "#![enable(implicit_some)]\n"

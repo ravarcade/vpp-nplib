@@ -1774,6 +1774,278 @@
                     "switch": (mesh: "vpp::spinner_capcom_stand_switch", material: "vpp::plastic_black"),
                 },
             ),
+            "drop_target": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 50.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target", material: "vpp::target_white", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_yellow": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 78.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target", material: "vpp::target_yellow", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_red": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 106.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target", material: "vpp::target_red", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_blue": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 134.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target", material: "vpp::target_blue", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_green": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 162.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 19.0, height_mm: 59.1, thickness_mm: 3.4, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target", material: "vpp::target_green", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_beveled": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 190.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 18.2, height_mm: 58.2, thickness_mm: 8.6, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target_beveled", material: "vpp::target_white", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_thick": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 218.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 18.2, height_mm: 58.2, thickness_mm: 6.0, offset_mm: -28.2),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target_thick", material: "vpp::target_white", bind: (effect: "Ride")),
+                },
+            ),
+            "drop_target_capcom": (
+                layer: "playfield",
+                item: (
+                    kind: "DropTarget",
+                    center: (x: 246.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 80.8, thickness_mm: 9.5, offset_mm: -50.8),
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::drop_target_capcom", material: "vpp::target_white", bind: (effect: "Ride")),
+                },
+            ),
+            "target_rect_fat": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 290.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 27.6, height_mm: 20.7, thickness_mm: 7.8, offset_mm: 10.3),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_rect_fat_plate", material: "vpp::target_red", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_rect_fat_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_rect_fat_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_rect_thin": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 320.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 23.3, height_mm: 19.4, thickness_mm: 1.9, offset_mm: 9.1),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_rect_thin_plate", material: "vpp::target_red", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_rect_thin_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_rect_thin_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 350.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_plate", material: "vpp::target_red", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round_80s": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 380.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.2, height_mm: 25.2, thickness_mm: 3.5, offset_mm: 1.0),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_80s_plate", material: "vpp::target_red", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_80s_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_80s_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_thin": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 410.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 13.3, height_mm: 21.1, thickness_mm: 2.1, offset_mm: 11.4),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_thin_plate", material: "vpp::target_red", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_thin_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_thin_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_500_5835": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 440.0, y: 395.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.3, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_500_5835_plate", material: "vpp::target_red", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_500_5835_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_500_5835_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round_yellow": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 185.0, y: 700.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_plate", material: "vpp::target_yellow", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round_white": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 210.0, y: 700.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_plate", material: "vpp::target_white", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round_blue": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 235.0, y: 700.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_plate", material: "vpp::target_blue", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round_green": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 260.0, y: 700.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_plate", material: "vpp::target_green", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
+            "target_round_orange": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 285.0, y: 700.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 25.4, height_mm: 25.4, thickness_mm: 1.9, offset_mm: 6.2),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 20.0,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_round_plate", material: "vpp::target_orange", bind: (effect: "Ride")),
+                    "pad": (mesh: "vpp::target_round_pad", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                    "spring": (mesh: "vpp::target_round_spring", material: "vpp::steel", bind: (effect: "Ride")),
+                },
+            ),
         },
     ),
 )

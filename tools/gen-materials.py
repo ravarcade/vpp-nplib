@@ -70,6 +70,18 @@ PLASTICS = {
     "plastic_yellow": ("Yellow plastic: a post's sleeve.", (0.2049, 0.1741, 0.0), 0.14),
 }
 
+#: Target plastics, opaque: upstream's target red 0.8274/0/0 and white 0.8,
+#: the rest the clear plastics' hues.
+TARGET_COLOURS = {
+    "red": (0.8274, 0.0, 0.0),
+    "white": (0.8, 0.8, 0.8),
+    "yellow": (0.9, 0.78, 0.0),
+    "orange": (0.9, 0.3772, 0.0),
+    "green": (0.0, 0.9, 0.0),
+    "blue": (0.0348, 0.2821, 0.9),
+}
+TARGET_ROUGHNESS = 0.2
+
 #: Rubbers: (comment, linear colour, roughness).
 RUBBERS = {
     "rubber_black": ("Black rubber.", (0.0093, 0.0092, 0.009), 0.6),
@@ -161,6 +173,10 @@ def main():
             ("albedo", rgba(CLEAR_COLOURS[colour], CAP_COLOURLESS_ALPHA if colour == "clear" else CAP_ALPHA)),
             ("metallic", "0.0"), ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"'),
             *backlight(0.6), ("casts_shadow", "false")]))
+    out.append("        // --- targets: a drop target's plate, a standing target's face " + "-" * 9)
+    for colour, lin in TARGET_COLOURS.items():
+        out.append(entry("target_" + colour, "A target's %s plastic." % colour, [
+            ("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % TARGET_ROUGHNESS)]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

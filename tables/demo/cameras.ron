@@ -51,5 +51,19 @@
             target: (x: 260.0, y: 95.0, z: 25.0),
             fov_deg: 40.0,
         ),
+        // The targets between the posts and the bumpers.
+        (
+            name: "targets",
+            eye: (x: 250.0, y: 500.0, z: 260.0),
+            target: (x: 250.0, y: 390.0, z: 10.0),
+            fov_deg: 40.0,
+        ),
+        // The round targets' colours between the slingshots.
+        (
+            name: "target colours",
+            eye: (x: 235.0, y: 790.0, z: 70.0),
+            target: (x: 235.0, y: 700.0, z: 15.0),
+            fov_deg: 40.0,
+        ),
     ],
 )

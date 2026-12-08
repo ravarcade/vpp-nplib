@@ -170,15 +170,28 @@ def place(obj, part):
         at = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z))
     elif origin_mode in ("object", "pivot"):
         at = Vector((0.0, 0.0, 0.0))
+    elif origin_mode == "middle":
+        # The middle of the box round the mesh, or round what one role wears:
+        # a target's plate rides a frame whose origin is its collider's middle.
+        role = part.get("middle_of")
+        names = [s.material.name if s.material else "" for s in obj.material_slots]
+        if role is not None and role not in names:
+            sys.exit("%s: middle_of %r is none of its roles %s" % (part["name"], role, names))
+        picked = {v for p in obj.data.polygons
+                  if role is None or names[p.material_index] == role for v in p.vertices}
+        pts = [obj.data.vertices[i].co for i in picked]
+        at = Vector(tuple((min(c[i] for c in pts) + max(c[i] for c in pts)) / 2 for i in range(3)))
     elif origin_mode == "axis":
         # The object's own axis, at upstream's z = 0: parts of one assembly
         # (a bumper's body, ring, skirt and cap) keep their heights.
         at = Vector((0.0, 0.0, -floor))
     else:
-        sys.exit("%s: origin %r is none of base, top, object, axis, pivot" % (part["name"], origin_mode))
+        sys.exit("%s: origin %r is none of base, top, object, axis, pivot, middle" % (part["name"], origin_mode))
     offset = Vector(part.get("offset_mm", (0.0, 0.0, 0.0))) / 1000.0
     obj.data.transform(Matrix.Translation(offset - at))
-    return lo - at + offset, hi - at + offset
+    # How high above upstream's z = 0 the origin ends up (pivot: the pivot's).
+    rise = (at.z - offset.z + (0.0 if origin_mode == "pivot" else floor))
+    return lo - at + offset, hi - at + offset, rise
 
 
 def blend_order(obj):
@@ -216,7 +229,7 @@ def convert(part):
             obj.material_slots[slot_index].material = slot.material
     worn = [s.material.name if s.material else None for s in obj.material_slots]
     roles(obj, part.get("slots", {}))
-    lo, hi = place(obj, part)
+    lo, hi, rise = place(obj, part)
 
     before = triangles(obj)
     # The smallest that applies: the part's own, its kind's, the profile's.
@@ -246,6 +259,7 @@ def convert(part):
         "size_mm": [round((hi[i] - lo[i]) * 1000.0, 1) for i in range(3)],
         "lo_mm": [round(lo[i] * 1000.0, 1) for i in range(3)],
         "hi_mm": [round(hi[i] * 1000.0, 1) for i in range(3)],
+        "origin_z_mm": round(rise * 1000.0, 1),
         "upstream_materials": worn,
         "materials": [s.material.name if s.material else None for s in obj.material_slots],
         "files": written,

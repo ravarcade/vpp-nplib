@@ -1582,6 +1582,198 @@
                     "cap": (mesh: "vpp::bumper_cap_gottlieb", material: "vpp::bumper_cap_clear", bind: (effect: "Emission")),
                 },
             ),
+            "gate_a8096": (
+                layer: "playfield",
+                item: (
+                    kind: "Gate",
+                    center: (x: 80.0, y: 95.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 12.8, height_mm: 30.4, thickness_mm: 1.0, offset_mm: 0.0),
+                    axis_offset_mm: 8.2,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::gate_flap_a8096", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::gate_bracket_a8096", material: "vpp::steel"),
+                },
+            ),
+            "gate_flap_1_gate": (
+                layer: "playfield",
+                item: (
+                    kind: "Gate",
+                    center: (x: 170.0, y: 95.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 13.0, height_mm: 30.5, thickness_mm: 1.0, offset_mm: 0.0),
+                    axis_offset_mm: 3.2,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::gate_flap", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::gate_bracket_3", material: "vpp::steel"),
+                },
+            ),
+            "gate_flap_1_post_left": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 141.2, y: 95.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "gate_flap_1_post_right": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 198.8, y: 95.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_u_1_gate": (
+                layer: "playfield",
+                item: (
+                    kind: "Gate",
+                    center: (x: 260.0, y: 95.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 24.0, height_mm: 29.7, thickness_mm: 1.0, offset_mm: 0.0),
+                    axis_offset_mm: 7.4,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::gate_wire_u", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::gate_bracket_2", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_u_1_post_left": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 235.0, y: 95.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_u_1_post_right": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 285.0, y: 95.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_u2_1_gate": (
+                layer: "playfield",
+                item: (
+                    kind: "Gate",
+                    center: (x: 350.0, y: 95.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 33.2, height_mm: 29.7, thickness_mm: 1.0, offset_mm: 0.0),
+                    axis_offset_mm: 7.4,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::gate_wire_u2", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::gate_bracket_1", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_u2_1_post_left": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 319.0, y: 95.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_u2_1_post_right": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 381.0, y: 95.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_w_1_gate": (
+                layer: "playfield",
+                item: (
+                    kind: "Gate",
+                    center: (x: 440.0, y: 95.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 38.8, height_mm: 28.6, thickness_mm: 1.0, offset_mm: 0.0),
+                    axis_offset_mm: 8.5,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::gate_wire_w", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::gate_bracket_1", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_w_1_post_left": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 409.0, y: 95.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "gate_wire_w_1_post_right": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 471.0, y: 95.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "spinner_stern": (
+                layer: "playfield",
+                item: (
+                    kind: "Spinner",
+                    center: (x: 200.0, y: 40.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 23.8, height_mm: 30.0, thickness_mm: 3.6, offset_mm: 12.1),
+                    axis_offset_mm: 9.2,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::spinner_stern_plate", material: "vpp::plastic_white", bind: (effect: "Ride")),
+                    "rod": (mesh: "vpp::spinner_stern_rod", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::spinner_stern_stand_bracket", material: "vpp::steel"),
+                    "switch": (mesh: "vpp::spinner_stern_stand_switch", material: "vpp::plastic_black"),
+                },
+            ),
+            "spinner_capcom": (
+                layer: "playfield",
+                item: (
+                    kind: "Spinner",
+                    center: (x: 320.0, y: 40.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 29.7, height_mm: 33.5, thickness_mm: 2.2, offset_mm: 13.5),
+                    axis_offset_mm: 8.3,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::spinner_capcom_plate", material: "vpp::plastic_white", bind: (effect: "Ride")),
+                    "rod": (mesh: "vpp::spinner_capcom_rod", material: "vpp::steel", bind: (effect: "Ride")),
+                    "bracket": (mesh: "vpp::spinner_capcom_stand_bracket", material: "vpp::steel"),
+                    "switch": (mesh: "vpp::spinner_capcom_stand_switch", material: "vpp::plastic_black"),
+                },
+            ),
         },
     ),
 )

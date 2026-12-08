@@ -37,5 +37,19 @@
             target: (x: 70.0, y: 450.0, z: 25.0),
             fov_deg: 40.0,
         ),
+        // The gates and the spinners at the top of the playfield.
+        (
+            name: "gates",
+            eye: (x: 260.0, y: 300.0, z: 190.0),
+            target: (x: 260.0, y: 70.0, z: 20.0),
+            fov_deg: 40.0,
+        ),
+        // A wire gate close up: the wire, its bridge and the two posts.
+        (
+            name: "gate",
+            eye: (x: 260.0, y: 195.0, z: 70.0),
+            target: (x: 260.0, y: 95.0, z: 25.0),
+            fov_deg: 40.0,
+        ),
     ],
 )

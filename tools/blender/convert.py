@@ -139,13 +139,23 @@ def roles(obj, slots):
 def place(obj, part):
     """Bake rotation and scale into the mesh, then put the origin where the
     part asks, leaving the object at the world origin unrotated."""
-    mw = obj.matrix_world
+    mw = obj.matrix_world.copy()
     floor = mw.translation.z
     turn = Matrix.Rotation(math.radians(part.get("turn_deg", 0.0)), 4, "Z")
     origin_mode = part.get("origin", "base")
-    # Rotation and scale into the mesh; the object's own location becomes the
-    # reference `object` keeps.
-    obj.data.transform(turn @ mw.to_3x3().to_4x4())
+    if origin_mode == "pivot":
+        # Another object's origin, in the world's axes: a bracket placed on
+        # the axis its flap turns on. Turned about the vertical there, then
+        # tilted about X, which after the turn is that axis.
+        pivot = bpy.data.objects.get(part.get("pivot", ""))
+        if pivot is None:
+            sys.exit("%s: origin pivot names no object (pivot = %r)" % (part["name"], part.get("pivot")))
+        tilt = Matrix.Rotation(math.radians(part.get("tilt_deg", 0.0)), 4, "X")
+        obj.data.transform(tilt @ turn @ Matrix.Translation(-pivot.matrix_world.translation) @ mw)
+    else:
+        # Rotation and scale into the mesh; the object's own location becomes
+        # the reference `object` keeps.
+        obj.data.transform(turn @ mw.to_3x3().to_4x4())
     if mw.to_3x3().determinant() < 0.0:
         # A mirrored object: baked into the mesh, the mirror turns every
         # triangle inside out, which the object's own matrix used to undo.
@@ -158,14 +168,14 @@ def place(obj, part):
         at = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
     elif origin_mode == "top":
         at = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z))
-    elif origin_mode == "object":
+    elif origin_mode in ("object", "pivot"):
         at = Vector((0.0, 0.0, 0.0))
     elif origin_mode == "axis":
         # The object's own axis, at upstream's z = 0: parts of one assembly
         # (a bumper's body, ring, skirt and cap) keep their heights.
         at = Vector((0.0, 0.0, -floor))
     else:
-        sys.exit("%s: origin %r is none of base, top, object, axis" % (part["name"], origin_mode))
+        sys.exit("%s: origin %r is none of base, top, object, axis, pivot" % (part["name"], origin_mode))
     offset = Vector(part.get("offset_mm", (0.0, 0.0, 0.0))) / 1000.0
     obj.data.transform(Matrix.Translation(offset - at))
     return lo - at + offset, hi - at + offset
@@ -234,6 +244,8 @@ def convert(part):
         "tris_before": before,
         "tris": after,
         "size_mm": [round((hi[i] - lo[i]) * 1000.0, 1) for i in range(3)],
+        "lo_mm": [round(lo[i] * 1000.0, 1) for i in range(3)],
+        "hi_mm": [round(hi[i] * 1000.0, 1) for i in range(3)],
         "upstream_materials": worn,
         "materials": [s.material.name if s.material else None for s in obj.material_slots],
         "files": written,

@@ -16,6 +16,11 @@
 #             object:         upstream's own origin
 #             axis:           upstream's own axis, at upstream's z = 0 (the
 #                             parts of one assembly keep their heights)
+#             pivot:          the origin of the object `pivot` names, in the
+#                             world's axes: a bracket on its flap's axis
+#   pivot     the object whose origin `origin = "pivot"` takes
+#   tilt_deg  with origin pivot: turned about X after turn_deg, so a flap
+#             upstream shows swung open hangs straight down
 #   offset_mm moved by this much after the origin, in Blender's axes (+Y away)
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
@@ -40,13 +45,13 @@ library = "vpp"
 name = "vpp"
 tris = 10000
 # A table may stand 50 posts: one is worth a few thousand triangles, not ten.
-kinds = { Post = 4000, Bumper = 10000 }
+kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000 }
 
 [profile.lite]
 library = "vpp_lite"
 name = "vpp lite"
 tris = 2000
-kinds = { Post = 1000, Bumper = 2000 }
+kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000 }
 
 # --- posts: plastic, a clear body and its screw ------------------------------
 
@@ -426,3 +431,143 @@ object = "Bumper Cap - Deco inclined"
 origin = "axis"
 kind = "Bumper"
 slots = { "Plastic - Black Glossy" = "cap", "Bumper - Plastic White" = "dome" }
+
+# --- gates and spinners: each part on its axis ------------------------------
+#
+# The plate (a flap, a wire) and its bracket share one origin, the axis the
+# plate turns on, with the axis along +X and the plate hanging toward -Z:
+# Neopin's frame for a plate that rides its axis. Upstream stands some at 45
+# degrees (turn_deg) and shows the flaps swung open (tilt_deg). Brackets 1, 2
+# and 3 stand on two posts, as upstream's heights say: 1 1/4" and 1 1/16".
+
+[[part]]
+name = "gate_flap_a8096"
+blend = "Switches/Switches.blend"
+object = 'Gate A-8096 - Flap'
+origin = "pivot"
+pivot = 'Gate A-8096 - Flap'
+turn_deg = -45
+tilt_deg = -42.1
+kind = "Gate"
+slot = "plate"
+params = { "collider.width_mm" = 12.8, "collider.height_mm" = 30.4, "collider.offset_mm" = 0, "collider.thickness_mm" = 1 }
+
+[[part]]
+name = "gate_bracket_a8096"
+blend = "Switches/Switches.blend"
+object = 'Gate A-8096 - Bracket Right'
+origin = "pivot"
+pivot = 'Gate A-8096 - Flap'
+turn_deg = -45
+kind = "Gate"
+slot = "bracket"
+
+[[part]]
+name = "gate_flap"
+blend = "Switches/Switches.blend"
+object = 'Gate Flap'
+origin = "pivot"
+pivot = 'Gate Flap'
+turn_deg = -45
+tilt_deg = -33.6
+kind = "Gate"
+slot = "plate"
+params = { "collider.width_mm" = 13, "collider.height_mm" = 30.5, "collider.offset_mm" = 0, "collider.thickness_mm" = 1 }
+
+[[part]]
+name = "gate_bracket_3"
+blend = "Switches/Switches.blend"
+object = 'Gate Bracket - 3'
+origin = "pivot"
+pivot = 'Gate Flap'
+turn_deg = -45
+kind = "Gate"
+slot = "bracket"
+
+[[part]]
+name = "gate_wire_u"
+blend = "Switches/Switches.blend"
+object = 'Gate Wire - U'
+origin = "pivot"
+pivot = 'Gate Wire - U'
+kind = "Gate"
+slot = "plate"
+params = { "collider.width_mm" = 24, "collider.height_mm" = 29.7, "collider.offset_mm" = 0, "collider.thickness_mm" = 1 }
+
+[[part]]
+name = "gate_wire_u2"
+blend = "Switches/Switches.blend"
+object = 'Gate Wire - U 2'
+origin = "pivot"
+pivot = 'Gate Wire - U 2'
+kind = "Gate"
+slot = "plate"
+params = { "collider.width_mm" = 33.2, "collider.height_mm" = 29.7, "collider.offset_mm" = 0, "collider.thickness_mm" = 1 }
+
+[[part]]
+name = "gate_wire_w"
+blend = "Switches/Switches.blend"
+object = 'Gate Wire - W'
+origin = "pivot"
+pivot = 'Gate Wire - W'
+kind = "Gate"
+slot = "plate"
+params = { "collider.width_mm" = 38.8, "collider.height_mm" = 28.6, "collider.offset_mm" = 0, "collider.thickness_mm" = 1 }
+
+[[part]]
+name = "gate_bracket_1"
+blend = "Switches/Switches.blend"
+object = 'Gate Bracket - 1'
+origin = "pivot"
+pivot = 'Gate Wire - W'
+kind = "Gate"
+slot = "bracket"
+
+[[part]]
+name = "gate_bracket_2"
+blend = "Switches/Switches.blend"
+object = 'Gate Bracket - 2'
+origin = "pivot"
+pivot = 'Gate Wire - U'
+kind = "Gate"
+slot = "bracket"
+
+[[part]]
+name = "spinner_stern"
+blend = "Switches/Switches.blend"
+object = 'Spinner Stern - Flap'
+origin = "pivot"
+pivot = 'Spinner Stern - Flap'
+turn_deg = 135
+kind = "Spinner"
+slots = { "Metal - Steel with AO dirt" = "rod", "Target - Plastic White" = "plate" }
+params = { "collider.width_mm" = 23.8, "collider.height_mm" = 30, "collider.offset_mm" = 12.1, "collider.thickness_mm" = 3.6 }
+
+[[part]]
+name = "spinner_stern_stand"
+blend = "Switches/Switches.blend"
+object = 'Spinner Stern - Bracket with switch'
+origin = "pivot"
+pivot = 'Spinner Stern - Flap'
+turn_deg = 135
+kind = "Spinner"
+slots = { "Metal - Steel with AO dirt" = "bracket", "Plastic - Black Glossy" = "switch", "Plastic - White Glossy" = "switch" }
+
+[[part]]
+name = "spinner_capcom"
+blend = "Switches/Switches.blend"
+object = 'Spinner - Capcom Plate'
+origin = "pivot"
+pivot = 'Spinner - Capcom Plate'
+kind = "Spinner"
+slots = { "Metal - Steel with AO dirt" = "rod", "Target - Plastic White" = "plate" }
+params = { "collider.width_mm" = 29.7, "collider.height_mm" = 33.5, "collider.offset_mm" = 13.5, "collider.thickness_mm" = 2.2 }
+
+[[part]]
+name = "spinner_capcom_stand"
+blend = "Switches/Switches.blend"
+object = 'Spinner - Capcom Bracket'
+origin = "pivot"
+pivot = 'Spinner - Capcom Plate'
+kind = "Spinner"
+slots = { "Metal - Steel with AO dirt" = "bracket", "Plastic - Black Glossy" = "switch" }

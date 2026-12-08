@@ -110,6 +110,41 @@ BUMPERS = [
 BUMPER_BIND = {"skirt": "Tilt", "ring": "Stroke", "cap": "Emission", "dome": "Emission"}
 
 
+#: Neopin's own heights, mm: where a gate's plate foot and a spinner's hang
+#: over the playfield with no axis_offset_mm (np-core's gate.rs, spinner.rs).
+GATE_CLEARANCE_MM = 2.0
+SPINNER_CLEARANCE_MM = 11.0
+#: The posts a bracket's feet stand on: (post part, its height mm, its kit's
+#: slots). Upstream sets each bracket at the top of one of these.
+HEX_POST = ("post_hex_1_1_4", 31.8, {"body": ("post_hex_1_1_4", "steel")})
+STAR_POST = ("post_star_1_1_16", 27.0, {"body": ("post_star_1_1_16_body", "clear_clear"),
+                                        "screw": ("post_star_1_1_16_screw", "steel")})
+#: Gates: (kit, comment, plate part, bracket part, axis height above the
+#: playfield mm, posts or None, the feet's x mm). The axis is upstream's: on a
+#: bracket standing on the playfield, or on its posts' tops plus the 7.3 or
+#: 8.7 mm the bracket holds it above its feet.
+GATES = [
+    ("gate_a8096", "A one-way gate: a flap hung from one side bracket.", "gate_flap_a8096",
+     "gate_bracket_a8096", 40.6, None, ()),
+    ("gate_flap", 'A one-way gate: a wide flap under a bridge on two 1 1/16" star posts.', "gate_flap",
+     "gate_bracket_3", 27.0 + 8.7, STAR_POST, (-28.8, 28.8)),
+    ("gate_wire_u", 'A wire gate, U-shaped, under a low bridge on two 1 1/4" posts.', "gate_wire_u",
+     "gate_bracket_2", 31.8 + 7.3, HEX_POST, (-25.0, 25.0)),
+    ("gate_wire_u2", 'A wire gate, U-shaped, under a tall bridge on two 1 1/4" posts.', "gate_wire_u2",
+     "gate_bracket_1", 31.8 + 7.3, HEX_POST, (-31.0, 31.0)),
+    ("gate_wire_w", 'A wire gate, W-shaped, under a tall bridge on two 1 1/4" posts.', "gate_wire_w",
+     "gate_bracket_1", 31.8 + 7.3, HEX_POST, (-31.0, 31.0)),
+]
+#: Spinners: (kit, comment, plate part, stand part, axis height mm). Stern's
+#: stand is lowered the 4.2 mm upstream holds it over the playfield.
+SPINNERS = [
+    ("spinner_stern", "A spinner on a stand with its switch beside it.", "spinner_stern",
+     "spinner_stern_stand", 42.3 - 4.2),
+    ("spinner_capcom", "A spinner in a wide frame, its switch on the post.", "spinner_capcom",
+     "spinner_capcom_stand", 39.3),
+]
+
+
 def model(part, role):
     """The asset a part's role is, as convert.py names it."""
     p = PARTS[part]
@@ -194,6 +229,68 @@ def bumper(name, comment, body, slots):
                       "        ),"])
 
 
+def collider(part):
+    c = {k.split(".")[1]: float(v) for k, v in PARTS[part]["params"].items() if k.startswith("collider.")}
+    return ("                        collider: (width_mm: %s, height_mm: %s, thickness_mm: %s, offset_mm: %s),"
+            % (c["width_mm"], c["height_mm"], c["thickness_mm"], c["offset_mm"])), c
+
+
+def element(key, item, visual):
+    return ['                "%s": (' % key,
+            "                    item: (", *item, "                    ),",
+            "                    visual: {", *visual, "                    },",
+            "                ),"]
+
+
+def slot(name, mesh, material, bind=None):
+    b = ', bind: (effect: "%s")' % bind if bind else ""
+    return '                        "%s": (mesh: "%s", material: "%s"%s),' % (name, mesh, material, b)
+
+
+def wrap(name, comment, category, blocks):
+    return "\n".join(["        // %s" % comment, '        "%s": (' % name,
+                      '            category: "%s",' % category, "            elements: {",
+                      *blocks, "            },", "        ),"])
+
+
+def gate(name, comment, plate, bracket, axis_mm, posts, feet):
+    line, c = collider(plate)
+    # The axis stands GATE_CLEARANCE_MM over the plate's depth unless moved:
+    # moved here to upstream's height, where the bracket puts it.
+    offset = round(axis_mm - GATE_CLEARANCE_MM - (c["height_mm"] - c["offset_mm"]), 2)
+    blocks = element("gate", [
+        '                        kind: "Gate",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        rotation_deg: 0.0,",
+        line,
+        "                        axis_offset_mm: %s," % offset,
+    ], [slot("plate", model(plate, "plate"), "steel", "Ride"), slot("bracket", model(bracket, "bracket"), "steel")])
+    if posts:
+        part, _, slots = posts
+        for key, x in zip(("post_left", "post_right"), feet):
+            blocks += element(key, [
+                '                        kind: "Post",',
+                "                        center: (x: %s, y: 0.0)," % x,
+                "                        radius_mm: %s," % radius(part),
+            ], [slot(k, m, mat) for k, (m, mat) in slots.items()])
+    return wrap(name, comment, "Gate", blocks)
+
+
+def spinner(name, comment, plate, stand, axis_mm):
+    line, c = collider(plate)
+    offset = round(axis_mm - SPINNER_CLEARANCE_MM - (c["height_mm"] - c["offset_mm"]), 2)
+    return wrap(name, comment, "Spinner", element("spinner", [
+        '                        kind: "Spinner",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        rotation_deg: 0.0,",
+        line,
+        "                        axis_offset_mm: %s," % offset,
+    ], [slot("plate", model(plate, "plate"), "plastic_white", "Ride"),
+        slot("rod", model(plate, "rod"), "steel", "Ride"),
+        slot("bracket", model(stand, "bracket"), "steel"),
+        slot("switch", model(stand, "switch"), "plastic_black")]))
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -221,6 +318,10 @@ def main():
 
     for name, comment, body, slots in BUMPERS:
         kits.append(bumper(name, comment, body, slots))
+    for row in GATES:
+        kits.append(gate(*row))
+    for row in SPINNERS:
+        kits.append(spinner(*row))
 
     text = (
         "#![enable(implicit_some)]\n"

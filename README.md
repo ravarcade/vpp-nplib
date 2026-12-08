@@ -51,7 +51,7 @@ written by `python tools/gen-kits.py`, and `project.ron` by the converter.
 `tools/blender/reference.py` renders upstream parts in Cycles, to hold a
 Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
 --shot-camera 2`; the demo's cameras 2 and 3 look at the posts, 4 and 5 at the
-bumpers). Spacing 0 stands the parts together, as one assembly.
+bumpers, 6 and 7 at the gates and spinners). Spacing 0 stands the parts together, as one assembly.
 
 ## Two builds
 

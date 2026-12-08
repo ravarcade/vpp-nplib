@@ -444,7 +444,8 @@ def flasher(name, comment, slots, height, colour):
 
 
 #: Where an insert's lamp stands, mm: upstream's own, deep in the well under
-#: the lens, so it lights the inside and nothing on the playfield's top.
+#: the lens and under its diffuser, so it lights them through and nothing on
+#: the playfield's top.
 INSERT_LAMP_Z_MM = -19.2
 
 
@@ -467,8 +468,10 @@ def insert(name, comment, part, colour):
         # the outline and encloses nothing, so it draws no wall of its own.
         "                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -1.0))]),",
     ], [slot("lens", model(part, "lens"), "insert_" + colour),
-        slot("moulding", "%s_facets" % part, "insert_%s_moulding" % colour, "Emission"),
-        slot("well", model(part, "well"), "insert_well")]))
+        slot("moulding", "%s_facets" % part, "insert_%s_%s" % (colour, "stipple" if PARTS[part].get("pattern") ==
+                                                                "stipple" else "moulding"), "Emission"),
+        slot("wall", model(part, "wall"), "insert_wall"),
+        slot("diffuser", model(part, "diffuser"), "insert_diffuser", "Emission")]))
 
 
 def main():

@@ -161,6 +161,12 @@ def write_project(parts, profile, library):
                 fields.append("params: {%s}" % ", ".join(
                     '"%s": %s' % (k, float(v)) for k, v in sorted(part["params"].items())))
             rows.append('        "%s": (%s),' % (stem, ", ".join(fields)))
+    # Textures beside the models: written by tools/gen-textures.py into
+    # textures/, which a full run's wipe of assets/ leaves alone.
+    pictures = os.path.join(library, "textures")
+    for png in sorted(os.listdir(pictures)) if os.path.isdir(pictures) else []:
+        if png.endswith(".png"):
+            rows.append('        "%s": (path: "textures/%s", kind: "Texture"),' % (png[:-4], png))
     text = "\n".join([
         "#![enable(implicit_some)]",
         "// Written by tools/convert.py from tools/parts.toml: edit that, not this.",

@@ -1022,7 +1022,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_clear_3_4_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_clear_3_4_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_clear_3_4_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_clear_3_4_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_clear_3_4_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_clear_1": (
@@ -1038,7 +1039,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_clear_1_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_clear_1_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_clear_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_clear_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_clear_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_clear_1_3_16": (
@@ -1054,7 +1056,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_clear_1_3_16_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_clear_1_3_16_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_clear_1_3_16_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_clear_1_3_16_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_clear_1_3_16_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_5_8": (
@@ -1070,7 +1073,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_5_8_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_5_8_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_5_8_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_5_8_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_5_8_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_3_4": (
@@ -1086,7 +1090,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_3_4_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_3_4_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_3_4_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_3_4_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_3_4_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1": (
@@ -1102,7 +1107,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_3_16": (
@@ -1118,7 +1124,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_3_16_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_3_16_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_3_16_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_3_16_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_3_16_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_square_starburst_3_4": (
@@ -1134,7 +1141,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_square_starburst_3_4_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_square_starburst_3_4_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_square_starburst_3_4_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_square_starburst_3_4_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_square_starburst_3_4_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_square_starburst_1": (
@@ -1150,7 +1158,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_square_starburst_1_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_square_starburst_1_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_square_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_square_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_square_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_square_stippled_1": (
@@ -1165,8 +1174,9 @@
                 ),
                 visual: {
                     "lens": (mesh: "vpp::insert_square_stippled_1_lens", material: "vpp::insert_white"),
-                    "moulding": (mesh: "vpp::insert_square_stippled_1_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_square_stippled_1_well", material: "vpp::insert_well"),
+                    "moulding": (mesh: "vpp::insert_square_stippled_1_facets", material: "vpp::insert_white_stipple", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_square_stippled_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_square_stippled_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_triangle": (
@@ -1182,7 +1192,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_triangle_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_triangle_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_triangle_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_triangle_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_triangle_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_diamond": (
@@ -1198,7 +1209,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_diamond_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_diamond_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_diamond_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_diamond_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_diamond_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_oval": (
@@ -1214,7 +1226,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_oval_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_oval_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_oval_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_oval_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_oval_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_bullet": (
@@ -1230,7 +1243,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_bullet_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_bullet_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_bullet_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_bullet_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_bullet_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_1_2": (
@@ -1246,7 +1260,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_1_2_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_1_2_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_clear_3_4x1_1_2": (
@@ -1262,7 +1277,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_clear_3_4x1_1_2_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_rect_clear_3_4x1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_clear_3_4x1_1_2_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_rect_clear_3_4x1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_clear_3_4x1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_starburst_3_4x1_1_2": (
@@ -1278,7 +1294,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_starburst_3_4x1_1_2_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_rect_starburst_3_4x1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_starburst_3_4x1_1_2_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_rect_starburst_3_4x1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_starburst_3_4x1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_stippled_3_4x1_1_2": (
@@ -1293,8 +1310,9 @@
                 ),
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_stippled_3_4x1_1_2_lens", material: "vpp::insert_white"),
-                    "moulding": (mesh: "vpp::insert_rect_stippled_3_4x1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_stippled_3_4x1_1_2_well", material: "vpp::insert_well"),
+                    "moulding": (mesh: "vpp::insert_rect_stippled_3_4x1_1_2_facets", material: "vpp::insert_white_stipple", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_rect_stippled_3_4x1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_stippled_3_4x1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_stippled_1x1_1_2": (
@@ -1309,8 +1327,9 @@
                 ),
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_stippled_1x1_1_2_lens", material: "vpp::insert_white"),
-                    "moulding": (mesh: "vpp::insert_rect_stippled_1x1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_stippled_1x1_1_2_well", material: "vpp::insert_well"),
+                    "moulding": (mesh: "vpp::insert_rect_stippled_1x1_1_2_facets", material: "vpp::insert_white_stipple", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_rect_stippled_1x1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_stippled_1x1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_stippled_1_1_2x1_5_8": (
@@ -1325,8 +1344,9 @@
                 ),
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_stippled_1_1_2x1_5_8_lens", material: "vpp::insert_white"),
-                    "moulding": (mesh: "vpp::insert_rect_stippled_1_1_2x1_5_8_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_stippled_1_1_2x1_5_8_well", material: "vpp::insert_well"),
+                    "moulding": (mesh: "vpp::insert_rect_stippled_1_1_2x1_5_8_facets", material: "vpp::insert_white_stipple", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_rect_stippled_1_1_2x1_5_8_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_stippled_1_1_2x1_5_8_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_clear_1_1_8x2_1_4": (
@@ -1342,7 +1362,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_clear_1_1_8x2_1_4_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_rect_clear_1_1_8x2_1_4_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_clear_1_1_8x2_1_4_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_rect_clear_1_1_8x2_1_4_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_clear_1_1_8x2_1_4_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_rect_starburst_1_1_8x2_1_4": (
@@ -1358,7 +1379,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_rect_starburst_1_1_8x2_1_4_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_rect_starburst_1_1_8x2_1_4_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_rect_starburst_1_1_8x2_1_4_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_rect_starburst_1_1_8x2_1_4_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rect_starburst_1_1_8x2_1_4_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_clear_1_1_2": (
@@ -1374,7 +1396,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_clear_1_1_2_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_arrow_clear_1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_clear_1_1_2_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_arrow_clear_1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_clear_1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_starburst_1_1_2": (
@@ -1390,7 +1413,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_starburst_1_1_2_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_arrow_starburst_1_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_starburst_1_1_2_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_arrow_starburst_1_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_starburst_1_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_starburst_2x1": (
@@ -1406,7 +1430,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_starburst_2x1_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_arrow_starburst_2x1_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_starburst_2x1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_arrow_starburst_2x1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_starburst_2x1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_starburst_2x1_9_16": (
@@ -1422,7 +1447,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_starburst_2x1_9_16_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_arrow_starburst_2x1_9_16_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_starburst_2x1_9_16_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_arrow_starburst_2x1_9_16_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_starburst_2x1_9_16_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_2": (
@@ -1438,7 +1464,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_2_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_arrow_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_2_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_arrow_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_large": (
@@ -1454,7 +1481,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_large_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_arrow_large_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_large_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_arrow_large_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_large_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_arrow_stippled_2_1_2": (
@@ -1469,8 +1497,9 @@
                 ),
                 visual: {
                     "lens": (mesh: "vpp::insert_arrow_stippled_2_1_2_lens", material: "vpp::insert_white"),
-                    "moulding": (mesh: "vpp::insert_arrow_stippled_2_1_2_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_arrow_stippled_2_1_2_well", material: "vpp::insert_well"),
+                    "moulding": (mesh: "vpp::insert_arrow_stippled_2_1_2_facets", material: "vpp::insert_white_stipple", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_arrow_stippled_2_1_2_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_stippled_2_1_2_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_shield": (
@@ -1485,8 +1514,9 @@
                 ),
                 visual: {
                     "lens": (mesh: "vpp::insert_shield_lens", material: "vpp::insert_white"),
-                    "moulding": (mesh: "vpp::insert_shield_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_shield_well", material: "vpp::insert_well"),
+                    "moulding": (mesh: "vpp::insert_shield_facets", material: "vpp::insert_white_stipple", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_shield_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_shield_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_lightning": (
@@ -1502,7 +1532,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_lightning_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_lightning_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_lightning_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_lightning_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_lightning_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_2_3_4": (
@@ -1518,7 +1549,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_2_3_4_lens", material: "vpp::insert_white"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_2_3_4_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_2_3_4_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_2_3_4_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_2_3_4_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_red": (
@@ -1534,7 +1566,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_lens", material: "vpp::insert_red"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_facets", material: "vpp::insert_red_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_amber": (
@@ -1550,7 +1583,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_lens", material: "vpp::insert_amber"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_facets", material: "vpp::insert_amber_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_yellow": (
@@ -1566,7 +1600,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_lens", material: "vpp::insert_yellow"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_facets", material: "vpp::insert_yellow_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_green": (
@@ -1582,7 +1617,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_lens", material: "vpp::insert_green"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_facets", material: "vpp::insert_green_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
             "insert_circle_starburst_1_blue": (
@@ -1598,7 +1634,8 @@
                 visual: {
                     "lens": (mesh: "vpp::insert_circle_starburst_1_lens", material: "vpp::insert_blue"),
                     "moulding": (mesh: "vpp::insert_circle_starburst_1_facets", material: "vpp::insert_blue_moulding", bind: (effect: "Emission")),
-                    "well": (mesh: "vpp::insert_circle_starburst_1_well", material: "vpp::insert_well"),
+                    "wall": (mesh: "vpp::insert_circle_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_circle_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                 },
             ),
         },

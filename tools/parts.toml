@@ -25,6 +25,10 @@
 #   pivot_floor  true: the pivot's axis at upstream's z = 0, not its origin
 #   outline_of  a role: the outline of the top of what it wears, kept in
 #             tools/outlines.json for the kits (an insert's lens, its hole)
+#   drop      upstream materials whose faces are left out: a part upstream
+#             hides from the camera and keeps only to shape Cycles' light
+#   pattern   a word the kits read: "stipple", an insert's lens moulded in a
+#             grid upstream draws with a bump, here a normal map
 #   split_top { role, under, flip }: what `role` wears below its flat top
 #             becomes the role `under`, turned inside out if flip (an
 #             insert's moulded underside, lit through from its lamp below)
@@ -777,9 +781,12 @@ slot = "hood"
 #
 # Each stands on upstream's own axis at its z = 0: a bulb where its glass
 # meets its socket, a flasher on its tabs, an insert's lens flush with the
-# playfield, its well below it. An insert is the whole well upstream models
-# (its wood, reflector and lens), so its hole is cut along its lens's outline
-# and the model brings the walls. Not taken: the rollover inserts (a trigger's,
+# playfield, its well below it. An insert is the whole well upstream models,
+# so its hole is cut along its lens's outline and the model brings the walls.
+# Of the well the camera sees the lens and the black wall; its diffuser,
+# reflector and light stopper upstream hides from the camera. The diffuser is
+# kept as the lamp's glass, lit from below and closing the hole; the other two
+# are dropped. Not taken: the rollover inserts (a trigger's,
 # 16.8k triangles), the 1" starburst arrow (60k), the translucent 1" circle
 # (an invisible material), the socket and the spotlight.
 
@@ -895,7 +902,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_arrow_starburst_1_1_2"
@@ -905,7 +913,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_arrow_starburst_2x1"
@@ -915,7 +924,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_arrow_starburst_2x1_9_16"
@@ -925,17 +935,20 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_arrow_stippled_2_1_2"
+pattern = "stipple"
 blend = "Inserts/Inserts.blend"
 object = "Insert - Arrow - Stippled - 2 1/2\""
 origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_arrow_2"
@@ -945,7 +958,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_arrow_large"
@@ -955,7 +969,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_bullet"
@@ -965,7 +980,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_clear_3_4"
@@ -975,7 +991,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_clear_1"
@@ -985,7 +1002,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_clear_1_3_16"
@@ -995,7 +1013,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_starburst_5_8"
@@ -1005,7 +1024,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_starburst_3_4"
@@ -1015,7 +1035,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_starburst_1"
@@ -1025,7 +1046,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_starburst_1_3_16"
@@ -1035,7 +1057,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_starburst_1_1_2"
@@ -1045,7 +1068,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_circle_starburst_2_3_4"
@@ -1055,7 +1079,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_diamond"
@@ -1065,17 +1090,20 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_shield"
+pattern = "stipple"
 blend = "Inserts/Inserts.blend"
 object = "Insert - GOT Shield"
 origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_lightning"
@@ -1085,7 +1113,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_oval"
@@ -1095,7 +1124,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_clear_1_1_8x2_1_4"
@@ -1105,7 +1135,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_clear_3_4x1_1_2"
@@ -1115,7 +1146,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_starburst_1_1_8x2_1_4"
@@ -1125,7 +1157,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_starburst_3_4x1_1_2"
@@ -1135,37 +1168,44 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_stippled_1x1_1_2"
+pattern = "stipple"
 blend = "Inserts/Inserts.blend"
 object = "Insert - Rect - Stippled - 1 x 1 1/2\""
 origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_stippled_3_4x1_1_2"
+pattern = "stipple"
 blend = "Inserts/Inserts.blend"
 object = "Insert - Rect - Stippled - 3/4x 1 1/2\""
 origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_rect_stippled_1_1_2x1_5_8"
+pattern = "stipple"
 blend = "Inserts/Inserts.blend"
 object = "Insert - Rectangle - Stippled - 1\"1/2 x1\"5/8"
 origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_square_starburst_3_4"
@@ -1175,7 +1215,8 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_square_starburst_1"
@@ -1185,17 +1226,20 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_square_stippled_1"
+pattern = "stipple"
 blend = "Inserts/Inserts.blend"
 object = "Insert - Square - Stippled - 1\""
 origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "insert_triangle"
@@ -1205,4 +1249,5 @@ origin = "axis"
 outline_of = "lens"
 split_top = { role = "lens", under = "facets", flip = true }
 kind = "Insert"
-slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "well", "Insert - Light Dispersion" = "well", "Insert - Light Stopper" = "well", "Insert - Reflector" = "well" }
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]

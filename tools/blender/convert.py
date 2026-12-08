@@ -136,6 +136,18 @@ def roles(obj, slots):
     me.update()
 
 
+def drop(obj, names):
+    """Leave out every face wearing one of these upstream materials."""
+    worn = [s.material.name if s.material else "" for s in obj.material_slots]
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    gone = [f for f in bm.faces if f.material_index < len(worn) and worn[f.material_index] in names]
+    bmesh.ops.delete(bm, geom=gone, context="FACES")
+    bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+
+
 def place(obj, part):
     """Bake rotation and scale into the mesh, then put the origin where the
     part asks, leaving the object at the world origin unrotated."""
@@ -331,6 +343,8 @@ def convert(part):
         if slot_index < len(obj.material_slots) and slot.link == "OBJECT":
             obj.material_slots[slot_index].material = slot.material
     worn = [s.material.name if s.material else None for s in obj.material_slots]
+    if part.get("drop"):
+        drop(obj, set(part["drop"]))
     roles(obj, part.get("slots", {}))
     lo, hi, rise = place(obj, part)
     floor = split_top(obj, part["split_top"]) if "split_top" in part else None

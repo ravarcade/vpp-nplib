@@ -475,6 +475,9 @@
         // An insert's white lens: its top, looked through.
         "insert_white": (
             albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.15),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.1,
+            backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
@@ -484,6 +487,10 @@
         // The moulding under an insert's white lens, lit through from its lamp below.
         "insert_white_moulding": (
             albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
             roughness: 0.25,
             transparency: "Blend",
@@ -491,9 +498,28 @@
             shadow_from_back: false,
             diffuser: "Patterned",
         ),
+        // The white moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
+        "insert_white_stipple": (
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
+            metallic: 0.0,
+            roughness: 0.25,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Patterned",
+            normal_texture: "insert_stipple_n",
+            texture_size_mm: (x: 8.0, y: 8.0),
+        ),
         // An insert's red lens: its top, looked through.
         "insert_red": (
             albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.15),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.1,
+            backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
@@ -503,6 +529,10 @@
         // The moulding under an insert's red lens, lit through from its lamp below.
         "insert_red_moulding": (
             albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
             roughness: 0.25,
             transparency: "Blend",
@@ -510,9 +540,28 @@
             shadow_from_back: false,
             diffuser: "Patterned",
         ),
+        // The red moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
+        "insert_red_stipple": (
+            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
+            metallic: 0.0,
+            roughness: 0.25,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Patterned",
+            normal_texture: "insert_stipple_n",
+            texture_size_mm: (x: 8.0, y: 8.0),
+        ),
         // An insert's amber lens: its top, looked through.
         "insert_amber": (
             albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.15),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.1,
+            backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
@@ -522,6 +571,10 @@
         // The moulding under an insert's amber lens, lit through from its lamp below.
         "insert_amber_moulding": (
             albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
             roughness: 0.25,
             transparency: "Blend",
@@ -529,9 +582,28 @@
             shadow_from_back: false,
             diffuser: "Patterned",
         ),
+        // The amber moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
+        "insert_amber_stipple": (
+            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
+            metallic: 0.0,
+            roughness: 0.25,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Patterned",
+            normal_texture: "insert_stipple_n",
+            texture_size_mm: (x: 8.0, y: 8.0),
+        ),
         // An insert's yellow lens: its top, looked through.
         "insert_yellow": (
             albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.15),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.1,
+            backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
@@ -541,6 +613,10 @@
         // The moulding under an insert's yellow lens, lit through from its lamp below.
         "insert_yellow_moulding": (
             albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
             roughness: 0.25,
             transparency: "Blend",
@@ -548,9 +624,28 @@
             shadow_from_back: false,
             diffuser: "Patterned",
         ),
+        // The yellow moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
+        "insert_yellow_stipple": (
+            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
+            metallic: 0.0,
+            roughness: 0.25,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Patterned",
+            normal_texture: "insert_stipple_n",
+            texture_size_mm: (x: 8.0, y: 8.0),
+        ),
         // An insert's green lens: its top, looked through.
         "insert_green": (
             albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.15),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.1,
+            backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
@@ -560,6 +655,10 @@
         // The moulding under an insert's green lens, lit through from its lamp below.
         "insert_green_moulding": (
             albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
             roughness: 0.25,
             transparency: "Blend",
@@ -567,9 +666,28 @@
             shadow_from_back: false,
             diffuser: "Patterned",
         ),
+        // The green moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
+        "insert_green_stipple": (
+            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
+            metallic: 0.0,
+            roughness: 0.25,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Patterned",
+            normal_texture: "insert_stipple_n",
+            texture_size_mm: (x: 8.0, y: 8.0),
+        ),
         // An insert's blue lens: its top, looked through.
         "insert_blue": (
             albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.15),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.1,
+            backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
@@ -579,6 +697,10 @@
         // The moulding under an insert's blue lens, lit through from its lamp below.
         "insert_blue_moulding": (
             albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
             roughness: 0.25,
             transparency: "Blend",
@@ -586,14 +708,45 @@
             shadow_from_back: false,
             diffuser: "Patterned",
         ),
-        // The well under an insert's lens: its reflector, seen through the lens.
-        "insert_well": (
-            albedo: (r: 0.798, g: 0.798, b: 0.798, a: 1.00),
+        // The blue moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
+        "insert_blue_stipple": (
+            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.70),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.42,
+            backlight_clear: 0.56,
+            backlight_sharpness: 12.46,
             metallic: 0.0,
-            roughness: 0.5,
+            roughness: 0.25,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Patterned",
+            normal_texture: "insert_stipple_n",
+            texture_size_mm: (x: 8.0, y: 8.0),
+        ),
+        // The wall of an insert's hole: black, lacquered, as upstream's.
+        "insert_wall": (
+            albedo: (r: 0.000, g: 0.000, b: 0.000, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.3,
+            clearcoat: 0.25,
             casts_shadow: false,
             shadow_from_back: false,
             cull: "Disabled",
+        ),
+        // The diffuser under an insert's lens: dark until its lamp, below it, lights it through.
+        "insert_diffuser": (
+            albedo: (r: 0.906, g: 0.906, b: 0.906, a: 1.00),
+            backlight: (r: 0.80, g: 0.80, b: 0.80),
+            backlight_scatter: 0.6,
+            backlight_clear: 0.3,
+            backlight_sharpness: 12.0,
+            metallic: 0.0,
+            roughness: 1.0,
+            casts_shadow: false,
+            shadow_from_back: false,
+            cull: "Disabled",
+            diffuser: "Matte",
         ),
         // --- rubbers -----------------------------------------------------------
         // Black rubber.

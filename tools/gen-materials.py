@@ -222,19 +222,31 @@ def main():
     # the eye, whose facets catch the light each its own way, which is what
     # draws the pattern. No backlight on the moulding: through it, the facets
     # burnt to one white whether the lamp was lit or not (first insert stills).
+    # The numbers are the author's, set by eye on a lit insert in the editor.
     for colour, lin in INSERT_COLOURS.items():
         out.append(entry("insert_" + colour, "An insert's %s lens: its top, looked through." % colour, [
-            ("albedo", rgba(lin, 0.15)), ("metallic", "0.0"), ("roughness", "0.05"),
-            ("transparency", '"Blend"'), *lamp]))
+            ("albedo", rgba(lin, 0.15)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("backlight_scatter", "0.1"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"),
+            ("roughness", "0.05"), ("transparency", '"Blend"'), *lamp]))
+        moulding = [
+            ("albedo", rgba(lin, 0.7)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("backlight_scatter", "0.42"), ("backlight_clear", "0.56"), ("backlight_sharpness", "12.46"),
+            ("metallic", "0.0"), ("roughness", "0.25"), ("transparency", '"Blend"'), *lamp,
+            ("diffuser", '"Patterned"')]
         out.append(entry("insert_%s_moulding" % colour, "The moulding under an insert's %s lens, lit through "
-                         "from its lamp below." % colour, [
-            ("albedo", rgba(lin, 0.7)), ("metallic", "0.0"), ("roughness", "0.25"), ("transparency", '"Blend"'), *lamp,
-            ("diffuser", '"Patterned"')]))
+                         "from its lamp below." % colour, moulding))
+        out.append(entry("insert_%s_stipple" % colour, "The %s moulding cast in a grid, as a stippled "
+                         "lens is: our own normal map, 1 mm a cell." % colour, moulding + [
+            ("normal_texture", '"insert_stipple_n"'), ("texture_size_mm", "(x: 8.0, y: 8.0)")]))
     # Both sides: upstream models the well as a solid, and the eye sees its
     # inside through the lens.
-    out.append(entry("insert_well", "The well under an insert's lens: its reflector, seen through the lens.", [
-        ("albedo", rgba((0.6, 0.6, 0.6))), ("metallic", "0.0"), ("roughness", "0.5"), *lamp,
-        ("cull", '"Disabled"')]))
+    out.append(entry("insert_wall", "The wall of an insert's hole: black, lacquered, as upstream's.", [
+        ("albedo", rgba((0.0, 0.0, 0.0))), ("metallic", "0.0"), ("roughness", "0.3"),
+        ("clearcoat", "0.25"), *lamp, ("cull", '"Disabled"')]))
+    out.append(entry("insert_diffuser", "The diffuser under an insert's lens: dark until its lamp, below "
+                     "it, lights it through.", [
+        ("albedo", rgba((0.8, 0.8, 0.8))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "1.0"),
+        *lamp, ("cull", '"Disabled"'), ("diffuser", '"Matte"')]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

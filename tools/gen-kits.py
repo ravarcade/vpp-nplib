@@ -1,0 +1,163 @@
+"""Write library/vpp/kits.ron: what the editor puts down from this library.
+
+    python tools/gen-kits.py
+
+A kit is one element as it stands before the author changes anything,
+authored at the origin (Neopin's kits.ron says why). Here they are made from
+tables, because most differ only in the model and the material: one per post
+shape, a few colours of the commonest, and the rubber posts. A model's
+measurements are tools/parts.toml's `params`, which is also what the element
+is given, so a kit draws its model unscaled.
+"""
+
+import os
+import tomllib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "library", "vpp", "kits.ron")
+
+with open(os.path.join(ROOT, "tools", "parts.toml"), "rb") as f:
+    PARTS = {p["name"]: p for p in tomllib.load(f)["part"]}
+
+#: Plastic posts: a clear body with its steel screw. (part, comment)
+PLASTIC_POSTS = [
+    ("post_star_1in", 'A star post, 1" tall.'),
+    ("post_star_1_1_16", 'A star post, 1 1/16" tall: the commonest.'),
+    ("post_star_1_3_16", 'A star post, 1 3/16" tall.'),
+    ("post_star_double_1_1_16", 'A double star post, 1 1/16" tall.'),
+    ("post_star_double_1_1_2", 'A double star post, 1 1/2" tall.'),
+    ("post_faceted_1in", 'A faceted post, 1" tall.'),
+    ("post_faceted_1_3_16", 'A faceted post, 1 3/16" tall.'),
+    ("post_fin_1in", 'A post with concentric fins, 1" tall.'),
+    ("post_fin_1_1_8", 'A post with concentric fins, 1 1/8" tall.'),
+    ("post_mini_plastic", "A mini plastic post."),
+    ("peg_1_1_16", 'A T14 peg, 1 1/16" tall.'),
+    ("peg_1_1_4", 'A T14 peg, 1 1/4" tall.'),
+]
+#: The colours the commonest star post also comes in.
+STAR_COLOURS = ["red", "amber", "yellow", "green", "blue"]
+
+#: Metal posts: (part, comment, sleeve material or None)
+METAL_POSTS = [
+    ("post_hex_1_1_4", 'A hex metal post, 1 1/4".', None),
+    ("post_round_1_1_4", 'A round metal post, 1 1/4".', None),
+    ("post_hex_1_3_16", 'A hex metal post, 1 3/16".', None),
+    ("post_hex_1_1_4_sleeved", 'A hex metal post, 1 1/4", in a black sleeve.', "plastic_black"),
+    ("post_round_1_1_4_sleeved", 'A round metal post, 1 1/4", in a yellow sleeve.', "plastic_yellow"),
+    ("post_hex_1_3_16_sleeved", 'A hex metal post, 1 3/16", in a black sleeve.', "plastic_black"),
+    ("post_mini_1in", 'A mini metal post, 1", cut away where its rubber sits.', None),
+    ("post_mini_1in_full", 'A mini metal post, 1", not cut away.', None),
+    ("post_mini_10", "A mini metal post, #10 thread.", None),
+    ("post_thick", "A thick metal post.", None),
+    ("post_bell_fat_1_2", 'A fat bell post, 1/2".', None),
+    ("post_bell_thin_1_2", 'A thin bell post, 1/2".', None),
+    ("post_bell_thin_1_1_8", 'A thin bell post, 1 1/8".', None),
+    ("post_double_hex", 'A double-bumper post on a hex base, 1 3/16".', None),
+    ("post_double_round", 'A double-bumper post on a round base, 1 3/16".', None),
+    ("post_fastener_long", 'A fastener post, 1 1/4", long thread.', None),
+    ("post_fastener_short", 'A fastener post, 1 1/4", short thread.', None),
+    ("post_wood_screw_1in", 'A metal post on a wood screw, 1".', None),
+]
+
+#: Rubber posts: a metal post and the ring Neopin lays round it, sized as
+#: upstream's rings are. (kit, part, comment, width, height)
+RUBBER_POSTS = [
+    ("rubber_post", "post_hex_1_3_16",
+     'A hex post, 1 3/16", in a white ring 5/16" inside, 18 mm across.', 4.5, 5.5),
+    ("rubber_post_round", "post_round_1_1_4",
+     'A round post, 1 1/4", in the same ring.', 4.45, 5.5),
+    ("rubber_post_mini", "post_mini_1in",
+     'A mini post, 1", in a small white ring 7/16" across.', 1.7, 4.7),
+]
+
+
+def model(part, role):
+    """The asset a part's role is, as convert.py names it."""
+    p = PARTS[part]
+    roles = set(p.get("slots", {}).values())
+    return part if len(roles) <= 1 else "%s_%s" % (part, role)
+
+
+def radius(part):
+    return float(PARTS[part]["params"]["radius_mm"])
+
+
+def kit(name, comment, part, slots, rubber=None, physics=None):
+    item = [
+        '                        kind: "Post",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        radius_mm: %s," % radius(part),
+    ]
+    if rubber:
+        width, height = rubber
+        item += [
+            "                        rubber: (",
+            "                            width_mm: %s," % width,
+            "                            height_mm: %s," % height,
+            "                            corner_mm: %s," % (min(width, height) / 2),
+            "                        ),",
+        ]
+    visual = []
+    for slot, (mesh, material) in slots.items():
+        if mesh:
+            visual.append('                        "%s": (mesh: "%s", material: "%s"),' % (slot, mesh, material))
+        else:
+            visual.append('                        "%s": (material: "%s"),' % (slot, material))
+    out = ["        // %s" % comment,
+           '        "%s": (' % name,
+           '            category: "Post",',
+           "            elements: {",
+           '                "post": (',
+           "                    item: (",
+           *item,
+           "                    ),",
+           "                    visual: {",
+           *visual,
+           "                    },"]
+    if physics:
+        out.append('                    physics_material: "%s",' % physics)
+    out += ["                ),", "            },", "        ),"]
+    return "\n".join(out)
+
+
+def main():
+    kits = []
+    for part, comment in PLASTIC_POSTS:
+        kits.append(kit(part, comment + " Clear.", part, {
+            "body": (model(part, "body"), "clear_clear"),
+            "screw": (model(part, "screw"), "steel")}))
+    for colour in STAR_COLOURS:
+        part = "post_star_1_1_16"
+        kits.append(kit("%s_%s" % (part, colour), 'A star post, 1 1/16" tall, %s.' % colour, part, {
+            "body": (model(part, "body"), "clear_" + colour),
+            "screw": (model(part, "screw"), "steel")}))
+    for part, comment, sleeve in METAL_POSTS:
+        # Clean steel: the dusty one's roughness lets the post reflect mostly
+        # the dark around it, and it read black (first post stills).
+        slots = {"body": (model(part, "body"), "steel")}
+        if sleeve:
+            slots["sleeve"] = (model(part, "sleeve"), sleeve)
+        kits.append(kit(part, comment, part, slots))
+    for name, part, comment, width, height in RUBBER_POSTS:
+        # The element's radius is the core's, the post's own; the ring is
+        # generated outside it, and the ball meets the ring.
+        kits.append(kit(name, comment, part, {
+            "body": (model(part, "body"), "steel"),
+            "rubber": (None, "rubber_white")}, rubber=(width, height), physics="rubber"))
+
+    text = (
+        "#![enable(implicit_some)]\n"
+        "// Written by tools/gen-kits.py: edit that, not this.\n"
+        "(\n"
+        "    format_version: 12,\n"
+        "    kits: {\n"
+        + "\n".join(kits)
+        + "\n    },\n)\n"
+    )
+    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("%s: %d kits" % (os.path.relpath(OUT, ROOT), len(kits)))
+
+
+if __name__ == "__main__":
+    main()

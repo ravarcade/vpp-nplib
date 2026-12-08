@@ -39,7 +39,7 @@ CLEAR_COLOURS = {
 
 #: Metals: (comment, linear colour, roughness).
 METALS = {
-    "steel": ("Bare steel: posts, studs, brackets.", (0.56, 0.57, 0.58), 0.15),
+    "steel": ("Bare steel: posts, studs, brackets.", (0.56, 0.57, 0.58), 0.25),
     "steel_dirty": ("Steel under a table's dust, as upstream's AO-dirt variant: darker and duller.",
                     (0.45, 0.455, 0.46), 0.32),
     "chrome": ("Chromium plating: polished and nearly a mirror.", (0.55, 0.556, 0.554), 0.06),
@@ -53,6 +53,11 @@ METALS = {
     "brass": ("Brass and gold-plated parts.", (1.0, 0.766, 0.366), 0.15),
 }
 
+#: How metallic a metal is drawn. Below a true metal's 1: a table's room is
+#: dark, and a metal that only mirrors it reads black where upstream's, under
+#: a bright sky, reads silver (first post stills); Neopin's own rails are 0.85.
+METALLIC = 0.85
+
 #: Opaque plastics: (comment, linear colour, roughness), from upstream's Principled values.
 PLASTICS = {
     "plastic_black": ("Black glossy plastic: sockets, covers, caps.", (0.01, 0.01, 0.01), 0.14),
@@ -62,6 +67,7 @@ PLASTICS = {
                                   "light through it; here it is opaque, a little brighter.",
                                   (0.6, 0.6, 0.6), 0.14),
     "plastic_nylon": ("White nylon: spacers, nylon nuts.", (0.8, 0.8, 0.8), 0.1),
+    "plastic_yellow": ("Yellow plastic: a post's sleeve.", (0.2049, 0.1741, 0.0), 0.14),
 }
 
 #: Rubbers: (comment, linear colour, roughness).
@@ -73,8 +79,11 @@ RUBBERS = {
     "rubber_red": ("Red rubber: a bat's band.", (0.5, 0.0, 0.0), 0.6),
 }
 
-#: How much of what is behind a clear coloured plastic shows through it.
-CLEAR_ALPHA = 0.55
+#: How much a clear coloured plastic covers what is behind it. Colourless
+#: plastic gets far less: at the coloured plastics' cover its near-white reads
+#: as milk, not as something seen through (first post stills).
+CLEAR_ALPHA = 0.5
+COLOURLESS_ALPHA = 0.2
 CLEAR_ROUGHNESS = 0.1
 
 
@@ -100,7 +109,7 @@ def main():
     out = []
     out.append("        // --- metals " + "-" * 60)
     for name, (comment, lin, rough) in METALS.items():
-        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "1.0"), ("roughness", "%.2f" % rough)]))
+        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "%.2f" % METALLIC), ("roughness", "%.2f" % rough)]))
     out.append("        // --- plastics " + "-" * 58)
     for name, (comment, lin, rough) in PLASTICS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))
@@ -108,7 +117,7 @@ def main():
     for colour, lin in CLEAR_COLOURS.items():
         comment = "Clear %s plastic, seen through." % colour if colour != "clear" else "Clear plastic, seen through."
         out.append(entry("clear_" + colour, comment, [
-            ("albedo", rgba(lin, CLEAR_ALPHA)), ("metallic", "0.0"),
+            ("albedo", rgba(lin, COLOURLESS_ALPHA if colour == "clear" else CLEAR_ALPHA)), ("metallic", "0.0"),
             ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"')]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():

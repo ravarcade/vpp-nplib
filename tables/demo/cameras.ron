@@ -1,0 +1,27 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // The playfield and the backbox above it.
+        (
+            name: "play",
+            eye: (x: 260.0, y: 1750.0, z: 950.0),
+            target: (x: 260.0, y: 150.0, z: 180.0),
+            fov_deg: 42.0,
+        ),
+        // The parts gallery at the top of the playfield.
+        (
+            name: "gallery",
+            eye: (x: 250.0, y: 520.0, z: 260.0),
+            target: (x: 250.0, y: 230.0, z: 0.0),
+            fov_deg: 40.0,
+        ),
+        // The first posts close up: the clear plastic and its screw.
+        (
+            name: "close",
+            eye: (x: 150.0, y: 260.0, z: 90.0),
+            target: (x: 150.0, y: 150.0, z: 10.0),
+            fov_deg: 40.0,
+        ),
+    ],
+)

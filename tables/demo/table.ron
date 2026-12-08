@@ -869,6 +869,465 @@
                 ),
                 visual: {"cutout": (material: "base::drain_edge")},
             ),
+            "post_star_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 70.0, y: 140.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1in_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_1in_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_1_16": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 122.0, y: 140.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_3_16": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 174.0, y: 140.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_3_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_1_3_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_double_1_1_16": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 226.0, y: 140.0),
+                    radius_mm: 9.0,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_double_1_1_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_double_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_double_1_1_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 278.0, y: 140.0),
+                    radius_mm: 9.2,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_double_1_1_2_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_star_double_1_1_2_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_faceted_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 330.0, y: 140.0),
+                    radius_mm: 8.85,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_faceted_1in_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_faceted_1in_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_faceted_1_3_16": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 382.0, y: 140.0),
+                    radius_mm: 8.85,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_faceted_1_3_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_faceted_1_3_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_fin_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 434.0, y: 140.0),
+                    radius_mm: 9.2,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_fin_1in_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_fin_1in_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_fin_1_1_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 70.0, y: 195.0),
+                    radius_mm: 9.2,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_fin_1_1_8_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_fin_1_1_8_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_mini_plastic": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 122.0, y: 195.0),
+                    radius_mm: 5.55,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_mini_plastic_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::post_mini_plastic_screw", material: "vpp::steel"),
+                },
+            ),
+            "peg_1_1_16": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 174.0, y: 195.0),
+                    radius_mm: 3.85,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::peg_1_1_16_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::peg_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "peg_1_1_4": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 226.0, y: 195.0),
+                    radius_mm: 3.85,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::peg_1_1_4_body", material: "vpp::clear_clear"),
+                    "screw": (mesh: "vpp::peg_1_1_4_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_1_16_red": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 278.0, y: 195.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_red"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_1_16_amber": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 330.0, y: 195.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_amber"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_1_16_yellow": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 382.0, y: 195.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_yellow"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_1_16_green": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 434.0, y: 195.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_green"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_star_1_1_16_blue": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 70.0, y: 250.0),
+                    radius_mm: 8.95,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_star_1_1_16_body", material: "vpp::clear_blue"),
+                    "screw": (mesh: "vpp::post_star_1_1_16_screw", material: "vpp::steel"),
+                },
+            ),
+            "post_hex_1_1_4": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 122.0, y: 250.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "post_round_1_1_4": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 174.0, y: 250.0),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "post_hex_1_3_16": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 226.0, y: 250.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_3_16", material: "vpp::steel"),
+                },
+            ),
+            "post_hex_1_1_4_sleeved": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 278.0, y: 250.0),
+                    radius_mm: 5.55,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_1_4_sleeved_body", material: "vpp::steel"),
+                    "sleeve": (mesh: "vpp::post_hex_1_1_4_sleeved_sleeve", material: "vpp::plastic_black"),
+                },
+            ),
+            "post_round_1_1_4_sleeved": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 330.0, y: 250.0),
+                    radius_mm: 5.55,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4_sleeved_body", material: "vpp::steel"),
+                    "sleeve": (mesh: "vpp::post_round_1_1_4_sleeved_sleeve", material: "vpp::plastic_yellow"),
+                },
+            ),
+            "post_hex_1_3_16_sleeved": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 382.0, y: 250.0),
+                    radius_mm: 5.55,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_3_16_sleeved_body", material: "vpp::steel"),
+                    "sleeve": (mesh: "vpp::post_hex_1_3_16_sleeved_sleeve", material: "vpp::plastic_black"),
+                },
+            ),
+            "post_mini_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 434.0, y: 250.0),
+                    radius_mm: 3.85,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_mini_1in", material: "vpp::steel"),
+                },
+            ),
+            "post_mini_1in_full": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 70.0, y: 305.0),
+                    radius_mm: 4.05,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_mini_1in_full", material: "vpp::steel"),
+                },
+            ),
+            "post_mini_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 122.0, y: 305.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_mini_10", material: "vpp::steel"),
+                },
+            ),
+            "post_thick": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 174.0, y: 305.0),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "post_bell_fat_1_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 226.0, y: 305.0),
+                    radius_mm: 6.35,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_bell_fat_1_2", material: "vpp::steel"),
+                },
+            ),
+            "post_bell_thin_1_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 278.0, y: 305.0),
+                    radius_mm: 4.75,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_bell_thin_1_2", material: "vpp::steel"),
+                },
+            ),
+            "post_bell_thin_1_1_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 330.0, y: 305.0),
+                    radius_mm: 6.7,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_bell_thin_1_1_8", material: "vpp::steel"),
+                },
+            ),
+            "post_double_hex": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 382.0, y: 305.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_double_hex", material: "vpp::steel"),
+                },
+            ),
+            "post_double_round": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 434.0, y: 305.0),
+                    radius_mm: 4.6,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_double_round", material: "vpp::steel"),
+                },
+            ),
+            "post_fastener_long": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 70.0, y: 360.0),
+                    radius_mm: 4.45,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_fastener_long", material: "vpp::steel"),
+                },
+            ),
+            "post_fastener_short": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 122.0, y: 360.0),
+                    radius_mm: 4.45,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_fastener_short", material: "vpp::steel"),
+                },
+            ),
+            "post_wood_screw_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 174.0, y: 360.0),
+                    radius_mm: 4.05,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_wood_screw_1in", material: "vpp::steel"),
+                },
+            ),
+            "rubber_post": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 226.0, y: 360.0),
+                    radius_mm: 4.6,
+                    rubber: (
+                        width_mm: 4.5,
+                        height_mm: 5.5,
+                        corner_mm: 2.25,
+                    ),
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_hex_1_3_16", material: "vpp::steel"),
+                    "rubber": (material: "vpp::rubber_white"),
+                },
+                physics_material: "vpp::rubber",
+            ),
+            "rubber_post_round": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 278.0, y: 360.0),
+                    radius_mm: 4.65,
+                    rubber: (
+                        width_mm: 4.45,
+                        height_mm: 5.5,
+                        corner_mm: 2.225,
+                    ),
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                    "rubber": (material: "vpp::rubber_white"),
+                },
+                physics_material: "vpp::rubber",
+            ),
+            "rubber_post_mini": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 330.0, y: 360.0),
+                    radius_mm: 3.85,
+                    rubber: (
+                        width_mm: 1.7,
+                        height_mm: 4.7,
+                        corner_mm: 0.85,
+                    ),
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_mini_1in", material: "vpp::steel"),
+                    "rubber": (material: "vpp::rubber_white"),
+                },
+                physics_material: "vpp::rubber",
+            ),
         },
     ),
 )

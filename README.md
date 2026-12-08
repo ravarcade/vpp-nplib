@@ -45,7 +45,12 @@ holds, for finding an object's name and materials.
 
 Materials are not converted: `library/vpp/materials.ron` is written by
 `python tools/gen-materials.py` from a palette of upstream's own numbers,
-which `tools/blender/materials.py` reads out of a .blend.
+which `tools/blender/materials.py` reads out of a .blend. The kits are
+written by `python tools/gen-kits.py`, and `project.ron` by the converter.
+
+`tools/blender/reference.py` renders upstream parts in Cycles, to hold a
+Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
+--shot-camera 2`; the demo's second camera looks at its parts gallery).
 
 ## Licence
 

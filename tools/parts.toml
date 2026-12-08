@@ -17,35 +17,268 @@
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
 #   tris      a budget of its own, below the profile's
+#   kind      the element kind its models fit (project.ron's `fits`); each
+#             role's model fits the slot named for the role, a model of one
+#             material the slot `slot` names (default "body")
+#   params    the model's own measurements, as the kind reads them (ADR-0045)
+#
+# project.ron of each profile's library is written from this: [library] and an
+# asset per model. Nothing else is in it.
+
+[library]
+author = "vpp"
+version = "0.1.0"
 
 [profile.full]
 library = "vpp"
+name = "vpp"
 tris = 10000
 
 [profile.lite]
 library = "vpp_lite"
+name = "vpp lite"
 tris = 2000
 
-# --- the converter's own test set (task 2) ---------------------------------
+# --- posts: plastic, a clear body and its screw ------------------------------
 
 [[part]]
 name = "post_star_1in"
 blend = "Posts/Plastic Posts.blend"
 object = 'Post - Plastic - Star - 1" - Clear'
-slots = { "Plastic - Peg Clear" = "plastic", "Metal - Steel" = "screw" }
+kind = "Post"
+params = { radius_mm = 8.95 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
 
 [[part]]
-name = "rubber_post_oval"
+name = "post_star_1_1_16"
 blend = "Posts/Plastic Posts.blend"
-object = "Rubber - Post - Oval"
+object = 'Post - Plastic - Star - 1 1/16" - Clear'
+kind = "Post"
+params = { radius_mm = 8.95 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
 
 [[part]]
-name = "kicker_williams_seat"
-blend = "Kickers/Kickers.blend"
-object = "Kicker - Williams - Seat"
+name = "post_star_1_3_16"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Star - 1 3/16" - Clear'
+kind = "Post"
+params = { radius_mm = 8.95 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
 
 [[part]]
-name = "scoop_capcom"
-blend = "Kickers/Kickers.blend"
-object = "Scoop - Capcom"
-join = true
+name = "post_star_double_1_1_16"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Star - Double - 1 1/16" - Clear'
+kind = "Post"
+params = { radius_mm = 9 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "post_star_double_1_1_2"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Star - Double - 1 1/2" - Clear'
+kind = "Post"
+params = { radius_mm = 9.2 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "post_faceted_1in"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Faceted - 1" - Clear'
+kind = "Post"
+params = { radius_mm = 8.85 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "post_faceted_1_3_16"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Faceted - 1 3/16" - Clear'
+kind = "Post"
+params = { radius_mm = 8.85 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "post_fin_1in"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Concentric Fin - 1" - Clear'
+kind = "Post"
+params = { radius_mm = 9.2 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "post_fin_1_1_8"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Concentric Fin - 1 1/8" - Clear'
+kind = "Post"
+params = { radius_mm = 9.2 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "post_mini_plastic"
+blend = "Posts/Plastic Posts.blend"
+object = "Post - Plastic - Mini - Clear"
+kind = "Post"
+params = { radius_mm = 5.55 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "peg_1_1_16"
+blend = "Posts/Plastic Posts.blend"
+object = 'Pegs - Plastic - T14 - 1 1/16" - Clear'
+kind = "Post"
+params = { radius_mm = 3.85 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "peg_1_1_4"
+blend = "Posts/Plastic Posts.blend"
+object = 'Pegs - Plastic - T14 - 1 1/4" - Clear'
+kind = "Post"
+params = { radius_mm = 3.85 }
+slots = { "Plastic - Peg Clear" = "body", "Metal - Steel" = "screw" }
+
+# --- posts: metal ----------------------------------------------------------
+
+[[part]]
+name = "post_hex_1_1_4"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"1/4 - Hex'
+kind = "Post"
+params = { radius_mm = 4.6 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_round_1_1_4"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"1/4 - Round'
+kind = "Post"
+params = { radius_mm = 4.65 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_hex_1_3_16"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"3/16 - Hex'
+kind = "Post"
+params = { radius_mm = 4.6 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_hex_1_1_4_sleeved"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"1/4 - Hex - with 1"1/16 Sleeve'
+kind = "Post"
+params = { radius_mm = 5.55 }
+slots = { "Metal - Steel with AO dirt" = "body", "Plastic - Sleeve Black" = "sleeve" }
+
+[[part]]
+name = "post_round_1_1_4_sleeved"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"1/4 - Round - with 1"1/16 Sleeve'
+kind = "Post"
+params = { radius_mm = 5.55 }
+slots = { "Metal - Steel with AO dirt" = "body", "Plastic - Sleeve Yellow" = "sleeve" }
+
+[[part]]
+name = "post_hex_1_3_16_sleeved"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"3/16 - Hex - with 1"1/16 Sleeve'
+kind = "Post"
+params = { radius_mm = 5.55 }
+slots = { "Metal - Steel with AO dirt" = "body", "Plastic - Sleeve Black" = "sleeve" }
+
+[[part]]
+name = "post_mini_1in"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Mini Post - 1"'
+kind = "Post"
+params = { radius_mm = 3.85 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_mini_1in_full"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Mini Post - 1" - No Cut Away'
+kind = "Post"
+params = { radius_mm = 4.05 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_mini_10"
+blend = "Posts/Metal Posts.blend"
+object = "Post - Metal - Mini #10"
+kind = "Post"
+params = { radius_mm = 4.6 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_thick"
+blend = "Posts/Metal Posts.blend"
+object = "Post - Metal - Thick"
+kind = "Post"
+params = { radius_mm = 4.4 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_bell_fat_1_2"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Bell Post  - Fat 1/2"'
+kind = "Post"
+params = { radius_mm = 6.35 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_bell_thin_1_2"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Bell Post - Thin 1/2"'
+kind = "Post"
+params = { radius_mm = 4.75 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_bell_thin_1_1_8"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Bell Post - Thin 1"1/8'
+kind = "Post"
+params = { radius_mm = 6.7 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_double_hex"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Double Bumper - 1 3/16" - Hex Base'
+kind = "Post"
+params = { radius_mm = 4.6 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_double_round"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - Double Bumper - 1 3/16" - Round Base'
+kind = "Post"
+params = { radius_mm = 4.6 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_fastener_long"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"1/4 - Fastener Long Thread'
+kind = "Post"
+params = { radius_mm = 4.45 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_fastener_short"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1"1/4 - Fastener Short Thread'
+kind = "Post"
+params = { radius_mm = 4.45 }
+slots = { "Metal - Steel with AO dirt" = "body" }
+
+[[part]]
+name = "post_wood_screw_1in"
+blend = "Posts/Metal Posts.blend"
+object = 'Post - Metal - 1" - Wood Screw'
+kind = "Post"
+params = { radius_mm = 4.05 }
+slots = { "Metal - Steel with AO dirt" = "body" }

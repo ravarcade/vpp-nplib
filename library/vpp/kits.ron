@@ -1,0 +1,656 @@
+#![enable(implicit_some)]
+// Written by tools/gen-kits.py: edit that, not this.
+(
+    format_version: 12,
+    kits: {
+        // A star post, 1" tall. Clear.
+        "post_star_1in": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1in_body", material: "clear_clear"),
+                        "screw": (mesh: "post_star_1in_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 1/16" tall: the commonest. Clear.
+        "post_star_1_1_16": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_1_16_body", material: "clear_clear"),
+                        "screw": (mesh: "post_star_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 3/16" tall. Clear.
+        "post_star_1_3_16": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_3_16_body", material: "clear_clear"),
+                        "screw": (mesh: "post_star_1_3_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A double star post, 1 1/16" tall. Clear.
+        "post_star_double_1_1_16": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 9.0,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_double_1_1_16_body", material: "clear_clear"),
+                        "screw": (mesh: "post_star_double_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A double star post, 1 1/2" tall. Clear.
+        "post_star_double_1_1_2": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 9.2,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_double_1_1_2_body", material: "clear_clear"),
+                        "screw": (mesh: "post_star_double_1_1_2_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A faceted post, 1" tall. Clear.
+        "post_faceted_1in": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.85,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_faceted_1in_body", material: "clear_clear"),
+                        "screw": (mesh: "post_faceted_1in_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A faceted post, 1 3/16" tall. Clear.
+        "post_faceted_1_3_16": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.85,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_faceted_1_3_16_body", material: "clear_clear"),
+                        "screw": (mesh: "post_faceted_1_3_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A post with concentric fins, 1" tall. Clear.
+        "post_fin_1in": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 9.2,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_fin_1in_body", material: "clear_clear"),
+                        "screw": (mesh: "post_fin_1in_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A post with concentric fins, 1 1/8" tall. Clear.
+        "post_fin_1_1_8": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 9.2,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_fin_1_1_8_body", material: "clear_clear"),
+                        "screw": (mesh: "post_fin_1_1_8_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A mini plastic post. Clear.
+        "post_mini_plastic": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 5.55,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_mini_plastic_body", material: "clear_clear"),
+                        "screw": (mesh: "post_mini_plastic_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A T14 peg, 1 1/16" tall. Clear.
+        "peg_1_1_16": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 3.85,
+                    ),
+                    visual: {
+                        "body": (mesh: "peg_1_1_16_body", material: "clear_clear"),
+                        "screw": (mesh: "peg_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A T14 peg, 1 1/4" tall. Clear.
+        "peg_1_1_4": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 3.85,
+                    ),
+                    visual: {
+                        "body": (mesh: "peg_1_1_4_body", material: "clear_clear"),
+                        "screw": (mesh: "peg_1_1_4_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 1/16" tall, red.
+        "post_star_1_1_16_red": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_1_16_body", material: "clear_red"),
+                        "screw": (mesh: "post_star_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 1/16" tall, amber.
+        "post_star_1_1_16_amber": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_1_16_body", material: "clear_amber"),
+                        "screw": (mesh: "post_star_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 1/16" tall, yellow.
+        "post_star_1_1_16_yellow": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_1_16_body", material: "clear_yellow"),
+                        "screw": (mesh: "post_star_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 1/16" tall, green.
+        "post_star_1_1_16_green": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_1_16_body", material: "clear_green"),
+                        "screw": (mesh: "post_star_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A star post, 1 1/16" tall, blue.
+        "post_star_1_1_16_blue": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 8.95,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_star_1_1_16_body", material: "clear_blue"),
+                        "screw": (mesh: "post_star_1_1_16_screw", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A hex metal post, 1 1/4".
+        "post_hex_1_1_4": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.6,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_hex_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A round metal post, 1 1/4".
+        "post_round_1_1_4": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A hex metal post, 1 3/16".
+        "post_hex_1_3_16": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.6,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_hex_1_3_16", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A hex metal post, 1 1/4", in a black sleeve.
+        "post_hex_1_1_4_sleeved": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 5.55,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_hex_1_1_4_sleeved_body", material: "steel"),
+                        "sleeve": (mesh: "post_hex_1_1_4_sleeved_sleeve", material: "plastic_black"),
+                    },
+                ),
+            },
+        ),
+        // A round metal post, 1 1/4", in a yellow sleeve.
+        "post_round_1_1_4_sleeved": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 5.55,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4_sleeved_body", material: "steel"),
+                        "sleeve": (mesh: "post_round_1_1_4_sleeved_sleeve", material: "plastic_yellow"),
+                    },
+                ),
+            },
+        ),
+        // A hex metal post, 1 3/16", in a black sleeve.
+        "post_hex_1_3_16_sleeved": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 5.55,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_hex_1_3_16_sleeved_body", material: "steel"),
+                        "sleeve": (mesh: "post_hex_1_3_16_sleeved_sleeve", material: "plastic_black"),
+                    },
+                ),
+            },
+        ),
+        // A mini metal post, 1", cut away where its rubber sits.
+        "post_mini_1in": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 3.85,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_mini_1in", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A mini metal post, 1", not cut away.
+        "post_mini_1in_full": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.05,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_mini_1in_full", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A mini metal post, #10 thread.
+        "post_mini_10": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.6,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_mini_10", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A thick metal post.
+        "post_thick": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.4,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_thick", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A fat bell post, 1/2".
+        "post_bell_fat_1_2": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 6.35,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_bell_fat_1_2", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A thin bell post, 1/2".
+        "post_bell_thin_1_2": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.75,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_bell_thin_1_2", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A thin bell post, 1 1/8".
+        "post_bell_thin_1_1_8": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 6.7,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_bell_thin_1_1_8", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A double-bumper post on a hex base, 1 3/16".
+        "post_double_hex": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.6,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_double_hex", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A double-bumper post on a round base, 1 3/16".
+        "post_double_round": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.6,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_double_round", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A fastener post, 1 1/4", long thread.
+        "post_fastener_long": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.45,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_fastener_long", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A fastener post, 1 1/4", short thread.
+        "post_fastener_short": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.45,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_fastener_short", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A metal post on a wood screw, 1".
+        "post_wood_screw_1in": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.05,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_wood_screw_1in", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A hex post, 1 3/16", in a white ring 5/16" inside, 18 mm across.
+        "rubber_post": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.6,
+                        rubber: (
+                            width_mm: 4.5,
+                            height_mm: 5.5,
+                            corner_mm: 2.25,
+                        ),
+                    ),
+                    visual: {
+                        "body": (mesh: "post_hex_1_3_16", material: "steel"),
+                        "rubber": (material: "rubber_white"),
+                    },
+                    physics_material: "rubber",
+                ),
+            },
+        ),
+        // A round post, 1 1/4", in the same ring.
+        "rubber_post_round": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 4.65,
+                        rubber: (
+                            width_mm: 4.45,
+                            height_mm: 5.5,
+                            corner_mm: 2.225,
+                        ),
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                        "rubber": (material: "rubber_white"),
+                    },
+                    physics_material: "rubber",
+                ),
+            },
+        ),
+        // A mini post, 1", in a small white ring 7/16" across.
+        "rubber_post_mini": (
+            category: "Post",
+            elements: {
+                "post": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 3.85,
+                        rubber: (
+                            width_mm: 1.7,
+                            height_mm: 4.7,
+                            corner_mm: 0.85,
+                        ),
+                    ),
+                    visual: {
+                        "body": (mesh: "post_mini_1in", material: "steel"),
+                        "rubber": (material: "rubber_white"),
+                    },
+                    physics_material: "rubber",
+                ),
+            },
+        ),
+    },
+)

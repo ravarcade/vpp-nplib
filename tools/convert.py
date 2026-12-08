@@ -75,7 +75,12 @@ def main():
             sys.exit("%s: Blender failed" % blend)
 
     cook = cook_mesh()
-    assets = os.path.join(ROOT, "library", profile["library"], "assets")
+    library = os.path.join(ROOT, "library", profile["library"])
+    assets = os.path.join(library, "assets")
+    if not a.only:
+        # A whole run is the whole library: a model no part names any more
+        # goes with it.
+        shutil.rmtree(assets, ignore_errors=True)
     os.makedirs(assets, exist_ok=True)
     rows = [json.loads(l) for l in open(report, encoding="utf-8")]
     for row in rows:
@@ -93,6 +98,68 @@ def main():
     with open(report, "w", encoding="utf-8") as f:
         for row in rows:
             f.write(json.dumps(row) + "\n")
+
+    write_project(parts, profile, library)
+    if profile["library"] != MAIN:
+        # A second build is the same library at another budget: everything
+        # that is not a model is the main one's, by the same names.
+        for name in SHARED:
+            src = os.path.join(ROOT, "library", MAIN, name)
+            if os.path.exists(src):
+                shutil.copyfile(src, os.path.join(library, name))
+
+
+#: The library the documents are written into; other profiles copy them.
+MAIN = "vpp"
+#: What a second build takes from the main one unchanged.
+SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron")
+
+
+def write_project(parts, profile, library):
+    """project.ron: the library's header, and an asset per model in assets/.
+
+    Every part's models are found by name — `<name>.npmesh`, or
+    `<name>_<role>.npmesh` for each role its slots give — so a narrowed run
+    still writes the whole index, of whatever the directory holds."""
+    present = set(os.listdir(os.path.join(library, "assets")))
+    head = parts["library"]
+    rows = []
+    for part in parts["part"]:
+        roles = sorted(set(part.get("slots", {}).values()))
+        found = []
+        if part["name"] + ".npmesh" in present:
+            found.append((part["name"], part.get("slot", "body")))
+        found += [(part["name"] + "_" + r, r) for r in roles if "%s_%s.npmesh" % (part["name"], r) in present]
+        for stem, slot in found:
+            fields = ['path: "assets/%s.npmesh"' % stem, 'kind: "Mesh"']
+            if "kind" in part:
+                fields.append('fits: (kind: "%s", slot: "%s")' % (part["kind"], slot))
+            if part.get("params"):
+                fields.append("params: {%s}" % ", ".join(
+                    '"%s": %s' % (k, float(v)) for k, v in sorted(part["params"].items())))
+            rows.append('        "%s": (%s),' % (stem, ", ".join(fields)))
+    text = "\n".join([
+        "#![enable(implicit_some)]",
+        "// Written by tools/convert.py from tools/parts.toml: edit that, not this.",
+        "// CC BY-SA 4.0, as the models are: LICENSE.md and CREDITS.md beside this",
+        "// file travel in the package.",
+        "(",
+        "    format_version: 5,",
+        '    name: "%s",' % profile.get("name", profile["library"]),
+        '    author: "%s",' % head["author"],
+        '    version: "%s",' % head["version"],
+        '    min_player_version: "0.0.1",',
+        "    layers: {},",
+        "    assets: {",
+        *rows,
+        "    },",
+        "    libraries: [],",
+        ")",
+        "",
+    ])
+    with open(os.path.join(library, "project.ron"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("%s: %d models" % (os.path.relpath(os.path.join(library, "project.ron"), ROOT), len(rows)))
 
 
 def cook_mesh():

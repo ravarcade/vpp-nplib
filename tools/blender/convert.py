@@ -14,8 +14,9 @@ taken from this file it works on a copy, so the upstream file is never changed
    there instead, for a part set into the playfield; `object` keeps upstream's
    own. `offset_mm` then moves the model by that much in Blender's axes.
    `turn_deg` turns it about the vertical first.
-3. **Its budget.** Over the profile's triangle count, a collapse decimation
-   brings it down to it, applied as the render applies modifiers.
+3. **Its budget.** Over the smallest of the profile's triangle count, its
+   kind's in that profile and its own, a collapse decimation brings it down
+   to it, applied as the render applies modifiers.
 4. **Export.** Neopin's own `asset-gen/blender/export.py` writes it: authoring
    axes, millimetres, the model's unwrap, one file per material it wears.
 
@@ -40,6 +41,7 @@ import export  # noqa: E402  (Neopin's, found through the path above)
 with open(parts_path, "rb") as f:
     parts = tomllib.load(f)
 budget = parts["profile"][profile]["tris"]
+kind_budget = parts["profile"][profile].get("kinds", {})
 here = os.path.normcase(os.path.abspath(bpy.data.filepath))
 deps = bpy.context.evaluated_depsgraph_get
 
@@ -178,7 +180,8 @@ def convert(part):
     lo, hi = place(obj, part)
 
     before = triangles(obj)
-    limit = part.get("tris", budget)
+    # The smallest that applies: the part's own, its kind's, the profile's.
+    limit = min(part.get("tris", budget), kind_budget.get(part.get("kind"), budget), budget)
     if before > limit:
         mod = obj.modifiers.new("vpp budget", "DECIMATE")
         mod.decimate_type = "COLLAPSE"

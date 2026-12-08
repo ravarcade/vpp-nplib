@@ -1,7 +1,8 @@
 # What the converter takes out of upstream/pinball-parts, and as what.
 #
 # [profile.<name>]  one build of the library: where it goes, and the most
-#                   triangles a part may keep (a part may ask for fewer, `tris`).
+#                   triangles a part may keep; `kinds` lowers that for every
+#                   part of a kind (a part may ask for fewer still, `tris`).
 #
 # [[part]]
 #   name      the vpp model's name; its files are assets/<name>.npmesh, or
@@ -33,6 +34,8 @@ version = "0.1.0"
 library = "vpp"
 name = "vpp"
 tris = 10000
+# A table may stand 50 posts: one is worth a few thousand triangles, not ten.
+kinds = { Post = 4000 }
 
 [profile.lite]
 library = "vpp_lite"

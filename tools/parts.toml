@@ -41,6 +41,7 @@ kinds = { Post = 4000 }
 library = "vpp_lite"
 name = "vpp lite"
 tris = 2000
+kinds = { Post = 1000 }
 
 # --- posts: plastic, a clear body and its screw ------------------------------
 

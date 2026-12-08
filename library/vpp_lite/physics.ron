@@ -1,0 +1,20 @@
+#![enable(implicit_some)]
+// The surfaces this library's kits name: only named entries, so mounting it
+// sets none of a table's own numbers. The values are Neopin's own `base`
+// library's, so a rubber here bounces as one there does.
+(
+    format_version: 21,
+    materials: {
+        "rubber": (
+            restitution: 0.35,
+            friction: 0.85,
+            restitution_combine: "Max",
+            friction_combine: "Average",
+            restitution_falloff: (
+                restitution_slow: 0.55,
+                restitution_fast: 0.08,
+                restitution_speed: 1.2,
+            ),
+        ),
+    },
+)

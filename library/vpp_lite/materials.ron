@@ -1,0 +1,199 @@
+#![enable(implicit_some)]
+// Written by tools/gen-materials.py from its palette: edit that, not this.
+(
+    format_version: 1,
+    materials: {
+        // --- metals ------------------------------------------------------------
+        // Bare steel: posts, studs, brackets.
+        "steel": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.25,
+        ),
+        // Steel under a table's dust, as upstream's AO-dirt variant: darker and duller.
+        "steel_dirty": (
+            albedo: (r: 0.701, g: 0.705, b: 0.708, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.32,
+        ),
+        // Chromium plating: polished and nearly a mirror.
+        "chrome": (
+            albedo: (r: 0.767, g: 0.771, b: 0.770, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.06,
+        ),
+        // Zinc-plated hardware: screws, nuts, washers.
+        "zinc": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.20,
+        ),
+        // Zinc under dust.
+        "zinc_dirty": (
+            albedo: (r: 0.735, g: 0.715, b: 0.694, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.35,
+        ),
+        // Aluminium: rails, guides, brackets.
+        "aluminium": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.18,
+        ),
+        // Polished aluminium.
+        "aluminium_polished": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.08,
+        ),
+        // Aluminium under dust.
+        "aluminium_dirty": (
+            albedo: (r: 0.881, g: 0.883, b: 0.886, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.34,
+        ),
+        // Copper: coil wire, contacts.
+        "copper": (
+            albedo: (r: 0.980, g: 0.819, b: 0.760, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.15,
+        ),
+        // Silver: switch contacts.
+        "silver": (
+            albedo: (r: 0.988, g: 0.982, b: 0.962, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.08,
+        ),
+        // Brass and gold-plated parts.
+        "brass": (
+            albedo: (r: 1.000, g: 0.889, b: 0.639, a: 1.00),
+            metallic: 0.85,
+            roughness: 0.15,
+        ),
+        // --- plastics ----------------------------------------------------------
+        // Black glossy plastic: sockets, covers, caps.
+        "plastic_black": (
+            albedo: (r: 0.100, g: 0.100, b: 0.100, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.14,
+        ),
+        // Grey glossy plastic.
+        "plastic_gray": (
+            albedo: (r: 0.418, g: 0.418, b: 0.418, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.14,
+        ),
+        // White glossy plastic.
+        "plastic_white": (
+            albedo: (r: 0.690, g: 0.690, b: 0.690, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.14,
+        ),
+        // Milky white plastic: spools, solenoid sleeves. Upstream lets light through it; here it is opaque, a little brighter.
+        "plastic_white_translucent": (
+            albedo: (r: 0.798, g: 0.798, b: 0.798, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.14,
+        ),
+        // White nylon: spacers, nylon nuts.
+        "plastic_nylon": (
+            albedo: (r: 0.906, g: 0.906, b: 0.906, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.10,
+        ),
+        // Yellow plastic: a post's sleeve.
+        "plastic_yellow": (
+            albedo: (r: 0.490, g: 0.454, b: 0.000, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.14,
+        ),
+        // --- clear coloured plastic: posts, pegs, lane guides -----------------
+        // Clear plastic, seen through.
+        "clear_clear": (
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.20),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear red plastic, seen through.
+        "clear_red": (
+            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear amber plastic, seen through.
+        "clear_amber": (
+            albedo: (r: 0.955, g: 0.469, b: 0.000, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear orange plastic, seen through.
+        "clear_orange": (
+            albedo: (r: 0.955, g: 0.648, b: 0.000, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear yellow plastic, seen through.
+        "clear_yellow": (
+            albedo: (r: 0.955, g: 0.896, b: 0.000, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear green plastic, seen through.
+        "clear_green": (
+            albedo: (r: 0.000, g: 0.955, b: 0.000, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear blue plastic, seen through.
+        "clear_blue": (
+            albedo: (r: 0.205, g: 0.568, b: 0.955, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // Clear teal plastic, seen through.
+        "clear_teal": (
+            albedo: (r: 0.000, g: 0.748, b: 0.955, a: 0.50),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+        ),
+        // --- rubbers -----------------------------------------------------------
+        // Black rubber.
+        "rubber_black": (
+            albedo: (r: 0.095, g: 0.095, b: 0.093, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.60,
+        ),
+        // White rubber: the usual ring on a post.
+        "rubber_white": (
+            albedo: (r: 0.780, g: 0.771, b: 0.758, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.50,
+        ),
+        // Blue rubber.
+        "rubber_blue": (
+            albedo: (r: 0.151, g: 0.150, b: 0.432, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.60,
+        ),
+        // Magenta rubber.
+        "rubber_magenta": (
+            albedo: (r: 0.403, g: 0.192, b: 0.196, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.60,
+        ),
+        // Red rubber: a bat's band.
+        "rubber_red": (
+            albedo: (r: 0.735, g: 0.000, b: 0.000, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.60,
+        ),
+    },
+)

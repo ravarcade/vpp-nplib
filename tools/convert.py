@@ -112,7 +112,7 @@ def main():
 #: The library the documents are written into; other profiles copy them.
 MAIN = "vpp"
 #: What a second build takes from the main one unchanged.
-SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron")
+SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron", "physics.ron")
 
 
 def write_project(parts, profile, library):

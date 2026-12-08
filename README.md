@@ -52,6 +52,18 @@ written by `python tools/gen-kits.py`, and `project.ron` by the converter.
 Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
 --shot-camera 2`; the demo's second camera looks at its parts gallery).
 
+## Two builds
+
+`library/vpp_lite` is the same library at a lower triangle budget, by the same
+names (`--profile lite`). A table takes it with one line,
+`(name: "vpp_lite", version: "0.1.0", alias: "vpp")`, and
+`python tools/lite-table.py tables/demo` makes such a copy in `build/tables/`,
+to hold one frame time against the other:
+
+```powershell
+./tools/np.ps1 player --table C:\work\vpp\build\tables\demo_lite --perf 600 --perf-size 3840x2160
+```
+
 ## Licence
 
 `library/vpp` is CC BY-SA 4.0, as the models it is made from are: see its

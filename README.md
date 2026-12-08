@@ -24,6 +24,25 @@ Neopin's libraries, so a table here finds both `vpp` and `base`:
 It expects the Neopin checkout beside this one (`../np`), or at
 `$env:NEOPIN_ROOT`.
 
+## Converting
+
+`tools/parts.toml` lists what is taken out of upstream and as what: the
+object, the role each of its materials plays, where its origin goes, its
+triangle budget. `tools/convert.py` builds it:
+
+```powershell
+./tools/fetch-upstream.ps1              # once: upstream/pinball-parts
+python tools/convert.py                 # library/vpp/assets, ≤ 10k triangles a part
+python tools/convert.py --profile lite  # library/vpp_lite/assets, ≤ 2k
+python tools/convert.py --only post_star_1in
+```
+
+One Blender run per .blend (`tools/blender/convert.py`), each opened with
+scripts disabled, writes Neopin's intermediate through Neopin's own
+`asset-gen/blender/export.py`; Neopin's `cook-mesh` makes the `.npmesh`. Both
+come from the Neopin checkout. `tools/blender/inventory.py` lists what a .blend
+holds, for finding an object's name and materials.
+
 ## Licence
 
 `library/vpp` is CC BY-SA 4.0, as the models it is made from are: see its

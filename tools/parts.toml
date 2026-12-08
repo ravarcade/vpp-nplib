@@ -1,0 +1,51 @@
+# What the converter takes out of upstream/pinball-parts, and as what.
+#
+# [profile.<name>]  one build of the library: where it goes, and the most
+#                   triangles a part may keep (a part may ask for fewer, `tris`).
+#
+# [[part]]
+#   name      the vpp model's name; its files are assets/<name>.npmesh, or
+#             assets/<name>_<role>.npmesh for each role it wears
+#   blend     the .blend under upstream/pinball-parts
+#   object    the object's name in it
+#   slots     upstream material → the role it plays in this part; the role
+#             names the file, and two materials given one role are one model
+#   origin    base (default): the middle of the footprint, on the lowest point
+#             top:            the same, on the highest point
+#             object:         upstream's own origin
+#   offset_mm moved by this much after the origin, in Blender's axes (+Y away)
+#   turn_deg  turned about the vertical before the origin is taken
+#   join      true: the object's children joined into it
+#   tris      a budget of its own, below the profile's
+
+[profile.full]
+library = "vpp"
+tris = 10000
+
+[profile.lite]
+library = "vpp_lite"
+tris = 2000
+
+# --- the converter's own test set (task 2) ---------------------------------
+
+[[part]]
+name = "post_star_1in"
+blend = "Posts/Plastic Posts.blend"
+object = 'Post - Plastic - Star - 1" - Clear'
+slots = { "Plastic - Peg Clear" = "plastic", "Metal - Steel" = "screw" }
+
+[[part]]
+name = "rubber_post_oval"
+blend = "Posts/Plastic Posts.blend"
+object = "Rubber - Post - Oval"
+
+[[part]]
+name = "kicker_williams_seat"
+blend = "Kickers/Kickers.blend"
+object = "Kicker - Williams - Seat"
+
+[[part]]
+name = "scoop_capcom"
+blend = "Kickers/Kickers.blend"
+object = "Scoop - Capcom"
+join = true

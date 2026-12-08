@@ -1,0 +1,214 @@
+"""Turn the parts one .blend holds into the intermediate Neopin's cook reads.
+
+    blender --background --disable-autoexec <file.blend> --python convert.py -- \\
+        <parts.toml> <profile> <out dir> <neopin root> <report.jsonl> <upstream dir>
+
+Run by `tools/convert.py`, once per .blend the parts list names. For each part
+taken from this file it works on a copy, so the upstream file is never changed
+(it is not saved either):
+
+1. **One mesh.** A curve becomes the mesh its bevel draws; with `join`, the
+   object's children are joined into it, each in place.
+2. **Its origin.** `base` — the middle of its footprint, on its lowest point —
+   is how a Neopin part stands on what hosts it. `top` puts the highest point
+   there instead, for a part set into the playfield; `object` keeps upstream's
+   own. `offset_mm` then moves the model by that much in Blender's axes.
+   `turn_deg` turns it about the vertical first.
+3. **Its budget.** Over the profile's triangle count, a collapse decimation
+   brings it down to it, applied as the render applies modifiers.
+4. **Export.** Neopin's own `asset-gen/blender/export.py` writes it: authoring
+   axes, millimetres, the model's unwrap, one file per material it wears.
+
+A row per part goes to the report: triangles before and after, the size in
+millimetres, the files written.
+"""
+
+import json
+import math
+import os
+import sys
+import tomllib
+
+import bpy
+from mathutils import Matrix, Vector
+
+args = sys.argv[sys.argv.index("--") + 1 :]
+parts_path, profile, out_dir, np_root, report_path, upstream = args
+sys.path.append(os.path.join(np_root, "asset-gen", "blender"))
+import export  # noqa: E402  (Neopin's, found through the path above)
+
+with open(parts_path, "rb") as f:
+    parts = tomllib.load(f)
+budget = parts["profile"][profile]["tris"]
+here = os.path.normcase(os.path.abspath(bpy.data.filepath))
+deps = bpy.context.evaluated_depsgraph_get
+
+
+def mine(part):
+    return os.path.normcase(os.path.abspath(os.path.join(upstream, part["blend"]))) == here
+
+
+def triangles(obj):
+    ev = obj.evaluated_get(deps())
+    me = ev.to_mesh()
+    n = sum(len(p.vertices) - 2 for p in me.polygons)
+    ev.to_mesh_clear()
+    return n
+
+
+def as_mesh(obj, name):
+    """A new mesh object of what `obj` draws, with its world matrix: its
+    modifiers as the render applies them, as export.py would evaluate them —
+    the copy carries none, so it is evaluated here or nowhere."""
+    for modifier in obj.modifiers:
+        modifier.show_viewport = modifier.show_render
+        if modifier.type in ("SUBSURF", "MULTIRES"):
+            modifier.levels = modifier.render_levels
+    ev = obj.evaluated_get(deps())
+    me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=deps())
+    made = bpy.data.objects.new(name, me)
+    made.matrix_world = obj.matrix_world.copy()
+    bpy.context.scene.collection.objects.link(made)
+    return made
+
+
+def join(target, others):
+    """Join `others` into `target`, each keeping where it stands."""
+    import bmesh
+
+    bm = bmesh.new()
+    bm.from_mesh(target.data)
+    inv = target.matrix_world.inverted()
+    for other in others:
+        tmp = as_mesh(other, other.name + ".vpp")
+        tmp.data.transform(inv @ tmp.matrix_world)
+        # Materials by name, appended to the target's slots as needed.
+        remap = []
+        for slot in tmp.material_slots:
+            names = [s.material.name if s.material else None for s in target.material_slots]
+            mname = slot.material.name if slot.material else None
+            if mname not in names:
+                target.data.materials.append(slot.material)
+                names.append(mname)
+            remap.append(names.index(mname))
+        for poly in tmp.data.polygons:
+            if remap:
+                poly.material_index = remap[poly.material_index]
+        bm.from_mesh(tmp.data)
+        bpy.data.objects.remove(tmp)
+    bm.to_mesh(target.data)
+    bm.free()
+
+
+def roles(obj, slots):
+    """Rename what the part wears by the role each material plays in it —
+    `slots = { "Plastic - Peg Clear" = "plastic" }` — so the files the export
+    writes are named for the slot they will hang in, not for a colour. Two
+    materials given one role become one model, and so do two slots wearing
+    one material. A material not listed keeps its own name."""
+    names = [s.material.name if s.material else "" for s in obj.material_slots]
+    wanted = []
+    index_of = []
+    for name in names:
+        role = slots.get(name, name)
+        if role not in wanted:
+            wanted.append(role)
+        index_of.append(wanted.index(role))
+
+    # The polygons' slots are read before the list changes and written after:
+    # Blender clamps them to the list as it shrinks.
+    me = obj.data
+    indices = [0] * len(me.polygons)
+    me.polygons.foreach_get("material_index", indices)
+    indices = [index_of[i] if i < len(index_of) else 0 for i in indices]
+    me.materials.clear()
+    for role in wanted:
+        mat = bpy.data.materials.get(role)
+        if mat is None:
+            # A material of its own, named exactly for the role: export.py
+            # takes the file name from it, and nothing else reads it.
+            mat = bpy.data.materials.new(role)
+        me.materials.append(mat)
+    me.polygons.foreach_set("material_index", indices)
+    me.update()
+
+
+def place(obj, part):
+    """Bake rotation and scale into the mesh, then put the origin where the
+    part asks, leaving the object at the world origin unrotated."""
+    mw = obj.matrix_world
+    turn = Matrix.Rotation(math.radians(part.get("turn_deg", 0.0)), 4, "Z")
+    origin_mode = part.get("origin", "base")
+    # Rotation and scale into the mesh; the object's own location becomes the
+    # reference `object` keeps.
+    obj.data.transform(turn @ mw.to_3x3().to_4x4())
+    if mw.to_3x3().determinant() < 0.0:
+        # A mirrored object: baked into the mesh, the mirror turns every
+        # triangle inside out, which the object's own matrix used to undo.
+        obj.data.flip_normals()
+    obj.matrix_world = Matrix.Identity(4)
+    coords = [v.co for v in obj.data.vertices]
+    lo = Vector(tuple(min(c[i] for c in coords) for i in range(3)))
+    hi = Vector(tuple(max(c[i] for c in coords) for i in range(3)))
+    if origin_mode == "base":
+        at = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+    elif origin_mode == "top":
+        at = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z))
+    elif origin_mode == "object":
+        at = Vector((0.0, 0.0, 0.0))
+    else:
+        sys.exit("%s: origin %r is none of base, top, object" % (part["name"], origin_mode))
+    offset = Vector(part.get("offset_mm", (0.0, 0.0, 0.0))) / 1000.0
+    obj.data.transform(Matrix.Translation(offset - at))
+    return lo - at + offset, hi - at + offset
+
+
+def convert(part):
+    src = bpy.data.objects.get(part["object"])
+    if src is None:
+        sys.exit("%s: no object %r in %s" % (part["name"], part["object"], bpy.data.filepath))
+    obj = as_mesh(src, part["name"])
+    if part.get("join", False):
+        join(obj, [c for c in src.children_recursive if c.type in ("MESH", "CURVE")])
+    for slot_index, slot in enumerate(src.material_slots):
+        if slot_index < len(obj.material_slots) and slot.link == "OBJECT":
+            obj.material_slots[slot_index].material = slot.material
+    worn = [s.material.name if s.material else None for s in obj.material_slots]
+    roles(obj, part.get("slots", {}))
+    lo, hi = place(obj, part)
+
+    before = triangles(obj)
+    limit = part.get("tris", budget)
+    if before > limit:
+        mod = obj.modifiers.new("vpp budget", "DECIMATE")
+        mod.decimate_type = "COLLAPSE"
+        mod.use_collapse_triangulate = True
+        mod.ratio = limit / before
+        # Collapse lands near the ratio, not on it: step down until it fits.
+        while triangles(obj) > limit and mod.ratio > 0.01:
+            mod.ratio *= 0.97
+    after = triangles(obj)
+
+    # The build directory starts empty each run (convert.ps1), so what is new
+    # after the export is exactly what this part wrote.
+    existing = set(os.listdir(out_dir))
+    export.export(obj.name, os.path.join(out_dir, part["name"] + ".ron"))
+    written = sorted(set(os.listdir(out_dir)) - existing)
+    return {
+        "name": part["name"],
+        "object": part["object"],
+        "tris_before": before,
+        "tris": after,
+        "size_mm": [round((hi[i] - lo[i]) * 1000.0, 1) for i in range(3)],
+        "upstream_materials": worn,
+        "materials": [s.material.name if s.material else None for s in obj.material_slots],
+        "files": written,
+    }
+
+
+os.makedirs(out_dir, exist_ok=True)
+rows = [convert(p) for p in parts["part"] if mine(p)]
+with open(report_path, "a", encoding="utf-8") as f:
+    for row in rows:
+        f.write(json.dumps(row) + "\n")
+print("VPP %s: %d parts" % (os.path.basename(bpy.data.filepath), len(rows)))

@@ -1,0 +1,131 @@
+"""Build the library's models from upstream/pinball-parts.
+
+    python tools/convert.py [--profile full|lite] [--only <name> ...]
+
+Reads tools/parts.toml. For every .blend it names, one Blender run
+(tools/blender/convert.py) writes the parts as Neopin's intermediate into
+build/<profile>/; Neopin's `cook-mesh` then turns each into
+library/<library>/assets/<file>.npmesh. A report per part goes to
+build/<profile>/report.jsonl and is printed.
+
+Blender is $BLENDER, else the usual install; Neopin is $NEOPIN_ROOT, else ../np.
+Every .blend is opened with --disable-autoexec: a .blend can carry scripts
+that run on load.
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tomllib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UPSTREAM = os.path.join(ROOT, "upstream", "pinball-parts")
+NP = os.environ.get("NEOPIN_ROOT") or os.path.join(os.path.dirname(ROOT), "np")
+BLENDER = os.environ.get("BLENDER") or r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--profile", default="full")
+    ap.add_argument("--only", nargs="*", help="build only these parts")
+    a = ap.parse_args()
+
+    parts_path = os.path.join(ROOT, "tools", "parts.toml")
+    with open(parts_path, "rb") as f:
+        parts = tomllib.load(f)
+    profile = parts["profile"][a.profile]
+    chosen = [p for p in parts["part"] if not a.only or p["name"] in a.only]
+    if a.only and len(chosen) != len(set(a.only)):
+        sys.exit("no such part: %s" % sorted(set(a.only) - {p["name"] for p in chosen}))
+    names = [p["name"] for p in parts["part"]]
+    if len(names) != len(set(names)):
+        sys.exit("a part name is given twice in parts.toml")
+
+    build = os.path.join(ROOT, "build", a.profile)
+    shutil.rmtree(build, ignore_errors=True)
+    os.makedirs(build)
+    report = os.path.join(build, "report.jsonl")
+    open(report, "w").close()
+
+    # The Blender side reads the parts list itself; a narrowed run hands it a
+    # list holding only the chosen parts.
+    listed = parts_path
+    if a.only:
+        listed = os.path.join(build, "parts.toml")
+        with open(listed, "w", encoding="utf-8") as f:
+            f.write(to_toml({"profile": parts["profile"], "part": chosen}))
+
+    for blend in sorted({p["blend"] for p in chosen}):
+        path = os.path.join(UPSTREAM, blend)
+        if not os.path.exists(path):
+            sys.exit("%s: not in upstream (tools/fetch-upstream.ps1)" % blend)
+        run = subprocess.run(
+            [BLENDER, "--background", "--disable-autoexec", path,
+             "--python", os.path.join(ROOT, "tools", "blender", "convert.py"),
+             "--", listed, a.profile, build, NP, report, UPSTREAM],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        said = [l for l in run.stdout.splitlines() if l.startswith(("VPP", "Error", "Traceback"))]
+        print("\n".join(said) or blend)
+        if run.returncode != 0 or not any(l.startswith("VPP") for l in said):
+            sys.stderr.write(run.stdout[-3000:] + run.stderr[-3000:])
+            sys.exit("%s: Blender failed" % blend)
+
+    cook = cook_mesh()
+    assets = os.path.join(ROOT, "library", profile["library"], "assets")
+    os.makedirs(assets, exist_ok=True)
+    rows = [json.loads(l) for l in open(report, encoding="utf-8")]
+    for row in rows:
+        for ron in row["files"]:
+            out = os.path.join(assets, os.path.splitext(ron)[0] + ".npmesh")
+            done = subprocess.run([cook, os.path.join(build, ron), out], capture_output=True, text=True)
+            if done.returncode != 0:
+                sys.exit("%s: %s" % (ron, done.stderr.strip()))
+            row.setdefault("cooked", []).append(done.stdout.strip().split(" — ")[-1])
+        cut = "" if row["tris"] == row["tris_before"] else " (from %d)" % row["tris_before"]
+        print("%-24s %6d tris%s  %s mm" % (row["name"], row["tris"], cut,
+                                         "x".join("%g" % v for v in row["size_mm"])))
+        for ron, cooked in zip(row["files"], row["cooked"]):
+            print("    %-36s %s" % (os.path.splitext(ron)[0], cooked))
+    with open(report, "w", encoding="utf-8") as f:
+        for row in rows:
+            f.write(json.dumps(row) + "\n")
+
+
+def cook_mesh():
+    """Neopin's cook, built if need be (cargo does nothing when it is current)."""
+    subprocess.run(["cargo", "build", "-q", "-p", "asset-gen", "--bin", "cook-mesh"], cwd=NP, check=True)
+    exe = os.path.join(NP, "target", "debug", "cook-mesh" + (".exe" if os.name == "nt" else ""))
+    return exe
+
+
+def to_toml(data):
+    """Just enough TOML for a narrowed parts list: profiles and parts."""
+    def value(v):
+        if isinstance(v, bool):
+            return "true" if v else "false"
+        if isinstance(v, (int, float)):
+            return repr(v)
+        if isinstance(v, str):
+            return json.dumps(v)
+        if isinstance(v, list):
+            return "[" + ", ".join(value(x) for x in v) + "]"
+        if isinstance(v, dict):
+            return "{ " + ", ".join("%s = %s" % (json.dumps(k), value(x)) for k, x in v.items()) + " }"
+        raise TypeError(v)
+
+    out = []
+    for name, prof in data["profile"].items():
+        out.append("[profile.%s]" % name)
+        out += ["%s = %s" % (k, value(v)) for k, v in prof.items()]
+    for part in data["part"]:
+        out.append("[[part]]")
+        out += ["%s = %s" % (k, value(v)) for k, v in part.items()]
+    return "\n".join(out) + "\n"
+
+
+if __name__ == "__main__":
+    main()

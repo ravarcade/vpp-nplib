@@ -164,6 +164,31 @@ STANDING_TARGETS = [
     ("target_thin", "A narrow standing target, red.", "target_thin", "red"),
     ("target_500_5835", "A standing target on its own bracket, red.", "target_500_5835", "red"),
 ]
+#: Kickers: (kit, comment, hole radius mm, turned deg, slots: slot -> (part,
+#: role or None, material)). The hole is round, wider than the cup as a
+#: playfield's routed hole is; a scoop's is the cup under its hood.
+KICKERS = [
+    ("kicker_williams", "A kicker: a red cup, its blue stopper behind and its switch.", 20.5, 0.0, {
+        "cup": ("kicker_williams", None, "kicker_red"),
+        "stopper": ("kicker_williams_stop", "stopper", "rubber_blue"),
+        "bracket": ("kicker_williams_stop", "bracket", "zinc"),
+        "switch": ("kicker_williams_switch", None, "steel")}),
+    ("kicker_de", "A kicker with an amber cup.", 23.0, 0.0, {"cup": ("kicker_de", None, "kicker_amber")}),
+    ("kicker_sys7", "A kicker: a red cup and its blade.", 20.5, 0.0, {
+        "cup": ("kicker_sys7", "cup", "kicker_red"), "blade": ("kicker_sys7", "blade", "steel")}),
+    ("kicker_black", "A kicker: a deep black cup and its blade.", 20.5, 0.0, {
+        "cup": ("kicker_plastic_1", "cup", "plastic_black"), "blade": ("kicker_plastic_1", "blade", "steel")}),
+    ("kicker_black_crown", "A kicker: a shallow black cup with prongs.", 20.5, 0.0, {
+        "cup": ("kicker_plastic_2", None, "plastic_black")}),
+    ("scoop_capcom", "A scoop: a hood over a cup, kicking toward the player.", 16.0, 180.0, {
+        "hood": ("scoop_capcom", "hood", "aluminium_polished"),
+        "cup": ("scoop_capcom", "cup", "plastic_white_translucent")}),
+    ("scoop_vuk", "A scoop over a shaft, kicking toward the player.", 21.0, 180.0, {
+        "hood": ("scoop_vuk", None, "steel")}),
+]
+#: The rim of a kicker's hole, as Neopin's base kicker cuts it.
+KICKER_EDGE = "[(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]"
+
 #: How a standing target's face moves when hit, as Neopin's base leaf target.
 LEAF_TRAVEL_MM = 3.0
 LEAF_PIVOT_DEPTH_MM = 20.0
@@ -339,6 +364,23 @@ def standing_target(name, comment, part, colour):
         slot("spring", model(part, "spring"), "steel", "Ride")]))
 
 
+def kicker(name, comment, radius_mm, turn, slots):
+    item = [
+        '                        kind: "Kicker",',
+        "                        center: (x: 0.0, y: 0.0),",
+    ]
+    if turn:
+        item.append("                        rotation_deg: %s," % turn)
+    item += [
+        "                        radius_mm: %s," % radius_mm,
+        '                        role: "Kick",',
+        "                        cutout: (edge: %s)," % KICKER_EDGE,
+    ]
+    visual = [slot(k, model(part, role or k) if role else part, mat) for k, (part, role, mat) in slots.items()]
+    visual.append('                        "cutout": (material: "wood_cut"),')
+    return wrap(name, comment, "Kicker", element("kicker", item, visual))
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -374,6 +416,8 @@ def main():
         kits.append(drop_target(*row))
     for row in STANDING_TARGETS:
         kits.append(standing_target(*row))
+    for row in KICKERS:
+        kits.append(kicker(*row))
 
     text = (
         "#![enable(implicit_some)]\n"

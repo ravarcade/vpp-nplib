@@ -52,7 +52,8 @@ written by `python tools/gen-kits.py`, and `project.ron` by the converter.
 Neopin still against (`./tools/np.ps1 player --table <dir> --shot <png>
 --shot-camera 2`; the demo's cameras 2 and 3 look at the posts, 4 and 5 at the
 bumpers, 6 and 7 at the gates and spinners,
-8 and 9 at the targets). Spacing 0 stands the parts together, as one assembly.
+8 and 9 at the targets,
+10 and 11 at the kickers and scoops). Spacing 0 stands the parts together, as one assembly.
 
 ## Two builds
 

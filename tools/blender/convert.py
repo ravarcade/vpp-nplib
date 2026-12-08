@@ -151,7 +151,12 @@ def place(obj, part):
         if pivot is None:
             sys.exit("%s: origin pivot names no object (pivot = %r)" % (part["name"], part.get("pivot")))
         tilt = Matrix.Rotation(math.radians(part.get("tilt_deg", 0.0)), 4, "X")
-        obj.data.transform(tilt @ turn @ Matrix.Translation(-pivot.matrix_world.translation) @ mw)
+        at_pivot = pivot.matrix_world.translation.copy()
+        if part.get("pivot_floor", False):
+            # The pivot's axis at upstream's z = 0: a kicker's stopper placed
+            # by its cup, whose own origin lies under the playfield.
+            at_pivot.z = 0.0
+        obj.data.transform(tilt @ turn @ Matrix.Translation(-at_pivot) @ mw)
     else:
         # Rotation and scale into the mesh; the object's own location becomes
         # the reference `object` keeps.

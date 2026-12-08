@@ -313,6 +313,25 @@
             metallic: 0.0,
             roughness: 0.20,
         ),
+        // --- kickers -----------------------------------------------------------
+        // A kicker's red plastic cup.
+        "kicker_red": (
+            albedo: (r: 0.626, g: 0.112, b: 0.100, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.15,
+        ),
+        // A kicker's amber plastic cup.
+        "kicker_amber": (
+            albedo: (r: 0.767, g: 0.584, b: 0.152, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.15,
+        ),
+        // The playfield's wood where a hole is cut through it.
+        "wood_cut": (
+            albedo: (r: 0.584, g: 0.449, b: 0.293, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.80,
+        ),
         // --- rubbers -----------------------------------------------------------
         // Black rubber.
         "rubber_black": (

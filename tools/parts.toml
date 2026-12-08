@@ -22,6 +22,7 @@
 #                             round the role `middle_of` names
 #   middle_of a role: with origin middle, the box is round what it wears
 #   pivot     the object whose origin `origin = "pivot"` takes
+#   pivot_floor  true: the pivot's axis at upstream's z = 0, not its origin
 #   tilt_deg  with origin pivot: turned about X after turn_deg, so a flap
 #             upstream shows swung open hangs straight down
 #   offset_mm moved by this much after the origin, in Blender's axes (+Y away)
@@ -48,13 +49,13 @@ library = "vpp"
 name = "vpp"
 tris = 10000
 # A table may stand 50 posts: one is worth a few thousand triangles, not ten.
-kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000, DropTarget = 4000, LeafTarget = 4000 }
+kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000, DropTarget = 4000, LeafTarget = 4000, Kicker = 4000 }
 
 [profile.lite]
 library = "vpp_lite"
 name = "vpp lite"
 tris = 2000
-kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000, DropTarget = 1000, LeafTarget = 1000 }
+kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000, DropTarget = 1000, LeafTarget = 1000, Kicker = 1000 }
 
 # --- posts: plastic, a clear body and its screw ------------------------------
 
@@ -677,3 +678,92 @@ middle_of = "plate"
 kind = "LeafTarget"
 slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
 params = { "collider.width_mm" = 25.4, "collider.height_mm" = 25.3, "collider.offset_mm" = 6.2, "collider.thickness_mm" = 1.9 }
+
+# --- kickers and scoops: the hole's middle, on the playfield -----------------
+#
+# A kicker's frame is its hole's centre on the surface, and its model faces
+# its kick, up the table. The cups sit under the playfield, seen through the
+# hole; their kick arm's slot is toward the player already. A scoop opens
+# toward the player upstream and is turned to face its kick; its kit turns it
+# back. Not taken: Scoop 2, set at 19.5 degrees, mirrored, a square shaft;
+# the Capcom scoop's wire, which upstream keeps at the world's origin.
+
+[[part]]
+name = "kicker_williams"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Williams - Seat'
+origin = "axis"
+kind = "Kicker"
+slot = "cup"
+
+[[part]]
+name = "kicker_williams_stop"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Williams - Stopper'
+origin = "pivot"
+pivot = 'Kicker - Williams - Seat'
+pivot_floor = true
+kind = "Kicker"
+slots = { "Metal - Zinc with AO dirt" = "bracket", "blue stopper blue" = "stopper" }
+
+[[part]]
+name = "kicker_williams_switch"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Williams - Switch'
+origin = "pivot"
+pivot = 'Kicker - Williams - Seat'
+pivot_floor = true
+kind = "Kicker"
+slot = "switch"
+
+[[part]]
+name = "kicker_de"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Data East'
+origin = "axis"
+kind = "Kicker"
+slot = "cup"
+
+[[part]]
+name = "kicker_sys7"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Sys7'
+origin = "axis"
+kind = "Kicker"
+slots = { "kickerseat" = "cup", "Metal - Steel with AO dirt" = "blade" }
+
+[[part]]
+name = "kicker_plastic_1"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Plastic 1'
+origin = "axis"
+kind = "Kicker"
+slots = { "Plastic - Black Glossy" = "cup", "Metal - Steel with AO dirt" = "blade" }
+
+[[part]]
+name = "kicker_plastic_2"
+blend = "Kickers/Kickers.blend"
+object = 'Kicker - Plastic 2'
+origin = "axis"
+kind = "Kicker"
+slot = "cup"
+
+[[part]]
+name = "scoop_capcom"
+blend = "Kickers/Kickers.blend"
+object = 'Scoop - Capcom'
+origin = "axis"
+turn_deg = 180
+offset_mm = [0.05, 4.65, 0.0]
+kind = "Kicker"
+slots = { "Metal - Aluminium Polished" = "hood", "Metal - Steel" = "hood", "Metal - Zinc with AO dirt" = "hood", "Plastic - White Translucent" = "cup" }
+
+[[part]]
+name = "scoop_vuk"
+blend = "Kickers/Kickers.blend"
+object = 'Scoop 1'
+origin = "axis"
+turn_deg = 180
+offset_mm = [0.0, -8.8, 0.0]
+kind = "Kicker"
+slot = "hood"

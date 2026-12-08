@@ -65,5 +65,19 @@
             target: (x: 235.0, y: 700.0, z: 15.0),
             fov_deg: 40.0,
         ),
+        // The kickers and a scoop between the slingshots.
+        (
+            name: "kickers",
+            eye: (x: 240.0, y: 900.0, z: 150.0),
+            target: (x: 240.0, y: 785.0, z: 0.0),
+            fov_deg: 40.0,
+        ),
+        // The other scoop, at the end of the last row of bumpers.
+        (
+            name: "scoop",
+            eye: (x: 420.0, y: 745.0, z: 90.0),
+            target: (x: 440.0, y: 640.0, z: 10.0),
+            fov_deg: 40.0,
+        ),
     ],
 )

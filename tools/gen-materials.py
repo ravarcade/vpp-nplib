@@ -82,6 +82,15 @@ TARGET_COLOURS = {
 }
 TARGET_ROUGHNESS = 0.2
 
+#: Kickers' cups and the playfield's cut wood: (comment, linear colour,
+#: roughness). Upstream's kicker seat is a glossy red plastic, Data East's an
+#: amber one.
+KICKER = {
+    "kicker_red": ("A kicker's red plastic cup.", (0.35, 0.012, 0.01), 0.15),
+    "kicker_amber": ("A kicker's amber plastic cup.", (0.55, 0.3, 0.02), 0.15),
+    "wood_cut": ("The playfield's wood where a hole is cut through it.", (0.3, 0.17, 0.07), 0.8),
+}
+
 #: Rubbers: (comment, linear colour, roughness).
 RUBBERS = {
     "rubber_black": ("Black rubber.", (0.0093, 0.0092, 0.009), 0.6),
@@ -177,6 +186,9 @@ def main():
     for colour, lin in TARGET_COLOURS.items():
         out.append(entry("target_" + colour, "A target's %s plastic." % colour, [
             ("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % TARGET_ROUGHNESS)]))
+    out.append("        // --- kickers " + "-" * 59)
+    for name, (comment, lin, rough) in KICKER.items():
+        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

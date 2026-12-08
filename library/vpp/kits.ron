@@ -1562,5 +1562,146 @@
                 ),
             },
         ),
+        // A kicker: a red cup, its blue stopper behind and its switch.
+        "kicker_williams": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 20.5,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "cup": (mesh: "kicker_williams", material: "kicker_red"),
+                        "stopper": (mesh: "kicker_williams_stop_stopper", material: "rubber_blue"),
+                        "bracket": (mesh: "kicker_williams_stop_bracket", material: "zinc"),
+                        "switch": (mesh: "kicker_williams_switch", material: "steel"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A kicker with an amber cup.
+        "kicker_de": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 23.0,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "cup": (mesh: "kicker_de", material: "kicker_amber"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A kicker: a red cup and its blade.
+        "kicker_sys7": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 20.5,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "cup": (mesh: "kicker_sys7_cup", material: "kicker_red"),
+                        "blade": (mesh: "kicker_sys7_blade", material: "steel"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A kicker: a deep black cup and its blade.
+        "kicker_black": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 20.5,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "cup": (mesh: "kicker_plastic_1_cup", material: "plastic_black"),
+                        "blade": (mesh: "kicker_plastic_1_blade", material: "steel"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A kicker: a shallow black cup with prongs.
+        "kicker_black_crown": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        radius_mm: 20.5,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "cup": (mesh: "kicker_plastic_2", material: "plastic_black"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A scoop: a hood over a cup, kicking toward the player.
+        "scoop_capcom": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 180.0,
+                        radius_mm: 16.0,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "hood": (mesh: "scoop_capcom_hood", material: "aluminium_polished"),
+                        "cup": (mesh: "scoop_capcom_cup", material: "plastic_white_translucent"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A scoop over a shaft, kicking toward the player.
+        "scoop_vuk": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 180.0,
+                        radius_mm: 21.0,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "hood": (mesh: "scoop_vuk", material: "steel"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
     },
 )

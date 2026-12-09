@@ -304,6 +304,8 @@
         "rivet_1": (path: "assets/rivet_1.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model")),
         "rivet_2": (path: "assets/rivet_2.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model")),
         "retaining_ring": (path: "assets/retaining_ring.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model")),
+        "inlane_guide_stern_mirrored": (path: "assets/inlane_guide_stern_mirrored.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model"), collision: [(kind: "Mesh", mesh: "inlane_guide_stern_mirrored")]),
+        "inlane_guide_williams_mirrored": (path: "assets/inlane_guide_williams_mirrored.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model"), collision: [(kind: "Mesh", mesh: "inlane_guide_williams_mirrored")]),
         "insert_stipple_n": (path: "textures/insert_stipple_n.png", kind: "Texture"),
     },
     libraries: [],

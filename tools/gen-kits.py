@@ -247,6 +247,10 @@ LANE_GUIDES = [
      "clear_yellow", 0.0, None),
     ("inlane_guide_williams", "An inlane guide, clear blue, standing on the playfield.", "inlane_guide_williams",
      "clear_blue", 0.0, None),
+    ("inlane_guide_stern_mirrored", "The Stern inlane guide for the other side, clear yellow.",
+     "inlane_guide_stern_mirrored", "clear_yellow", 0.0, None),
+    ("inlane_guide_williams_mirrored", "The Williams inlane guide for the other side, clear blue.",
+     "inlane_guide_williams_mirrored", "clear_blue", 0.0, None),
 ]
 #: Hardware, the ball passing through: (kit, comment, part).
 HARDWARE = [

@@ -206,6 +206,12 @@ def place(obj, part):
         sys.exit("%s: origin %r is none of base, top, object, axis, pivot, middle" % (part["name"], origin_mode))
     offset = Vector(part.get("offset_mm", (0.0, 0.0, 0.0))) / 1000.0
     obj.data.transform(Matrix.Translation(offset - at))
+    if part.get("mirror_x", False):
+        # The other hand: mirrored across its own axis, its faces turned back
+        # out, as a mirror turns them in.
+        obj.data.transform(Matrix.Scale(-1.0, 4, Vector((1.0, 0.0, 0.0))))
+        obj.data.flip_normals()
+        lo, hi = Vector((-hi.x, lo.y, lo.z)), Vector((-lo.x, hi.y, hi.z))
     # How high above upstream's z = 0 the origin ends up (pivot: the pivot's).
     rise = (at.z - offset.z + (0.0 if origin_mode == "pivot" else floor))
     return lo - at + offset, hi - at + offset, rise
@@ -434,6 +440,22 @@ def convert(part):
         while triangles(obj) > limit and mod.ratio > 0.01:
             mod.ratio *= 0.97
     after = triangles(obj)
+    if "smooth_deg" in part:
+        # Smooth between faces meeting flatter than this, sharp beyond it:
+        # upstream draws its hardware flat and smooths it with a normal map
+        # this library does not take.
+        if obj.modifiers:
+            dg = bpy.context.evaluated_depsgraph_get()
+            baked = bpy.data.meshes.new_from_object(obj.evaluated_get(dg), preserve_all_data_layers=True,
+                                                    depsgraph=dg)
+            obj.modifiers.clear()
+            old, obj.data = obj.data, baked
+            bpy.data.meshes.remove(old)
+        if obj.data.has_custom_normals:
+            bpy.context.view_layer.objects.active = obj
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+        obj.data.shade_smooth()
+        obj.data.set_sharp_from_angle(angle=math.radians(part["smooth_deg"]))
     if part.get("blend_order", False):
         blend_order(obj)
 

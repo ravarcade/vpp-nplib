@@ -23,11 +23,11 @@
             target: (x: 240.0, y: 300.0, z: 0.0),
             fov_deg: 40.0,
         ),
-        // The two inlane guides.
+        // The inlane guides, each beside its mirror.
         (
             name: "inlane guides",
-            eye: (x: 235.0, y: 760.0, z: 280.0),
-            target: (x: 235.0, y: 500.0, z: 10.0),
+            eye: (x: 240.0, y: 860.0, z: 380.0),
+            target: (x: 240.0, y: 520.0, z: 10.0),
             fov_deg: 40.0,
         ),
     ],

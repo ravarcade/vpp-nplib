@@ -41,6 +41,8 @@
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
 #   tris      a budget of its own, below the profile's
+#   mirror_x  true: the other hand, mirrored across the part's own axis
+#   smooth_deg  smooth where faces meet flatter than this, sharp beyond
 #   blend_order  true: triangles ordered for a see-through material, which
 #             Neopin composites in triangle order: what faces down or sideways
 #             first, the top last, each lowest first
@@ -1273,6 +1275,7 @@ drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
 [[part]]
 name = "lane_guide_2_1_8"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - 2\"1/8 [1\"1/2 OC]"
 origin = "axis"
@@ -1282,6 +1285,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_2_3_4"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - 2\"3/4 [2\"1/8 OC]"
 origin = "axis"
@@ -1291,6 +1295,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_3_1_8"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - 3\"1/8 [2\"1/2 OC]"
 origin = "axis"
@@ -1300,6 +1305,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_2_1_8_single"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - 2\"1/8 [1\"1/2 OC] - Single"
 origin = "axis"
@@ -1309,6 +1315,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_2_1_8_em"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - 2\"1/8 [1\"1/2 OC] - EM"
 origin = "axis"
@@ -1318,6 +1325,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_stippled"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - 1\"3/4 [1\"1/4 OC] Stippled"
 origin = "axis"
@@ -1327,6 +1335,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_pyramid"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - Pyramid - 1\"1/2 OC"
 origin = "axis"
@@ -1336,6 +1345,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_tent_long"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide Tent - Long"
 origin = "axis"
@@ -1345,6 +1355,7 @@ collision = "self"
 
 [[part]]
 name = "lane_guide_tent_medium"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide Tent - Medium"
 origin = "axis"
@@ -1354,24 +1365,27 @@ collision = "self"
 
 [[part]]
 name = "inlane_guide_stern"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Bottom Lane Guide - Plastic 2 Holes - DE Sega Stern"
-origin = "axis"
+origin = "base"
 kind = "Ornament"
 slot = "model"
 collision = "self"
 
 [[part]]
 name = "inlane_guide_williams"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Bottom Lane Guide - Plastic 2 Holes - Williams"
-origin = "axis"
+origin = "base"
 kind = "Ornament"
 slot = "model"
 collision = "self"
 
 [[part]]
 name = "lane_guide_hood"
+blend_order = true
 blend = "Lane Guides/Guides.blend"
 object = "Lane Guide - Light hood - 1\"1/2 OC"
 origin = "axis"
@@ -1382,6 +1396,7 @@ collision_role = "model"
 
 [[part]]
 name = "screw_8"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Screw #8-32"
 origin = "axis"
@@ -1390,6 +1405,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "screw_8_flat"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Screw #8-32 - Flat Head"
 origin = "axis"
@@ -1398,6 +1414,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "screw_8_washer"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Screw #8-32 - With washer"
 origin = "axis"
@@ -1406,6 +1423,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "screw_8_stop_washer"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Screw #8-32 - With stop washer"
 origin = "axis"
@@ -1414,6 +1432,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "nut_8"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Nut #8-32"
 origin = "axis"
@@ -1422,6 +1441,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "nut_8_washer"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Nut #8-32 - With washer"
 origin = "axis"
@@ -1430,6 +1450,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "keps_nut_8"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Keps Nut #8-32"
 origin = "axis"
@@ -1438,6 +1459,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "stop_nut_8"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Stop Nut #8-32.001"
 origin = "axis"
@@ -1446,6 +1468,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "stop_nut_8_washer"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Stop Nut #8-32 with washer"
 origin = "axis"
@@ -1454,6 +1477,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "bolt_8"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Bolt #8-32"
 origin = "axis"
@@ -1462,6 +1486,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "bolt_8_flanged"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Bolt #8-32 - Flanged"
 origin = "axis"
@@ -1470,6 +1495,7 @@ slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
 
 [[part]]
 name = "post_cap_hex"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Post - Plastic Cap Hex"
 origin = "axis"
@@ -1478,6 +1504,7 @@ slot = "model"
 
 [[part]]
 name = "post_cap_round"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Post - Plastic Cap Round"
 origin = "axis"
@@ -1486,6 +1513,7 @@ slot = "model"
 
 [[part]]
 name = "rivet_1"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Rivet 1"
 origin = "axis"
@@ -1494,6 +1522,7 @@ slot = "model"
 
 [[part]]
 name = "rivet_2"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Rivet 2"
 origin = "axis"
@@ -1502,8 +1531,31 @@ slot = "model"
 
 [[part]]
 name = "retaining_ring"
+smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Retaining Ring"
 origin = "axis"
 kind = "Ornament"
 slot = "model"
+
+[[part]]
+name = "inlane_guide_stern_mirrored"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - Plastic 2 Holes - DE Sega Stern"
+origin = "base"
+mirror_x = true
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "inlane_guide_williams_mirrored"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - Plastic 2 Holes - Williams"
+origin = "base"
+mirror_x = true
+kind = "Ornament"
+slot = "model"
+collision = "self"

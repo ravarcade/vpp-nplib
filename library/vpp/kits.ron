@@ -2084,6 +2084,36 @@
                 ),
             },
         ),
+        // The Stern inlane guide for the other side, clear yellow.
+        "inlane_guide_stern_mirrored": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_stern_mirrored", material: "clear_yellow"),
+                    },
+                ),
+            },
+        ),
+        // The Williams inlane guide for the other side, clear blue.
+        "inlane_guide_williams_mirrored": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_williams_mirrored", material: "clear_blue"),
+                    },
+                ),
+            },
+        ),
         // A #8 pan-head screw.
         "screw_8": (
             category: "Ornament",

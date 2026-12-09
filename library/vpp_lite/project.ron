@@ -353,6 +353,8 @@
         "bat_bally_2_text_right_rubber": (path: "assets/bat_bally_2_text_right_rubber.npmesh", kind: "Mesh", fits: (kind: "Flipper", slot: "rubber"), params: {"base_radius_mm": 10.0, "end_radius_mm": 7.0, "height_mm": 24.2, "length_mm": 45.1}),
         "bat_bally_2_text_right_text": (path: "assets/bat_bally_2_text_right_text.npmesh", kind: "Mesh", fits: (kind: "Flipper", slot: "text"), params: {"base_radius_mm": 10.0, "end_radius_mm": 7.0, "height_mm": 24.2, "length_mm": 45.1}),
         "insert_stipple_n": (path: "textures/insert_stipple_n.png", kind: "Texture"),
+        "wear_scratches_n": (path: "textures/wear_scratches_n.png", kind: "Texture"),
+        "wear_speckles_rough": (path: "textures/wear_speckles_rough.png", kind: "Texture"),
         "wood_kitchen_n": (path: "textures/wood_kitchen_n.png", kind: "Texture"),
         "wood_maple": (path: "textures/wood_maple.jpg", kind: "Texture"),
         "wood_planks_n": (path: "textures/wood_planks_n.png", kind: "Texture"),

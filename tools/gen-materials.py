@@ -176,6 +176,32 @@ def rgba(lin, a=1.0):
     return "(r: %.3f, g: %.3f, b: %.3f, a: %.2f)" % (r, g, b, a)
 
 
+#: Wear: upstream's scratches as a normal map and its speckles as roughness
+#: (gen-textures.py), laid on the surface's own millimetres. (normal
+#: strength, speckled, mm a picture) by family; None wears nothing.
+WEAR = {
+    "metal": (0.35, True, 60.0),
+    "plastic": (0.2, True, 80.0),
+    "clear": (0.12, False, 80.0),
+    "rubber": (None, True, 50.0),
+}
+
+
+def wear(family, rough):
+    """The fields that lay `family`'s wear on a surface whose clean
+    roughness is `rough`: its roughness is written twice that, as the
+    speckle map halves it where the surface is clean."""
+    strength, speckled, mm = WEAR[family]
+    fields = []
+    if strength is not None:
+        fields += [("normal_texture", '"wear_scratches_n"'), ("normal_strength", "%.2f" % strength)]
+    if speckled:
+        fields += [("roughness_texture", '"wear_speckles_rough"'), ("roughness", "%.2f" % min(1.0, rough * 2.0))]
+    else:
+        fields.append(("roughness", "%.2f" % rough))
+    return fields + [("texture_size_mm", "(x: %.1f, y: %.1f)" % (mm, mm))]
+
+
 def backlight(amount):
     """Light from behind let through, as Neopin's base bumper cap has it."""
     return [("backlight", "(r: %.2f, g: %.2f, b: %.2f)" % (amount, amount, amount)),
@@ -194,16 +220,16 @@ def main():
     out = []
     out.append("        // --- metals " + "-" * 60)
     for name, (comment, lin, rough) in METALS.items():
-        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "%.2f" % METALLIC), ("roughness", "%.2f" % rough)]))
+        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "%.2f" % METALLIC), *wear("metal", rough)]))
     out.append("        // --- plastics " + "-" * 58)
     for name, (comment, lin, rough) in PLASTICS.items():
-        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))
+        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), *wear("plastic", rough)]))
     out.append("        // --- clear coloured plastic: posts, pegs, lane guides " + "-" * 17)
     for colour, lin in CLEAR_COLOURS.items():
         comment = "Clear %s plastic, seen through." % colour if colour != "clear" else "Clear plastic, seen through."
         out.append(entry("clear_" + colour, comment, [
             ("albedo", rgba(lin, COLOURLESS_ALPHA if colour == "clear" else CLEAR_ALPHA)), ("metallic", "0.0"),
-            ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"')]))
+            *wear("clear", CLEAR_ROUGHNESS), ("transparency", '"Blend"')]))
     out.append("        // --- bumpers: no shadow, see BUMPER " + "-" * 36)
     for name, (comment, lin, rough, alpha, back) in BUMPER.items():
         fields = [("albedo", rgba(lin, alpha)), ("metallic", "%.2f" % (METALLIC if name == "bumper_ring" else 0.0)),
@@ -318,7 +344,7 @@ def main():
         ("transparency", '"Blend"'), ("casts_shadow", "false")]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
-        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))
+        out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), *wear("rubber", rough)]))
 
     text = (
         "#![enable(implicit_some)]\n"

@@ -29,7 +29,20 @@ TAKEN = [
     ("wood_planks_n.png", "Shared/Textures/blue_painted_planks_nor_gl_1k.exr", 1024, 512),
     ("wood_planks_rough.png", "Shared/Textures/blue_painted_planks_rough_1k.jpg", 1024, 512),
     ("wood_kitchen_n.png", "Shared/Textures/kitchen_wood_nor_gl_1k.exr", 1024, 512),
+    ("wear_scratches_n.png", "Shared/Textures/Scratches.jpeg", 1024, 512),
 ]
+#: Upstream's speckles, white where clean, turned into a roughness map: half
+#: the material's roughness where clean, all of it on a speck — Neopin
+#: multiplies a roughness map in, so a material wearing it writes twice its
+#: clean roughness.
+SPECKLES = ("wear_speckles_rough.png", "Shared/Textures/Speckles.png", 1024, 512)
+
+
+def speckles(src, out, longest):
+    pic = cv2.imread(src, cv2.IMREAD_GRAYSCALE).astype(numpy.float32) / 255.0
+    pic = cv2.resize(pic, (longest, longest), interpolation=cv2.INTER_AREA)
+    rough = 0.5 + 0.5 * (1.0 - pic)
+    cv2.imwrite(out, numpy.clip(rough * 255.0 + 0.5, 0, 255).astype(numpy.uint8))
 
 
 def taken(src, out, longest):
@@ -81,6 +94,9 @@ def main():
         for name, src, full, lite in TAKEN:
             taken(os.path.join(UPSTREAM, src), os.path.join(out, name), full if lib == "vpp" else lite)
             print(os.path.relpath(os.path.join(out, name), ROOT))
+        name, src, full, lite = SPECKLES
+        speckles(os.path.join(UPSTREAM, src), os.path.join(out, name), full if lib == "vpp" else lite)
+        print(os.path.relpath(os.path.join(out, name), ROOT))
 
 
 if __name__ == "__main__":

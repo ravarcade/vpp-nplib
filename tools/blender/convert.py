@@ -267,15 +267,67 @@ def split_top(obj, spec):
     under_index = len(obj.data.materials) - 1
     bm = bmesh.new()
     bm.from_mesh(obj.data)
-    bm.normal_update()
     mine = [f for f in bm.faces if names[f.material_index] == role]
+    # Outward first: upstream's oval has part of its underside turned in,
+    # which the flip below would then hide from the eye.
+    bmesh.ops.recalc_face_normals(bm, faces=mine)
+    bm.normal_update()
+    # An open lens has no outside to find: then its highest face says which
+    # way is out.
+    if max(mine, key=lambda f: f.calc_center_median().z).normal.z < 0.0:
+        bmesh.ops.reverse_faces(bm, faces=mine)
+        bm.normal_update()
     top = max(v.co.z for f in mine for v in f.verts)
     floor = min(v.co.z for f in mine for v in f.verts)
-    rest = [f for f in mine if not (f.normal.z > 0.5 and all(v.co.z > top - 0.0005 for v in f.verts))]
+    tops = [f for f in mine if f.normal.z > 0.5 and all(v.co.z > top - 0.0005 for v in f.verts)]
+    rest = [f for f in mine if f not in set(tops)]
+    # The rim: the lens's own sides, standing on its outline, a fifth of a
+    # millimetre inside the wall of its hole, which it fought.
+    inside = set(tops)
+    rim_edges = [e for f in tops for e in f.edges if sum(1 for g in e.link_faces if g in inside) == 1]
+    segments = [(e.verts[0].co.xy.copy(), e.verts[1].co.xy.copy()) for e in rim_edges]
+
+    def near_rim(p, reach=0.0004):
+        for a, b in segments:
+            ab = b - a
+            t = 0.0 if ab.length_squared == 0 else max(0.0, min(1.0, (p - a).dot(ab) / ab.length_squared))
+            if (a + ab * t - p).length < reach:
+                return True
+        return False
+
+    rim = [f for f in rest if abs(f.normal.z) < 0.3 and all(near_rim(v.co.xy) for v in f.verts)]
+    if spec.get("drop_rim", False) and rim:
+        bmesh.ops.delete(bm, geom=rim, context="FACES")
+        rest = [f for f in rest if f.is_valid]
+    sink = spec.get("sink")
+    if sink:
+        # What `sink` wears lying flat where the lens's underside lies (the
+        # ledge an insert's lens sits on) goes a tenth of a millimetre down:
+        # two surfaces in one place fought.
+        if sink not in names:
+            sys.exit("%s: sink %r is none of its roles %s" % (obj.name, sink, names))
+        levels = {round(v.co.z, 5) for f in rest if abs(f.normal.z) > 0.9 for v in f.verts}
+        ledge = {v for f in bm.faces if names[f.material_index] == sink and abs(f.normal.z) > 0.9
+                 and all(any(abs(v.co.z - z) < 0.00005 for z in levels) for v in f.verts) for v in f.verts}
+        for v in ledge:
+            v.co.z -= 0.0001
     for f in rest:
         f.material_index = under_index
     if spec.get("flip", False):
         bmesh.ops.reverse_faces(bm, faces=rest)
+    if spec.get("top_uv", False):
+        # The top's picture coordinates: one picture over it, square on its
+        # longer side and centred, as Neopin fits a drawn lens's picture —
+        # what a print laid on the lens's slot is drawn by.
+        uv = bm.loops.layers.uv.get(obj.data.uv_layers.active_render.name) \
+            if obj.data.uv_layers.active_render else bm.loops.layers.uv.new("UVMap")
+        xs = [v.co.x for f in tops for v in f.verts]
+        ys = [v.co.y for f in tops for v in f.verts]
+        cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        span = max(max(xs) - min(xs), max(ys) - min(ys)) or 1.0
+        for f in tops:
+            for loop in f.loops:
+                loop[uv].uv = (0.5 + (loop.vert.co.x - cx) / span, 0.5 + (loop.vert.co.y - cy) / span)
     bm.to_mesh(obj.data)
     bm.free()
     if obj.data.has_custom_normals:

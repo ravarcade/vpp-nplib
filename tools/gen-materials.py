@@ -224,8 +224,10 @@ def main():
     # burnt to one white whether the lamp was lit or not (first insert stills).
     # The numbers are the author's, set by eye on a lit insert in the editor.
     for colour, lin in INSERT_COLOURS.items():
+        # On the model's own coordinates, which lay one picture over the top:
+        # a print the author lays on the lens's slot.
         out.append(entry("insert_" + colour, "An insert's %s lens: its top, looked through." % colour, [
-            ("albedo", rgba(lin, 0.15)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("uv", '"Model"'), ("albedo", rgba(lin, 0.15)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
             ("backlight_scatter", "0.1"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"),
             ("roughness", "0.05"), ("transparency", '"Blend"'), *lamp]))
         moulding = [
@@ -238,6 +240,14 @@ def main():
         out.append(entry("insert_%s_stipple" % colour, "The %s moulding cast in a grid, as a stippled "
                          "lens is: our own normal map, 1 mm a cell." % colour, moulding + [
             ("normal_texture", '"insert_stipple_n"'), ("texture_size_mm", "(x: 8.0, y: 8.0)")]))
+    # A printed lens: the top opaque, so a picture laid on its slot shows as
+    # printed, its own alpha what lets the light and the moulding through, and
+    # lit from below as the lens is. Worn in place of insert_<colour>.
+    out.append(entry("insert_print", "An insert's lens printed: lay a picture on its slot; its alpha is the "
+                     "clear part.", [
+        ("uv", '"Model"'), ("albedo", rgba((1.0, 1.0, 1.0))), ("backlight", "(r: 0.70, g: 0.70, b: 0.70)"),
+        ("backlight_scatter", "0.6"), ("metallic", "0.0"), ("roughness", "0.05"), ("transparency", '"Blend"'),
+        *lamp]))
     # Both sides: upstream models the well as a solid, and the eye sees its
     # inside through the lens.
     out.append(entry("insert_wall", "The wall of an insert's hole: black, lacquered, as upstream's.", [

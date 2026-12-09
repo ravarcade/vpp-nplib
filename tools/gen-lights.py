@@ -25,9 +25,9 @@ INSERT_COLOURS = {
 }
 
 
-def colour(lin):
+def colour(lin, bright=1.0):
     top = max(lin) or 1.0
-    return "(r: %.2f, g: %.2f, b: %.2f)" % tuple(c / top for c in lin)
+    return "(r: %.2f, g: %.2f, b: %.2f)" % tuple(c / top * bright for c in lin)
 
 
 def main():
@@ -40,9 +40,12 @@ def main():
     for name, lin in FLASHER_COLOURS.items():
         out.append('        "flasher_%s": (purpose: "Flasher", light_color: %s, energy: 4.0, range_mm: 700.0, '
                    'shadow: (kind: "Dynamic")),' % (name, colour(lin)))
+    # Half bright: a full white light burns the lens it tints to white, and a
+    # colour at half is the one the author changes (author, by eye).
     out.append("        // Inserts: a short reach keeps a lit insert off its neighbours.")
     for name, lin in INSERT_COLOURS.items():
-        out.append('        "insert_%s": (purpose: "Insert", light_color: %s, range_mm: 90.0),' % (name, colour(lin)))
+        out.append('        "insert_%s": (purpose: "Insert", light_color: %s, range_mm: 60.0),'
+                   % (name, colour(lin, 0.5)))
     text = ("#![enable(implicit_some)]\n"
             "// Written by tools/gen-lights.py: edit that, not this.\n"
             "(\n    format_version: 4,\n    lights: {\n" + "\n".join(out) + "\n    },\n)\n")

@@ -474,6 +474,7 @@
         ),
         // An insert's white lens: its top, looked through.
         "insert_white": (
+            uv: "Model",
             albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.15),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
@@ -516,6 +517,7 @@
         ),
         // An insert's red lens: its top, looked through.
         "insert_red": (
+            uv: "Model",
             albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.15),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
@@ -558,6 +560,7 @@
         ),
         // An insert's amber lens: its top, looked through.
         "insert_amber": (
+            uv: "Model",
             albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.15),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
@@ -600,6 +603,7 @@
         ),
         // An insert's yellow lens: its top, looked through.
         "insert_yellow": (
+            uv: "Model",
             albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.15),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
@@ -642,6 +646,7 @@
         ),
         // An insert's green lens: its top, looked through.
         "insert_green": (
+            uv: "Model",
             albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.15),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
@@ -684,6 +689,7 @@
         ),
         // An insert's blue lens: its top, looked through.
         "insert_blue": (
+            uv: "Model",
             albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.15),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
@@ -723,6 +729,18 @@
             diffuser: "Patterned",
             normal_texture: "insert_stipple_n",
             texture_size_mm: (x: 8.0, y: 8.0),
+        ),
+        // An insert's lens printed: lay a picture on its slot; its alpha is the clear part.
+        "insert_print": (
+            uv: "Model",
+            albedo: (r: 1.000, g: 1.000, b: 1.000, a: 1.00),
+            backlight: (r: 0.70, g: 0.70, b: 0.70),
+            backlight_scatter: 0.6,
+            metallic: 0.0,
+            roughness: 0.05,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
         ),
         // The wall of an insert's hole: black, lacquered, as upstream's.
         "insert_wall": (

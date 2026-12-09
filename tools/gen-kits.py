@@ -464,14 +464,16 @@ def insert(name, comment, part, colour):
         shape,
         "                        offset_mm: (x: 0.0, y: 0.0, z: %s)," % lamp_z,
         '                        style: "insert_%s",' % colour,
-        # The model brings the hole's walls: the cut's rim runs straight down
-        # the outline and encloses nothing, so it draws no wall of its own.
-        "                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -1.0))]),",
+        # The model brings the hole's walls: the cut's rim runs a twentieth of
+        # a millimetre down the outline, as little as a rim may (two points),
+        # and wears the wall's black, so nothing of it fights the wall.
+        "                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),",
     ], [slot("lens", model(part, "lens"), "insert_" + colour),
         slot("moulding", "%s_facets" % part, "insert_%s_%s" % (colour, "stipple" if PARTS[part].get("pattern") ==
                                                                 "stipple" else "moulding"), "Emission"),
         slot("wall", model(part, "wall"), "insert_wall"),
-        slot("diffuser", model(part, "diffuser"), "insert_diffuser", "Emission")]))
+        slot("diffuser", model(part, "diffuser"), "insert_diffuser", "Emission"),
+        '                        "cutout": (material: "insert_wall"),']))
 
 
 def main():

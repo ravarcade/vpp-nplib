@@ -1,0 +1,27 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // The playfield as a player stands at it.
+        (
+            name: "play",
+            eye: (x: 260.0, y: 1750.0, z: 950.0),
+            target: (x: 260.0, y: 150.0, z: 180.0),
+            fov_deg: 42.0,
+        ),
+        // The upper playfield: lanes, bumpers, kicker and scoop.
+        (
+            name: "upper",
+            eye: (x: 250.0, y: 700.0, z: 420.0),
+            target: (x: 250.0, y: 320.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // The lower playfield: targets, inserts and the flippers.
+        (
+            name: "lower",
+            eye: (x: 240.0, y: 1150.0, z: 380.0),
+            target: (x: 240.0, y: 700.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+    ],
+)

@@ -1,0 +1,17 @@
+// What a new table keeps between plays (ADR-0079): its credits, the games
+// played and the last game's scores are the engine's; these are the four
+// places of its high scores, and who holds them before anyone has played.
+// A value of the rules' own goes under `values`, a record such as a loop
+// champion under `champions`.
+(
+    format_version: 0,
+    high_scores: (
+        count: 4,
+        defaults: [
+            (initials: "NEO", score: 400),
+            (initials: "PIN", score: 300),
+            (initials: "BAL", score: 200),
+            (initials: "TLT", score: 100),
+        ],
+    ),
+)

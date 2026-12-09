@@ -6,6 +6,7 @@ converted into a Neopin library, and the tables that show them.
 
 ```
 library/vpp/   the library: kits, materials, meshes; CC BY-SA 4.0
+tables/showcase/ a playable table of every kind, as a machine lays them out
 tables/demo/   a table built from it
 tables/lamps/  its bulbs, flashers and inserts, lit
 tables/guides/ its lane guides, inlane guides and hardware
@@ -79,6 +80,12 @@ to hold one GPU time against the other:
 
 Read `render_gpu_ms_mean`, not the frame time: at 240 Hz the frame is held to
 4.17 ms by the display, whatever the scene costs.
+
+Measured on `tables/showcase` (every kind, 3840x2160, an RX 7800 XT, the
+second of two runs): the template alone 2.94 ms, 55 draw calls, 36k
+primitives; with `vpp` 3.09 ms, 382 calls, 869k; with `vpp_lite` 3.03 ms,
+382 calls, 320k. The triangles cost little on such a card; the draw calls,
+which lite does not lower, are what a weak machine will feel first.
 
 ## Licence
 

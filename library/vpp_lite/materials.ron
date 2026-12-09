@@ -739,6 +739,7 @@
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),

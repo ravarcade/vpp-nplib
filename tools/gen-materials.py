@@ -250,7 +250,10 @@ def main():
                      "clear part.", [
         ("uv", '"Model"'), ("albedo", rgba((1.0, 1.0, 1.0))), ("backlight", "(r: 0.70, g: 0.70, b: 0.70)"),
         ("backlight_scatter", "0.6"), ("metallic", "0.0"), ("roughness", "0.05"), ("transparency", '"Blend"'),
-        *lamp]))
+        # Where the print is whole it hides the moulding's light drawn after
+        # it; where it is clear that light comes through (Neopin's
+        # opaque_parts).
+        ("opaque_parts", "true"), *lamp]))
     # Both sides: upstream models the well as a solid, and the eye sees its
     # inside through the lens.
     out.append(entry("insert_wall", "The wall of an insert's hole: black, lacquered, as upstream's.", [

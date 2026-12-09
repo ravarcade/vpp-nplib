@@ -407,6 +407,16 @@ def convert(part):
     worn = [s.material.name if s.material else None for s in obj.material_slots]
     if part.get("drop"):
         drop(obj, set(part["drop"]))
+    if part.get("collision") == "self":
+        # What the ball meets has to be closed: a mirror's seam upstream left
+        # doubled corners there, which a weld of a hundredth of a millimetre
+        # joins.
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.00001)
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.data.update()
     roles(obj, part.get("slots", {}))
     lo, hi, rise = place(obj, part)
     floor = split_top(obj, part["split_top"]) if "split_top" in part else None

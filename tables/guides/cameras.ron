@@ -1,0 +1,34 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // The playfield and the backbox above it.
+        (
+            name: "play",
+            eye: (x: 260.0, y: 1750.0, z: 950.0),
+            target: (x: 260.0, y: 150.0, z: 180.0),
+            fov_deg: 42.0,
+        ),
+        // The lane guides on their posts.
+        (
+            name: "lane guides",
+            eye: (x: 240.0, y: 330.0, z: 140.0),
+            target: (x: 240.0, y: 160.0, z: 15.0),
+            fov_deg: 40.0,
+        ),
+        // The hardware, close.
+        (
+            name: "hardware",
+            eye: (x: 240.0, y: 360.0, z: 70.0),
+            target: (x: 240.0, y: 300.0, z: 0.0),
+            fov_deg: 40.0,
+        ),
+        // The two inlane guides.
+        (
+            name: "inlane guides",
+            eye: (x: 235.0, y: 760.0, z: 280.0),
+            target: (x: 235.0, y: 500.0, z: 10.0),
+            fov_deg: 40.0,
+        ),
+    ],
+)

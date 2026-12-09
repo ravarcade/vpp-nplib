@@ -160,6 +160,9 @@ def write_project(parts, profile, library):
             if part.get("params"):
                 fields.append("params: {%s}" % ", ".join(
                     '"%s": %s' % (k, float(v)) for k, v in sorted(part["params"].items())))
+            if part.get("collision") == "self" and (len(found) == 1 or slot == part.get("collision_role")):
+                # The model is what the ball meets, as one closed surface (ADR-0056).
+                fields.append('collision: [(kind: "Mesh", mesh: "%s")]' % stem)
             rows.append('        "%s": (%s),' % (stem, ", ".join(fields)))
     # Textures beside the models: written by tools/gen-textures.py into
     # textures/, which a full run's wipe of assets/ leaves alone.

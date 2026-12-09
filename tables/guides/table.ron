@@ -1,0 +1,1393 @@
+#![enable(implicit_some)]
+(
+    format_version: 31,
+    table: (
+        elements: {
+            "playfield": (
+                layer: "playfield",
+                item: (
+                    kind: "Playfield",
+                    size: (
+                        x: 520.0,
+                        y: 1000.0,
+                    ),
+                    slope_deg: 6.5,
+                    material: None,
+                ),
+                visual: {
+                    "bed": (material: "base::wood_tabletop"),
+                },
+            ),
+            "wall_top": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 433.362, y: 24.854), smooth: true),
+                            (at: (x: 406.197, y: 17.678), smooth: true),
+                            (at: (x: 369.293, y: 11.527), smooth: true),
+                            (at: (x: 325.213, y: 6.914), smooth: true),
+                            (at: (x: 278.057, y: 4.352), smooth: true),
+                            (at: (x: 239.103, y: 3.839), smooth: true),
+                            (at: (x: 181.184, y: 5.889), smooth: true),
+                            (at: (x: 139.154, y: 9.990), smooth: true),
+                            (at: (x: 108.401, y: 15.115), smooth: true),
+                            (at: (x: 82.773, y: 21.779), smooth: true),
+                            (at: (x: 66.371, y: 27.929), smooth: true),
+                            (at: (x: 48.944, y: 37.155), smooth: true),
+                            (at: (x: 37.155, y: 45.869), smooth: true),
+                            (at: (x: 22.804, y: 61.246), smooth: true),
+                            (at: (x: 18.191, y: 67.909), smooth: true),
+                            (at: (x: 13.065, y: 78.160), smooth: true),
+                            (at: (x: 7.940, y: 92.512), smooth: true),
+                            (at: (x: 4.864, y: 104.813), smooth: true),
+                            (at: (x: 2.301, y: 117.627), smooth: true),
+                            (at: (x: 1.788, y: 123.265)),
+                            (at: (x: -10.000, y: 123.265)),
+                            (at: (x: -10.000, y: -10.000)),
+                            (at: (x: 528.186, y: -10.000)),
+                            (at: (x: 528.186, y: 126.853)),
+                            (at: (x: 515.884, y: 127.365)),
+                            (at: (x: 512.809, y: 103.788), smooth: true),
+                            (at: (x: 508.708, y: 86.873), smooth: true),
+                            (at: (x: 503.583, y: 74.059), smooth: true),
+                            (at: (x: 494.869, y: 60.733), smooth: true),
+                            (at: (x: 483.080, y: 48.944), smooth: true),
+                            (at: (x: 469.754, y: 39.718), smooth: true),
+                            (at: (x: 450.789, y: 30.492), smooth: true),
+                        ],
+                    ),
+                    top_mm: 50.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::rail_steel"),
+                },
+            ),
+            "wall_left": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: -10.000, y: 123.265)),
+                            (at: (x: 1.788, y: 123.265)),
+                            (at: (x: 1.276, y: 845.971)),
+                            (at: (x: -9.488, y: 845.971)),
+                        ],
+                    ),
+                    top_mm: 50.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::rail_steel"),
+                },
+            ),
+            "wall_right": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 528.186, y: 126.853)),
+                            (at: (x: 515.884, y: 127.365)),
+                            (at: (x: 515.372, y: 1000.000)),
+                            (at: (x: 528.186, y: 1000.000)),
+                        ],
+                    ),
+                    top_mm: 50.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::rail_steel"),
+                },
+            ),
+            "wall_lane_inner": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 468.659, y: 180.000)),
+                            (at: (x: 480.191, y: 180.000)),
+                            (at: (x: 479.678, y: 848.022)),
+                            (at: (x: 468.402, y: 848.022)),
+                        ],
+                    ),
+                    top_mm: 50.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::rail_steel"),
+                },
+            ),
+            "plunger": (
+                layer: "mechanisms",
+                // The piston's resting face, 5 mm proud of `wall_drain_right`,
+                // whose lane-side face is at y = 1000 and which spans the whole
+                // 40 mm lane. So a ball rolls down onto the wall while the
+                // plunger is drawn, and onto the piston once it is back — and
+                // the piston travels straight through that wall, which is what
+                // its collision group is for. On a real table the wall would be
+                // invisible with a slot for the rod modelled into the apron.
+                item: (
+                    kind: "Plunger",
+                    center: (
+                        x: 500.0,
+                        y: 995.0,
+                    ),
+                ),
+                // Both parts ride the piston, and the register between them is
+                // in the Blender script that places them along one axis. No
+                // transform: the meshes are built lying along the lane at the
+                // ball's own centre height.
+                visual: {
+                    "rod": (
+                        mesh: "base::plunger_rod",
+                        material: "base::plunger_rod",
+                        bind: (effect: "Stroke"),
+                    ),
+                    "knob": (
+                        mesh: "base::plunger_knob",
+                        material: "base::plunger_knob",
+                        bind: (effect: "Stroke"),
+                    ),
+                },
+            ),
+            // A one-way gate across the shooter lane's mouth: the launched ball
+            // lifts it on its way up the table, and one rolling back is held
+            // on the playfield rather than let down onto the plunger. Its
+            // plate is wider than the lane, into the rails either side.
+            "lane_gate": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Gate",
+                    center: (x: 497.8, y: 200.0),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 40.0, height_mm: 30.0, thickness_mm: 1.0, offset_mm: 0.0),
+                ),
+                visual: {
+                    "plate": (
+                        mesh: "base::gate_plate",
+                        material: "base::rail_steel",
+                        bind: (effect: "Ride"),
+                    ),
+                    "bracket": (mesh: "base::gate_bracket", material: "base::rail_steel"),
+                },
+            ),
+            "wall_drain_left": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 178.109, y: 988.718)),
+                            (at: (x: 167.858, y: 980.261)),
+                            (at: (x: 6.914, y: 867.499)),
+                            (at: (x: 2.814, y: 861.861), smooth: true),
+                            (at: (x: 1.276, y: 856.735), smooth: true),
+                            (at: (x: 1.276, y: 845.971)),
+                            (at: (x: -9.488, y: 845.971)),
+                            (at: (x: -9.487, y: 990.000)),
+                            (at: (x: 177.084, y: 990.000)),
+                        ],
+                    ),
+                    top_mm: 50.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::guide_plastic"),
+                },
+            ),
+            "wall_drain_right": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 291.570, y: 988.718)),
+                            (at: (x: 310.022, y: 974.623)),
+                            (at: (x: 463.789, y: 866.986)),
+                            (at: (x: 468.402, y: 861.348), smooth: true),
+                            (at: (x: 468.402, y: 848.022)),
+                            (at: (x: 479.678, y: 848.022)),
+                            (at: (x: 479.678, y: 989.487)),
+                            (at: (x: 331.037, y: 990.000)),
+                        ],
+                    ),
+                    top_mm: 50.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::guide_plastic"),
+                },
+            ),
+            "lane_left_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 121.249, y: 893.557)),
+                            (at: (x: 123.740, y: 893.893), smooth: true),
+                            (at: (x: 125.609, y: 893.280), smooth: true),
+                            (at: (x: 126.856, y: 891.719), smooth: true),
+                            (at: (x: 127.481, y: 889.210)),
+                            (at: (x: 127.878, y: 885.438), smooth: true),
+                            (at: (x: 132.861, y: 880.455)),
+                            (at: (x: 134.416, y: 878.376), smooth: true),
+                            (at: (x: 134.838, y: 876.380), smooth: true),
+                            (at: (x: 134.127, y: 874.468), smooth: true),
+                            (at: (x: 132.283, y: 872.640)),
+                            (at: (x: 52.019, y: 813.168)),
+                            (at: (x: 43.306, y: 802.916), smooth: true),
+                            (at: (x: 41.256, y: 797.278), smooth: true),
+                            (at: (x: 40.743, y: 789.077), smooth: true),
+                            (at: (x: 39.206, y: 786.515), smooth: true),
+                            (at: (x: 37.155, y: 786.515), smooth: true),
+                            (at: (x: 35.105, y: 789.077), smooth: true),
+                            (at: (x: 35.105, y: 816.756), smooth: true),
+                            (at: (x: 35.618, y: 822.394), smooth: true),
+                            (at: (x: 40.231, y: 832.132), smooth: true),
+                            (at: (x: 46.894, y: 838.795)),
+                        ],
+                    ),
+                    top_mm: 16.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::guide_plastic"),
+                },
+            ),
+            "lane_right_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Wall",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (at: (x: 342.635, y: 890.291)),
+                            (at: (x: 343.421, y: 892.714), smooth: true),
+                            (at: (x: 344.751, y: 894.071), smooth: true),
+                            (at: (x: 346.626, y: 894.363), smooth: true),
+                            (at: (x: 349.044, y: 893.590)),
+                            (at: (x: 376.980, y: 873.137)),
+                            (at: (x: 424.135, y: 838.283)),
+                            (at: (x: 429.261, y: 833.157), smooth: true),
+                            (at: (x: 432.848, y: 827.007), smooth: true),
+                            (at: (x: 434.899, y: 819.318), smooth: true),
+                            (at: (x: 434.899, y: 790.103), smooth: true),
+                            (at: (x: 433.874, y: 787.027), smooth: true),
+                            (at: (x: 430.286, y: 787.027), smooth: true),
+                            (at: (x: 427.210, y: 801.891), smooth: true),
+                            (at: (x: 419.009, y: 812.655)),
+                            (at: (x: 337.727, y: 872.649)),
+                            (at: (x: 335.888, y: 874.465), smooth: true),
+                            (at: (x: 335.199, y: 876.349), smooth: true),
+                            (at: (x: 335.659, y: 878.302), smooth: true),
+                            (at: (x: 337.269, y: 880.324)),
+                            (at: (x: 341.613, y: 884.413), smooth: true),
+                        ],
+                    ),
+                    top_mm: 16.0,
+                    collidable: true,
+                    surface_is_playfield: true,
+                ),
+                visual: {
+                    "body": (material: "base::guide_plastic"),
+                },
+            ),
+            "post_left": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 133.0,
+                        y: 811.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "post_left_top": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 96.0,
+                        y: 703.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "post_left_wall": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 96.0,
+                        y: 784.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "post_right": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 337.0,
+                        y: 811.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "post_right_top": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 374.0,
+                        y: 703.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "post_right_wall": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 374.0,
+                        y: 784.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "slingshot_left": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Rubber",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (
+                                at: (
+                                    x: 107.3523,
+                                    y: 699.1108,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 105.6075,
+                                    y: 695.8101,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 102.9328,
+                                    y: 693.2053,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 99.5870,
+                                    y: 691.5487,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 95.8940,
+                                    y: 691.0005,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 92.2112,
+                                    y: 691.6138,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 88.8952,
+                                    y: 693.3293,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 86.2669,
+                                    y: 695.9809,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 84.5808,
+                                    y: 699.3120,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 84.0000,
+                                    y: 703.0000,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 84.0000,
+                                    y: 784.0000,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 84.5847,
+                                    y: 787.7003,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 86.2820,
+                                    y: 791.0399,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 88.9264,
+                                    y: 793.6935,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 125.9264,
+                                    y: 820.6935,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 129.2937,
+                                    y: 822.4133,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 133.0290,
+                                    y: 823.0000,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 136.7614,
+                                    y: 822.3953,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 140.1203,
+                                    y: 820.6592,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 142.7724,
+                                    y: 817.9642,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 144.4542,
+                                    y: 814.5778,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 144.9989,
+                                    y: 810.8362,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 144.3523,
+                                    y: 807.1108,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 125.8523,
+                                    y: 753.1108,
+                                ),
+                                role: "Kick",
+                            ),
+                        ],
+                        alpha: 0.5,
+                    ),
+                    radius_mm: 5.0,
+                    axis_mm: 14.0,
+                    section: (width_mm: 5.0, height_mm: 5.0, corner_mm: 2.5),
+                ),
+                visual: {
+                    "rubber": (material: "base::post_rubber"),
+                },
+            ),
+            "slingshot_right": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Rubber",
+                    shape: (
+                        kind: "Polygon",
+                        points: [
+                            (
+                                at: (
+                                    x: 325.6477,
+                                    y: 807.1108,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 325.0011,
+                                    y: 810.8362,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 325.5458,
+                                    y: 814.5778,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 327.2276,
+                                    y: 817.9642,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 329.8797,
+                                    y: 820.6592,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 333.2386,
+                                    y: 822.3953,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 336.9710,
+                                    y: 823.0000,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 340.7063,
+                                    y: 822.4133,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 344.0736,
+                                    y: 820.6935,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 381.0736,
+                                    y: 793.6935,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 383.7180,
+                                    y: 791.0399,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 385.4153,
+                                    y: 787.7003,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 386.0000,
+                                    y: 784.0000,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 386.0000,
+                                    y: 703.0000,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 385.4192,
+                                    y: 699.3120,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 383.7331,
+                                    y: 695.9809,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 381.1048,
+                                    y: 693.3293,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 377.7888,
+                                    y: 691.6138,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 374.1060,
+                                    y: 691.0005,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 370.4130,
+                                    y: 691.5487,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 367.0672,
+                                    y: 693.2053,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 364.3925,
+                                    y: 695.8101,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 362.6477,
+                                    y: 699.1108,
+                                ),
+                            ),
+                            (
+                                at: (
+                                    x: 344.1477,
+                                    y: 753.1108,
+                                ),
+                                role: "Kick",
+                            ),
+                        ],
+                        alpha: 0.5,
+                    ),
+                    radius_mm: 5.0,
+                    axis_mm: 14.0,
+                    section: (width_mm: 5.0, height_mm: 5.0, corner_mm: 2.5),
+                ),
+                visual: {
+                    "rubber": (material: "base::post_rubber"),
+                },
+            ),
+            "flipper_left": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Flipper",
+                    center: (
+                        x: 140.5,
+                        y: 890.5,
+                    ),
+                    start_angle_deg: 115.7831,
+                    swing_angle_deg: -55.576904,
+                    length_mm: 80.0,
+                    base_radius_mm: 11.0,
+                    end_radius_mm: 6.5,
+                    height_mm: 20.0,
+                ),
+                visual: {
+                    "core": (material: "base::flipper_core"),
+                    "rubber": (material: "base::flipper_rubber"),
+                },
+            ),
+            "flipper_right": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Flipper",
+                    center: (
+                        x: 331.5,
+                        y: 890.5,
+                    ),
+                    start_angle_deg: -115.78311,
+                    swing_angle_deg: 55.576904,
+                    length_mm: 80.0,
+                    base_radius_mm: 11.0,
+                    end_radius_mm: 6.5,
+                    height_mm: 20.0,
+                ),
+                visual: {
+                    "core": (material: "base::flipper_core"),
+                    "rubber": (material: "base::flipper_rubber"),
+                },
+            ),
+            "left_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [
+                        (at: (x: 37.5, y: 780.0)),
+                        (at: (x: 37.5, y: 700.0)),
+                    ],
+                    alpha: 0.5,
+                    width_mm: 5.0,
+                    bottom_mm: 0.0,
+                    top_mm: 15.0,
+                ),
+                visual: {"wire": (material: "base::wire_metal")},
+            ),
+            "right_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [
+                        (at: (x: 431.300, y: 780.0)),
+                        (at: (x: 431.300, y: 700.0)),
+                    ],
+                    alpha: 0.5,
+                    width_mm: 5.0,
+                    bottom_mm: 0.0,
+                    top_mm: 15.0,
+                ),
+                visual: {"wire": (material: "base::wire_metal")},
+            ),
+            "peg_left": (
+                layer: "mechanisms",
+                item: (
+                    kind: "Post",
+                    center: (
+                        x: 10.0,
+                        y: 500.0,
+                    ),
+                    radius_mm: 7.0,
+                ),
+                visual: {
+                    "core": (
+                        mesh: "base::post_bare",
+                        material: "base::post_core",
+                    ),
+                },
+            ),
+            "sling_left_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 106.0, y: 762.0),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "sling_right_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 364.0, y: 762.0),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "drain_center": (
+                layer: "playfield",
+                item: (
+                    kind: "Kicker",
+                    center: (
+                        x: 235.0,
+                        y: 970.0,
+                    ),
+                    cutout: (
+                        edge: [
+                            (at: (x: 0.0, y: 0.0)),
+                            (at: (x: 1.0, y: 0.0)),
+                            (at: (x: 1.0, y: -10.0)),
+                        ],
+                    ),
+                ),
+                visual: {"cutout": (material: "base::drain_edge")},
+            ),
+            "lane_guide_2_1_8_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_1_8", material: "vpp::clear_red"),
+                },
+            ),
+            "lane_guide_2_1_8_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 60.0, y: 140.95),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_1_8_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 60.0, y: 179.05),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 100.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_3_4", material: "vpp::clear_yellow"),
+                },
+            ),
+            "lane_guide_2_3_4_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 100.0, y: 133.012),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 100.0, y: 186.988),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 140.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_3_1_8", material: "vpp::clear_blue"),
+                },
+            ),
+            "lane_guide_3_1_8_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 140.0, y: 128.25),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 140.0, y: 191.75),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_1_8_single_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 180.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_1_8_single", material: "vpp::plastic_white"),
+                },
+            ),
+            "lane_guide_2_1_8_single_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 180.0, y: 140.95),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_1_8_single_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 180.0, y: 179.05),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_1_8_em_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 220.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_1_8_em", material: "vpp::clear_green"),
+                },
+            ),
+            "lane_guide_2_1_8_em_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 220.0, y: 140.95),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_1_8_em_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 220.0, y: 179.05),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_stippled_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 260.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_stippled", material: "vpp::lane_stippled_red"),
+                },
+            ),
+            "lane_guide_stippled_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 260.0, y: 144.125),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_stippled_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 260.0, y: 175.875),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_pyramid_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_pyramid", material: "vpp::clear_yellow"),
+                },
+            ),
+            "lane_guide_pyramid_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 300.0, y: 140.95),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_pyramid_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 300.0, y: 179.05),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_tent_long_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 340.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_tent_long", material: "vpp::plastic_white"),
+                },
+            ),
+            "lane_guide_tent_long_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 340.0, y: 127.5),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_tent_long_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 340.0, y: 192.5),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_tent_medium_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 380.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_tent_medium", material: "vpp::clear_red"),
+                },
+            ),
+            "lane_guide_tent_medium_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 380.0, y: 134.0),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_tent_medium_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 380.0, y: 186.0),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_hood_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 420.0, y: 160.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_hood_model", material: "vpp::clear_amber"),
+                    "socket": (mesh: "vpp::lane_guide_hood_socket", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_hood_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 420.0, y: 140.95),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_hood_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 420.0, y: 179.05),
+                    radius_mm: 4.4,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_stern": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 140.0, y: 500.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_stern", material: "vpp::clear_yellow"),
+                },
+            ),
+            "inlane_guide_williams": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 330.0, y: 500.0),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_williams", material: "vpp::clear_blue"),
+                },
+            ),
+            "screw_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_8", material: "vpp::zinc"),
+                },
+            ),
+            "screw_8_flat": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 84.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_8_flat", material: "vpp::zinc"),
+                },
+            ),
+            "screw_8_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 108.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_8_washer", material: "vpp::zinc"),
+                },
+            ),
+            "screw_8_stop_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 132.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_8_stop_washer", material: "vpp::zinc"),
+                },
+            ),
+            "nut_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 156.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_8", material: "vpp::zinc"),
+                },
+            ),
+            "nut_8_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 180.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_8_washer", material: "vpp::zinc"),
+                },
+            ),
+            "keps_nut_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 204.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::keps_nut_8", material: "vpp::zinc"),
+                },
+            ),
+            "stop_nut_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 228.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_8_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_8_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "stop_nut_8_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 252.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_8_washer_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_8_washer_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "bolt_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 276.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_8", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_8_flanged": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_8_flanged", material: "vpp::zinc"),
+                },
+            ),
+            "post_cap_hex": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 324.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::post_cap_hex", material: "vpp::plastic_white_translucent"),
+                },
+            ),
+            "post_cap_round": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 348.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::post_cap_round", material: "vpp::plastic_white_translucent"),
+                },
+            ),
+            "rivet_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 372.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::rivet_1", material: "vpp::zinc"),
+                },
+            ),
+            "rivet_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 396.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::rivet_2", material: "vpp::zinc"),
+                },
+            ),
+            "retaining_ring": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 420.0, y: 300.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::retaining_ring", material: "vpp::zinc"),
+                },
+            ),
+        },
+    ),
+)

@@ -257,6 +257,10 @@ def main():
                      "it, lights it through.", [
         ("albedo", rgba((0.8, 0.8, 0.8))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "1.0"),
         *lamp, ("cull", '"Disabled"'), ("diffuser", '"Matte"')]))
+    out.append(entry("lane_stippled_red", "A lane guide's red plastic, cast in a grid: insert_stipple_n.", [
+        ("albedo", rgba(CLEAR_COLOURS["red"], CLEAR_ALPHA)), ("metallic", "0.0"),
+        ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"'),
+        ("normal_texture", '"insert_stipple_n"'), ("texture_size_mm", "(x: 8.0, y: 8.0)")]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

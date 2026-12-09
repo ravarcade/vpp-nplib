@@ -219,6 +219,53 @@ FLASHER_KIT_COLOURS = ["red", "amber", "yellow", "green", "blue", "purple", "whi
 #: Inserts: every one in clear white, and the 1" circle in every colour.
 INSERT_KIT_COLOURS = ["red", "amber", "yellow", "green", "blue"]
 
+#: Lane guides: (kit, comment, part, material, mounting holes apart mm, post
+#: part under them or None). The holes are on the guide's axis, along its
+#: length; a guide 11 mm up sits on 1 1/4" posts, one 25 mm up on 1" ones.
+LANE_GUIDES = [
+    ("lane_guide_2_1_8", 'A lane guide 2 1/8" long, clear red, on two posts 1 1/2" apart.', "lane_guide_2_1_8",
+     "clear_red", 38.1, "post_round_1_1_4"),
+    ("lane_guide_2_3_4", 'A lane guide 2 3/4" long, clear yellow, on two posts 2 1/8" apart.', "lane_guide_2_3_4",
+     "clear_yellow", 53.975, "post_round_1_1_4"),
+    ("lane_guide_3_1_8", 'A lane guide 3 1/8" long, clear blue, on two posts 2 1/2" apart.', "lane_guide_3_1_8",
+     "clear_blue", 63.5, "post_round_1_1_4"),
+    ("lane_guide_2_1_8_single", 'A single-sided lane guide 2 1/8" long, white.', "lane_guide_2_1_8_single",
+     "plastic_white", 38.1, "post_round_1_1_4"),
+    ("lane_guide_2_1_8_em", 'An EM lane guide 2 1/8" long, clear green.', "lane_guide_2_1_8_em",
+     "clear_green", 38.1, "post_round_1_1_4"),
+    ("lane_guide_stippled", 'A stippled lane guide 1 3/4" long, red, on posts 1 1/4" apart.', "lane_guide_stippled",
+     "lane_stippled_red", 31.75, "post_round_1_1_4"),
+    ("lane_guide_pyramid", "A pyramid lane guide, clear yellow, on 1\" posts.", "lane_guide_pyramid",
+     "clear_yellow", 38.1, "post_thick"),
+    ("lane_guide_tent_long", "A long tent lane guide, white, on 1\" posts.", "lane_guide_tent_long",
+     "plastic_white", 65.0, "post_thick"),
+    ("lane_guide_tent_medium", "A medium tent lane guide, clear red, on 1\" posts.", "lane_guide_tent_medium",
+     "clear_red", 52.0, "post_thick"),
+    ("lane_guide_hood", "A lane guide hooding a lamp, clear amber.", "lane_guide_hood", "clear_amber", 38.1,
+     "post_thick"),
+    ("inlane_guide_stern", "An inlane guide, clear yellow, standing on the playfield.", "inlane_guide_stern",
+     "clear_yellow", 0.0, None),
+    ("inlane_guide_williams", "An inlane guide, clear blue, standing on the playfield.", "inlane_guide_williams",
+     "clear_blue", 0.0, None),
+]
+#: Hardware, the ball passing through: (kit, comment, part).
+HARDWARE = [
+    ("screw_8", "A #8 pan-head screw.", "screw_8"), ("screw_8_flat", "A #8 flat-head screw.", "screw_8_flat"),
+    ("screw_8_washer", "A #8 screw with its washer.", "screw_8_washer"),
+    ("screw_8_stop_washer", "A #8 screw with a stop washer.", "screw_8_stop_washer"),
+    ("nut_8", "A #8 nut.", "nut_8"), ("nut_8_washer", "A #8 nut with its washer.", "nut_8_washer"),
+    ("keps_nut_8", "A #8 keps nut.", "keps_nut_8"), ("stop_nut_8", "A #8 stop nut.", "stop_nut_8"),
+    ("stop_nut_8_washer", "A #8 stop nut with its washer.", "stop_nut_8_washer"),
+    ("bolt_8", "A #8 hex bolt head.", "bolt_8"), ("bolt_8_flanged", "A #8 flanged hex bolt head.", "bolt_8_flanged"),
+    ("post_cap_hex", "A plastic cap on a hex post's top.", "post_cap_hex"),
+    ("post_cap_round", "A plastic cap on a round post's top.", "post_cap_round"),
+    ("rivet_1", "A rivet.", "rivet_1"), ("rivet_2", "A rivet, domed.", "rivet_2"),
+    ("retaining_ring", "A retaining ring.", "retaining_ring"),
+]
+HARDWARE_LOOK = {"model": "zinc", "nylon": "plastic_nylon"}
+ONE_LOOK = {"post_cap_hex": "plastic_white_translucent", "post_cap_round": "plastic_white_translucent",
+            "rivet_1": "zinc", "rivet_2": "zinc", "retaining_ring": "zinc"}
+
 #: How a standing target's face moves when hit, as Neopin's base leaf target.
 LEAF_TRAVEL_MM = 3.0
 LEAF_PIVOT_DEPTH_MM = 20.0
@@ -476,6 +523,39 @@ def insert(name, comment, part, colour):
         '                        "cutout": (material: "insert_wall"),']))
 
 
+def lane_guide(name, comment, part, material, apart, post):
+    visual = [slot("model", model(part, "model"), material)]
+    if "socket" in set(PARTS[part].get("slots", {}).values()):
+        visual.append(slot("socket", model(part, "socket"), "steel"))
+    blocks = element("guide", ['                        kind: "Ornament",',
+                               "                        center: (x: 0.0, y: 0.0),"], visual)
+    if post:
+        for key, y in (("post_far", -apart / 2), ("post_near", apart / 2)):
+            blocks += element(key, ['                        kind: "Post",',
+                                    "                        center: (x: 0.0, y: %s)," % round(y, 3),
+                                    "                        radius_mm: %s," % radius(post)],
+                              [slot("body", model(post, "body"), "steel")])
+    return wrap(name, comment, "Ornament", blocks)
+
+
+def hardware(name, comment, part):
+    roles = set(PARTS[part].get("slots", {}).values()) or {"model"}
+
+    def made(stem):
+        return os.path.exists(os.path.join(ROOT, "library", "vpp", "assets", stem + ".npmesh"))
+
+    if part in ONE_LOOK:
+        visual = [slot("model", part, ONE_LOOK[part])]
+    else:
+        visual = [slot(r, "%s_%s" % (part, r), HARDWARE_LOOK[r]) for r in sorted(roles) if made("%s_%s" % (part, r))]
+        if not visual:
+            visual = [slot("model", part, "zinc")]
+    return wrap(name, comment, "Ornament", element("hardware", [
+        '                        kind: "Ornament",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        collidable: false,"], visual))
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -513,6 +593,10 @@ def main():
         kits.append(standing_target(*row))
     for row in KICKERS:
         kits.append(kicker(*row))
+    for row in LANE_GUIDES:
+        kits.append(lane_guide(*row))
+    for row in HARDWARE:
+        kits.append(hardware(*row))
     for row in BULBS:
         kits.append(bulb(*row))
     for name, comment, slots, height in FLASHERS:

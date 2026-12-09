@@ -1,0 +1,25 @@
+#![enable(implicit_some)]
+(
+    format_version: 5,
+    name: "guides",
+    author: "",
+    min_player_version: "0.0.1",
+    layers: {
+        "mechanisms": (
+            name: "Mechanisms",
+            visible: true,
+            order: 1,
+        ),
+        "playfield": (
+            name: "Playfield",
+            visible: true,
+            order: 0,
+        ),
+    },
+    assets: {},
+    libraries: [
+        (name: "vpp", version: "0.1.0")
+    ],
+    fallback: None,
+    version: None,
+)

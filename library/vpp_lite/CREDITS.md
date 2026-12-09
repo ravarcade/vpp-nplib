@@ -34,3 +34,16 @@ reduced to a triangle budget. The materials were not carried over: they are
 written anew for Neopin's renderer. The library's "Thin Film Interaction"
 node group, licensed CC BY-NC-SA 4.0, is not used, copied or baked in any
 form.
+
+## Pictures
+
+Most textures here are drawn for this library (`tools/gen-textures.py`). Six
+are pictures taken from pinball-parts' `Shared/Textures`, resized, and its
+OpenEXR normal maps written as PNG:
+
+- `wood_planks_n`, `wood_planks_rough` (blue painted planks), `wood_kitchen_n`
+  (kitchen wood) and `wood_plywood_n` (plywood): by their names, Poly Haven's
+  textures, which are CC0.
+- `wood_maple` (Natural-Maple): pinball-parts does not say where it comes
+  from; it is shared here under pinball-parts' own CC BY-SA 4.0, as
+  everything else taken from it is.

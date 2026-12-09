@@ -107,6 +107,16 @@ INSERT_COLOURS = {
 #: Bats' plastics, upstream's bat colours (linear).
 BAT_COLOURS = {"white": (0.9, 0.9, 0.9), "yellow": (1.0, 0.8, 0.1), "blue": (0.0093, 0.0122, 0.1956)}
 
+#: Plastic insulation on a wire, upstream's eight (linear), roughness 0.27.
+WIRE_COLOURS = {
+    "black": (0.0, 0.0, 0.0), "brown": (0.0878, 0.0162, 0.0157), "green": (0.0048, 0.1295, 0.0044),
+    "grey": (0.1354, 0.1354, 0.1354), "orange": (0.2686, 0.0945, 0.0101), "red": (0.2686, 0.0136, 0.0062),
+    "white": (0.4105, 0.4105, 0.4105), "yellow": (0.6758, 0.5347, 0.0093),
+}
+#: How far one picture of the maple reaches, mm: upstream lays it on the
+#: table's own coordinates at 1.5 and 0.75 repeats a metre.
+MAPLE_MM = (667.0, 1333.0)
+
 #: Rubbers: (comment, linear colour, roughness).
 RUBBERS = {
     "rubber_black": ("Black rubber.", (0.0093, 0.0092, 0.009), 0.6),
@@ -271,6 +281,29 @@ def main():
     for colour, lin in BAT_COLOURS.items():
         out.append(entry("bat_" + colour, "A flipper bat's %s plastic." % colour, [
             ("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "0.25")]))
+    out.append("        // --- wood, wire, glass: upstream's shared materials " + "-" * 19)
+    out.append(entry("wood_playfield", "A playfield's maple, lacquered: upstream's maple picture at its own pitch.", [
+        ("albedo", rgba((1.0, 1.0, 1.0))), ("albedo_texture", '"wood_maple"'), ("metallic", "0.0"),
+        ("roughness", "0.45"), ("clearcoat", "0.25"), ("clearcoat_roughness", "0.1"),
+        ("texture_size_mm", "(x: %.1f, y: %.1f)" % MAPLE_MM)]))
+    out.append(entry("wood_wall", "Bare maple with a plywood's grain: a wooden wall or guide.", [
+        ("albedo", rgba((1.0, 1.0, 1.0))), ("albedo_texture", '"wood_maple"'), ("normal_texture", '"wood_plywood_n"'),
+        ("normal_strength", "3.0"), ("metallic", "0.0"), ("roughness", "0.25"), ("clearcoat", "0.075"),
+        ("texture_size_mm", "(x: %.1f, y: %.1f)" % MAPLE_MM)]))
+    out.append(entry("wood_painted_black", "Wood painted black over planks: a cabinet, a wooden guide.", [
+        ("albedo", rgba((0.01, 0.01, 0.01))), ("normal_texture", '"wood_planks_n"'), ("normal_strength", "3.0"),
+        ("roughness_texture", '"wood_planks_rough"'), ("metallic", "0.0"), ("roughness", "1.0"),
+        ("clearcoat", "0.075"), ("clearcoat_roughness", "0.25"), ("texture_size_mm", "(x: 600.0, y: 600.0)")]))
+    out.append(entry("wood_painted_black_smooth", "Wood painted black, smoother, its grain showing through.", [
+        ("albedo", rgba((0.01, 0.01, 0.01))), ("normal_texture", '"wood_kitchen_n"'), ("normal_strength", "3.0"),
+        ("metallic", "0.0"), ("roughness", "0.25"), ("clearcoat", "0.075"), ("clearcoat_roughness", "0.25"),
+        ("texture_size_mm", "(x: 600.0, y: 600.0)")]))
+    for colour, lin in WIRE_COLOURS.items():
+        out.append(entry("plastic_wire_" + colour, "A wire's %s plastic insulation." % colour, [
+            ("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "0.27"), ("clearcoat", "0.05")]))
+    out.append(entry("glass_pincab", "A cabinet's glass: clear, a mirror at a slant.", [
+        ("albedo", rgba((0.8, 0.85, 0.9), 0.06)), ("metallic", "0.0"), ("roughness", "0.0"),
+        ("transparency", '"Blend"'), ("casts_shadow", "false")]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

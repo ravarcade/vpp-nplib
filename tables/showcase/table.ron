@@ -15,7 +15,7 @@
                     material: None,
                 ),
                 visual: {
-                    "bed": (material: "base::wood_tabletop"),
+                    "bed": (material: "vpp::wood_playfield"),
                 },
             ),
             "wall_top": (
@@ -64,7 +64,7 @@
                     surface_is_playfield: true,
                 ),
                 visual: {
-                    "body": (material: "base::rail_steel"),
+                    "body": (material: "vpp::wood_painted_black"),
                 },
             ),
             "wall_left": (
@@ -85,7 +85,7 @@
                     surface_is_playfield: true,
                 ),
                 visual: {
-                    "body": (material: "base::rail_steel"),
+                    "body": (material: "vpp::wood_painted_black"),
                 },
             ),
             "wall_right": (
@@ -106,7 +106,7 @@
                     surface_is_playfield: true,
                 ),
                 visual: {
-                    "body": (material: "base::rail_steel"),
+                    "body": (material: "vpp::wood_painted_black"),
                 },
             ),
             "wall_lane_inner": (

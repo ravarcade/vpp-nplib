@@ -795,6 +795,115 @@
             metallic: 0.0,
             roughness: 0.25,
         ),
+        // --- wood, wire, glass: upstream's shared materials -------------------
+        // A playfield's maple, lacquered: upstream's maple picture at its own pitch.
+        "wood_playfield": (
+            albedo: (r: 1.000, g: 1.000, b: 1.000, a: 1.00),
+            albedo_texture: "wood_maple",
+            metallic: 0.0,
+            roughness: 0.45,
+            clearcoat: 0.25,
+            clearcoat_roughness: 0.1,
+            texture_size_mm: (x: 667.0, y: 1333.0),
+        ),
+        // Bare maple with a plywood's grain: a wooden wall or guide.
+        "wood_wall": (
+            albedo: (r: 1.000, g: 1.000, b: 1.000, a: 1.00),
+            albedo_texture: "wood_maple",
+            normal_texture: "wood_plywood_n",
+            normal_strength: 3.0,
+            metallic: 0.0,
+            roughness: 0.25,
+            clearcoat: 0.075,
+            texture_size_mm: (x: 667.0, y: 1333.0),
+        ),
+        // Wood painted black over planks: a cabinet, a wooden guide.
+        "wood_painted_black": (
+            albedo: (r: 0.100, g: 0.100, b: 0.100, a: 1.00),
+            normal_texture: "wood_planks_n",
+            normal_strength: 3.0,
+            roughness_texture: "wood_planks_rough",
+            metallic: 0.0,
+            roughness: 1.0,
+            clearcoat: 0.075,
+            clearcoat_roughness: 0.25,
+            texture_size_mm: (x: 600.0, y: 600.0),
+        ),
+        // Wood painted black, smoother, its grain showing through.
+        "wood_painted_black_smooth": (
+            albedo: (r: 0.100, g: 0.100, b: 0.100, a: 1.00),
+            normal_texture: "wood_kitchen_n",
+            normal_strength: 3.0,
+            metallic: 0.0,
+            roughness: 0.25,
+            clearcoat: 0.075,
+            clearcoat_roughness: 0.25,
+            texture_size_mm: (x: 600.0, y: 600.0),
+        ),
+        // A wire's black plastic insulation.
+        "plastic_wire_black": (
+            albedo: (r: 0.000, g: 0.000, b: 0.000, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's brown plastic insulation.
+        "plastic_wire_brown": (
+            albedo: (r: 0.328, g: 0.134, b: 0.132, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's green plastic insulation.
+        "plastic_wire_green": (
+            albedo: (r: 0.059, g: 0.395, b: 0.055, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's grey plastic insulation.
+        "plastic_wire_grey": (
+            albedo: (r: 0.404, g: 0.404, b: 0.404, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's orange plastic insulation.
+        "plastic_wire_orange": (
+            albedo: (r: 0.555, g: 0.340, b: 0.100, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's red plastic insulation.
+        "plastic_wire_red": (
+            albedo: (r: 0.555, g: 0.121, b: 0.072, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's white plastic insulation.
+        "plastic_wire_white": (
+            albedo: (r: 0.673, g: 0.673, b: 0.673, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A wire's yellow plastic insulation.
+        "plastic_wire_yellow": (
+            albedo: (r: 0.841, g: 0.758, b: 0.095, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.27,
+            clearcoat: 0.05,
+        ),
+        // A cabinet's glass: clear, a mirror at a slant.
+        "glass_pincab": (
+            albedo: (r: 0.906, g: 0.931, b: 0.955, a: 0.06),
+            metallic: 0.0,
+            roughness: 0.0,
+            transparency: "Blend",
+            casts_shadow: false,
+        ),
         // --- rubbers -----------------------------------------------------------
         // Black rubber.
         "rubber_black": (

@@ -168,7 +168,7 @@ def write_project(parts, profile, library):
     # textures/, which a full run's wipe of assets/ leaves alone.
     pictures = os.path.join(library, "textures")
     for png in sorted(os.listdir(pictures)) if os.path.isdir(pictures) else []:
-        if png.endswith(".png"):
+        if png.endswith((".png", ".jpg")):
             rows.append('        "%s": (path: "textures/%s", kind: "Texture"),' % (png[:-4], png))
     text = "\n".join([
         "#![enable(implicit_some)]",

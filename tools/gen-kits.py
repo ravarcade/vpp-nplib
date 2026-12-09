@@ -270,6 +270,32 @@ HARDWARE_LOOK = {"model": "zinc", "nylon": "plastic_nylon"}
 ONE_LOOK = {"post_cap_hex": "plastic_white_translucent", "post_cap_round": "plastic_white_translucent",
             "rivet_1": "zinc", "rivet_2": "zinc", "retaining_ring": "zinc"}
 
+#: Flippers: (kit stem, comment, part, plastic, rubber). Each a left and a
+#: right kit, the right wearing the part's mirror.
+BATS = [
+    ("flipper_williams_3", 'A Williams 3" bat, yellow, red rubber.', "bat_williams_3", "bat_yellow", "rubber_red"),
+    ("flipper_williams_2", 'A Williams 2" bat, yellow, red rubber.', "bat_williams_2", "bat_yellow", "rubber_red"),
+    ("flipper_williams_lightning", 'A Williams 2 7/8" lightning bat, yellow, red rubber.', "bat_williams_lightning",
+     "bat_yellow", "rubber_red"),
+    ("flipper_bally_3_80s", "A Bally 3\" 80's bat, yellow, red rubber.", "bat_bally_3_80s", "bat_yellow",
+     "rubber_red"),
+    ("flipper_data_east_3", 'A Data East 3" bat, white, black rubber.', "bat_data_east_3", "bat_white",
+     "rubber_black"),
+    ("flipper_capcom_3", 'A Capcom 3" bat, yellow, black rubber.', "bat_capcom_3", "bat_yellow", "rubber_black"),
+    ("flipper_capcom_2_35", 'A Capcom 2.35" bat, yellow, black rubber.', "bat_capcom_2_35", "bat_yellow",
+     "rubber_black"),
+    ("flipper_gottlieb_3", 'A Gottlieb 3" bat, white, red rubber.', "bat_gottlieb_3", "bat_white", "rubber_red"),
+    ("flipper_gottlieb_mini", "A Gottlieb mini bat, white, red rubber.", "bat_gottlieb_mini", "bat_white",
+     "rubber_red"),
+    ("flipper_bally_2", 'A Bally 2" bat, white, white rubber.', "bat_bally_2", "bat_white", "rubber_white"),
+    ("flipper_bally_2_text", 'A Bally 2" bat with its name raised in blue, white rubber.', "bat_bally_2_text",
+     "bat_white", "rubber_white"),
+]
+#: Where the bats rest and how far they throw: Neopin's base flipper, and its
+#: mirror for the right hand.
+BAT_LEFT = (115.0, -55.0)
+BAT_RIGHT = (-115.0, 55.0)
+
 #: How a standing target's face moves when hit, as Neopin's base leaf target.
 LEAF_TRAVEL_MM = 3.0
 LEAF_PIVOT_DEPTH_MM = 20.0
@@ -560,6 +586,28 @@ def hardware(name, comment, part):
         "                        collidable: false,"], visual))
 
 
+def flipper(name, comment, part, plastic, rubber, hand):
+    start, swing = BAT_LEFT if hand == "left" else BAT_RIGHT
+    worn = part if hand == "left" else part + "_right"
+    p = {k: float(v) for k, v in PARTS[worn]["params"].items()}
+    visual = [slot("core", model(worn, "core"), plastic, "Ride"),
+              slot("rubber", model(worn, "rubber"), rubber, "Ride")]
+    if "text" in set(PARTS[worn]["slots"].values()) and os.path.exists(
+            os.path.join(ROOT, "library", "vpp", "assets", "%s_text.npmesh" % worn)):
+        visual.append(slot("text", model(worn, "text"), "bat_blue", "Ride"))
+    return wrap("%s_%s" % (name, hand), "%s %s." % (comment[:-1], "Left" if hand == "left" else "Right"),
+                "Flipper", element("flipper", [
+                    '                        kind: "Flipper",',
+                    "                        center: (x: 0.0, y: 0.0),",
+                    "                        start_angle_deg: %s," % start,
+                    "                        swing_angle_deg: %s," % swing,
+                    "                        length_mm: %s," % p["length_mm"],
+                    "                        base_radius_mm: %s," % p["base_radius_mm"],
+                    "                        end_radius_mm: %s," % p["end_radius_mm"],
+                    "                        height_mm: %s," % p["height_mm"],
+                ], visual))
+
+
 def main():
     kits = []
     for part, comment in PLASTIC_POSTS:
@@ -601,6 +649,9 @@ def main():
         kits.append(lane_guide(*row))
     for row in HARDWARE:
         kits.append(hardware(*row))
+    for row in BATS:
+        for hand in ("left", "right"):
+            kits.append(flipper(*row, hand))
     for row in BULBS:
         kits.append(bulb(*row))
     for name, comment, slots, height in FLASHERS:

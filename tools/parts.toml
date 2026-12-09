@@ -65,13 +65,13 @@ library = "vpp"
 name = "vpp"
 tris = 10000
 # A table may stand 50 posts: one is worth a few thousand triangles, not ten.
-kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000, DropTarget = 4000, LeafTarget = 4000, Kicker = 4000, Light = 4000, Insert = 4000, Ornament = 4000 }
+kinds = { Post = 4000, Bumper = 10000, Gate = 4000, Spinner = 4000, DropTarget = 4000, LeafTarget = 4000, Kicker = 4000, Light = 4000, Insert = 4000, Ornament = 4000, Flipper = 4000 }
 
 [profile.lite]
 library = "vpp_lite"
 name = "vpp lite"
 tris = 2000
-kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000, DropTarget = 1000, LeafTarget = 1000, Kicker = 1000, Light = 1000, Insert = 1000, Ornament = 1000 }
+kinds = { Post = 1000, Bumper = 2000, Gate = 1000, Spinner = 1000, DropTarget = 1000, LeafTarget = 1000, Kicker = 1000, Light = 1000, Insert = 1000, Ornament = 1000, Flipper = 1000 }
 
 # --- posts: plastic, a clear body and its screw ------------------------------
 
@@ -1559,3 +1559,242 @@ mirror_x = true
 kind = "Ornament"
 slot = "model"
 collision = "self"
+
+# --- flippers: a bat's models in the frame it swings in -----------------------
+#
+# Neopin's bat frame: the pivot at the origin, the tip toward +X on a left bat
+# and -X on a right one, the bat spanning half its height either side of z = 0
+# (np-core's BindingEffect::Ride). Upstream's bats are left ones, pivot on the
+# origin, so a right one is its mirror, but for the one bat upstream makes in
+# both hands. Its numbers are the bat's own, measured: length to the tip's
+# centre, the base reaching behind the pivot, the tip's circle.
+
+[[part]]
+name = "bat_williams_3"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Williams 3\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.6]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.0, height_mm = 26.0 }
+
+[[part]]
+name = "bat_williams_3_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Williams 3\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.6]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.0, height_mm = 26.0 }
+
+[[part]]
+name = "bat_williams_2"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Williams 2\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.6]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 40.7, base_radius_mm = 10.2, end_radius_mm = 4.7, height_mm = 26.0 }
+
+[[part]]
+name = "bat_williams_2_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Williams 2\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.6]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 40.7, base_radius_mm = 10.2, end_radius_mm = 4.7, height_mm = 26.0 }
+
+[[part]]
+name = "bat_williams_lightning"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Williams 2\"7/8 Lightning"
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.6]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 63.3, base_radius_mm = 11.8, end_radius_mm = 4.8, height_mm = 26.0 }
+
+[[part]]
+name = "bat_williams_lightning_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Williams 2\"7/8 Lightning"
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.6]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 63.3, base_radius_mm = 11.8, end_radius_mm = 4.8, height_mm = 26.0 }
+
+[[part]]
+name = "bat_bally_3_80s"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Bally 3\" 80's"
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.2]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 68.8, base_radius_mm = 12.1, end_radius_mm = 4.4, height_mm = 25.2 }
+
+[[part]]
+name = "bat_bally_3_80s_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Bally 3\" 80's"
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.2]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 68.8, base_radius_mm = 12.1, end_radius_mm = 4.4, height_mm = 25.2 }
+
+[[part]]
+name = "bat_data_east_3"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Data East 3\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.7]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 65.3, base_radius_mm = 11.0, end_radius_mm = 4.1, height_mm = 26.0 }
+
+[[part]]
+name = "bat_data_east_3_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Data East 3\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.7]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 65.3, base_radius_mm = 11.0, end_radius_mm = 4.1, height_mm = 26.0 }
+
+[[part]]
+name = "bat_capcom_3"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Capcom 3\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.45]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.1, height_mm = 25.9 }
+
+[[part]]
+name = "bat_capcom_3_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Capcom 3\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.45]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.1, height_mm = 25.9 }
+
+[[part]]
+name = "bat_capcom_2_35"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Capcom 2.35\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.35]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 43.7, base_radius_mm = 10.9, end_radius_mm = 5.1, height_mm = 24.7 }
+
+[[part]]
+name = "bat_capcom_2_35_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Capcom 2.35\""
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.35]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 43.7, base_radius_mm = 10.9, end_radius_mm = 5.1, height_mm = 24.7 }
+
+[[part]]
+name = "bat_gottlieb_3"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Gottlieb 3\" v1"
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.0]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 63.2, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.6 }
+
+[[part]]
+name = "bat_gottlieb_3_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Gottlieb 3\" v1"
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.0]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 63.2, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.6 }
+
+[[part]]
+name = "bat_gottlieb_mini"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Gottlieb Mini"
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.3]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 46.2, base_radius_mm = 10.7, end_radius_mm = 4.9, height_mm = 26.0 }
+
+[[part]]
+name = "bat_gottlieb_mini_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Gottlieb Mini"
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.3]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 46.2, base_radius_mm = 10.7, end_radius_mm = 4.9, height_mm = 26.0 }
+
+[[part]]
+name = "bat_bally_2"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Bally 2\" - No Text"
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.0]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 45.0, base_radius_mm = 10.0, end_radius_mm = 7.1, height_mm = 24.0 }
+
+[[part]]
+name = "bat_bally_2_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Bally 2\" - No Text"
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.0]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 45.0, base_radius_mm = 10.0, end_radius_mm = 7.1, height_mm = 24.0 }
+
+[[part]]
+name = "bat_bally_2_text"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Bally 2\" - Raised Text - Left"
+origin = "axis"
+offset_mm = [0.0, 0.0, -11.9]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 45.1, base_radius_mm = 10.0, end_radius_mm = 7.0, height_mm = 24.2 }
+
+[[part]]
+name = "bat_bally_2_text_right"
+blend = "Flipper/Flippers.blend"
+object = "Flipper Bally 2\" - Raised Text - Right"
+origin = "axis"
+offset_mm = [0.0, 0.0, -11.9]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 45.1, base_radius_mm = 10.0, end_radius_mm = 7.0, height_mm = 24.2 }

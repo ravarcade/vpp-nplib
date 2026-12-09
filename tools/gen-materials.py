@@ -104,6 +104,9 @@ INSERT_COLOURS = {
     "yellow": (1.0, 0.9, 0.25), "green": (0.25, 1.0, 0.25), "blue": (0.125, 0.5, 1.0),
 }
 
+#: Bats' plastics, upstream's bat colours (linear).
+BAT_COLOURS = {"white": (0.9, 0.9, 0.9), "yellow": (1.0, 0.8, 0.1), "blue": (0.0093, 0.0122, 0.1956)}
+
 #: Rubbers: (comment, linear colour, roughness).
 RUBBERS = {
     "rubber_black": ("Black rubber.", (0.0093, 0.0092, 0.009), 0.6),
@@ -261,6 +264,10 @@ def main():
         ("albedo", rgba(CLEAR_COLOURS["red"], CLEAR_ALPHA)), ("metallic", "0.0"),
         ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"'),
         ("normal_texture", '"insert_stipple_n"'), ("texture_size_mm", "(x: 8.0, y: 8.0)")]))
+    out.append("        // --- bats " + "-" * 62)
+    for colour, lin in BAT_COLOURS.items():
+        out.append(entry("bat_" + colour, "A flipper bat's %s plastic." % colour, [
+            ("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "0.25")]))
     out.append("        // --- rubbers " + "-" * 59)
     for name, (comment, lin, rough) in RUBBERS.items():
         out.append(entry(name, comment, [("albedo", rgba(lin)), ("metallic", "0.0"), ("roughness", "%.2f" % rough)]))

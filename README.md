@@ -9,6 +9,7 @@ library/vpp/   the library: kits, materials, meshes; CC BY-SA 4.0
 tables/demo/   a table built from it
 tables/lamps/  its bulbs, flashers and inserts, lit
 tables/guides/ its lane guides, inlane guides and hardware
+tables/flippers/ its bats, in pairs
 tools/         the converter and helpers
 upstream/      the source .blend files (not committed: tools/fetch-upstream.ps1)
 ```
@@ -61,7 +62,8 @@ bumpers, 6 and 7 at the gates and spinners,
 8 and 9 at the targets,
 10 and 11 at the kickers and scoops; `tables/lamps` 2 and 3 at the bulbs and
 flashers and the inserts, and `--lamps 1` lights them; `tables/guides` 2, 3
-and 4 at the lane guides, the hardware and the inlane guides). Spacing 0 stands the parts together, as one assembly.
+and 4 at the lane guides, the hardware and the inlane guides; `tables/flippers`
+2 at every pair, 3 and 4 at the first pair, 4 from above for `--colliders 1`). Spacing 0 stands the parts together, as one assembly.
 
 ## Two builds
 

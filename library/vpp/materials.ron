@@ -775,6 +775,25 @@
             normal_texture: "insert_stipple_n",
             texture_size_mm: (x: 8.0, y: 8.0),
         ),
+        // --- bats --------------------------------------------------------------
+        // A flipper bat's white plastic.
+        "bat_white": (
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.25,
+        ),
+        // A flipper bat's yellow plastic.
+        "bat_yellow": (
+            albedo: (r: 1.000, g: 0.906, b: 0.349, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.25,
+        ),
+        // A flipper bat's blue plastic.
+        "bat_blue": (
+            albedo: (r: 0.095, g: 0.113, b: 0.480, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.25,
+        ),
         // --- rubbers -----------------------------------------------------------
         // Black rubber.
         "rubber_black": (

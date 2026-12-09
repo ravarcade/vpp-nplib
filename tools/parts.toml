@@ -365,7 +365,10 @@ object = "Bumper Socket"
 origin = "axis"
 kind = "Bumper"
 slot = "skirt"
-params = { skirt_radius_mm = 30 }
+# Not the disc's 30 mm rim: how far out the coil arms. 9 mm past the body
+# (16), as Neopin's own bumper (21 under 30), which is the gap its coil
+# delay was measured against; at 30 this body armed 14 mm out, too early.
+params = { skirt_radius_mm = 25 }
 
 [[part]]
 name = "bumper_ring"

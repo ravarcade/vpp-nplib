@@ -1,7 +1,7 @@
 #![enable(implicit_some)]
-// The surfaces this library's kits name: only named entries, so mounting it
-// sets none of a table's own numbers. The values are Neopin's own `base`
-// library's, so a rubber here bounces as one there does.
+// The surfaces and drives this library's kits name: only named entries, so
+// mounting it sets none of a table's own numbers. The rubber is Neopin's own
+// `base` library's, so a rubber here bounces as one there does.
 (
     format_version: 21,
     materials: {
@@ -15,6 +15,21 @@
                 restitution_fast: 0.08,
                 restitution_speed: 1.2,
             ),
+        ),
+    },
+    bumpers: {
+        // Neopin's default cycle but the ring's: it starts down a tick after
+        // the switch and falls a millimetre a tick, so at the kick (tick 8)
+        // it is 7 mm down — where this ring's underside meets a ball at the
+        // body, 4 to 8 mm under it. The default's ring is 3.6 mm down then.
+        "pop": (
+            impulse: 0.25,
+            kick_delay_ticks: 8,
+            ring_delay_ticks: 1,
+            ring_fall_ticks: 18,
+            ring_rise_ticks: 60,
+            skirt_return_ticks: 40,
+            cooldown_ticks: 60,
         ),
     },
 )

@@ -79,6 +79,8 @@ RUBBER_POSTS = [
 #: (slot, part, role, material); the element takes the body's measurements and
 #: the skirt's and ring's radii. (kit, comment, body part, slots)
 RING_DROP_MM = 18.0
+#: The drive profile in physics.ron every bumper kicks by.
+BUMPER_PROFILE = "pop"
 MODERN = [("skirt", "bumper_skirt", None, "bumper_red"), ("ring", "bumper_ring", None, "bumper_ring")]
 WHITE_SKIRT = [("skirt", "bumper_skirt", None, "bumper_white"), ("ring", "bumper_ring", None, "bumper_ring")]
 BUMPERS = [
@@ -364,6 +366,7 @@ def bumper(name, comment, body, slots):
     ]
     if any(slot == "ring" for slot, *_ in slots):
         item.append("                        ring_drop_mm: %s," % RING_DROP_MM)
+    item.append('                        physics_profile: "%s",' % BUMPER_PROFILE)
     visual = ['                        "body": (mesh: "%s", material: "bumper_body"),' % body]
     for slot, part, role, material in slots:
         bind = ', bind: (effect: "%s")' % BUMPER_BIND[slot] if slot in BUMPER_BIND else ""

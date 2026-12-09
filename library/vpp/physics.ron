@@ -18,12 +18,14 @@
         ),
     },
     bumpers: {
-        // Neopin's default cycle but the ring's: it starts down a tick after
-        // the switch and falls a millimetre a tick, so at the kick (tick 8)
-        // it is 7 mm down — where this ring's underside meets a ball at the
-        // body, 4 to 8 mm under it. The default's ring is 3.6 mm down then.
+        // Neopin's default cycle but the ring's and the kick's. The ring
+        // starts down a tick after the switch and falls a millimetre a tick,
+        // so at the kick (tick 8) it is 7 mm down — where this ring's
+        // underside meets a ball at the body, 4 to 8 mm under it. The kick
+        // adds 2 m/s to an 80 g ball rather than the default's 3.1, which the
+        // author found too hard between two bumpers 100 mm apart (hand test).
         "pop": (
-            impulse: 0.25,
+            impulse: 0.16,
             kick_delay_ticks: 8,
             ring_delay_ticks: 1,
             ring_fall_ticks: 18,

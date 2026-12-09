@@ -110,56 +110,56 @@
         // --- clear coloured plastic: posts, pegs, lane guides -----------------
         // Clear plastic, seen through.
         "clear_clear": (
-            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.20),
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.32),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear red plastic, seen through.
         "clear_red": (
-            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.50),
+            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear amber plastic, seen through.
         "clear_amber": (
-            albedo: (r: 0.955, g: 0.469, b: 0.000, a: 0.50),
+            albedo: (r: 0.955, g: 0.469, b: 0.000, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear orange plastic, seen through.
         "clear_orange": (
-            albedo: (r: 0.955, g: 0.648, b: 0.000, a: 0.50),
+            albedo: (r: 0.955, g: 0.648, b: 0.000, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear yellow plastic, seen through.
         "clear_yellow": (
-            albedo: (r: 0.955, g: 0.896, b: 0.000, a: 0.50),
+            albedo: (r: 0.955, g: 0.896, b: 0.000, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear green plastic, seen through.
         "clear_green": (
-            albedo: (r: 0.000, g: 0.955, b: 0.000, a: 0.50),
+            albedo: (r: 0.000, g: 0.955, b: 0.000, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear blue plastic, seen through.
         "clear_blue": (
-            albedo: (r: 0.205, g: 0.568, b: 0.955, a: 0.50),
+            albedo: (r: 0.205, g: 0.568, b: 0.955, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
         ),
         // Clear teal plastic, seen through.
         "clear_teal": (
-            albedo: (r: 0.000, g: 0.748, b: 0.955, a: 0.50),
+            albedo: (r: 0.000, g: 0.748, b: 0.955, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -206,7 +206,7 @@
         ),
         // A clear bumper cap, lit from inside.
         "bumper_cap_clear": (
-            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.30),
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.42),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -218,7 +218,7 @@
         ),
         // A clear red bumper cap, lit from inside.
         "bumper_cap_red": (
-            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.60),
+            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.72),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -230,7 +230,7 @@
         ),
         // A clear amber bumper cap, lit from inside.
         "bumper_cap_amber": (
-            albedo: (r: 0.955, g: 0.469, b: 0.000, a: 0.60),
+            albedo: (r: 0.955, g: 0.469, b: 0.000, a: 0.72),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -242,7 +242,7 @@
         ),
         // A clear yellow bumper cap, lit from inside.
         "bumper_cap_yellow": (
-            albedo: (r: 0.955, g: 0.896, b: 0.000, a: 0.60),
+            albedo: (r: 0.955, g: 0.896, b: 0.000, a: 0.72),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -254,7 +254,7 @@
         ),
         // A clear green bumper cap, lit from inside.
         "bumper_cap_green": (
-            albedo: (r: 0.000, g: 0.955, b: 0.000, a: 0.60),
+            albedo: (r: 0.000, g: 0.955, b: 0.000, a: 0.72),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -266,7 +266,7 @@
         ),
         // A clear blue bumper cap, lit from inside.
         "bumper_cap_blue": (
-            albedo: (r: 0.205, g: 0.568, b: 0.955, a: 0.60),
+            albedo: (r: 0.205, g: 0.568, b: 0.955, a: 0.72),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",
@@ -335,7 +335,7 @@
         // --- lamps: bulbs, flashers, inserts -----------------------------------
         // A bulb's clear glass.
         "bulb_clear": (
-            albedo: (r: 0.978, g: 0.978, b: 0.978, a: 0.25),
+            albedo: (r: 0.978, g: 0.978, b: 0.978, a: 0.37),
             backlight: (r: 0.80, g: 0.80, b: 0.80),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -362,7 +362,7 @@
         ),
         // A red sleeve over a bulb.
         "bulb_sleeve_red": (
-            albedo: (r: 0.906, g: 0.152, b: 0.152, a: 0.60),
+            albedo: (r: 0.906, g: 0.152, b: 0.152, a: 0.72),
             backlight: (r: 0.80, g: 0.80, b: 0.80),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -376,7 +376,7 @@
         ),
         // A flasher's white dome.
         "flasher_white": (
-            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.70),
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -390,7 +390,7 @@
         ),
         // A flasher's red dome.
         "flasher_red": (
-            albedo: (r: 0.955, g: 0.190, b: 0.147, a: 0.70),
+            albedo: (r: 0.955, g: 0.190, b: 0.147, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -404,7 +404,7 @@
         ),
         // A flasher's amber dome.
         "flasher_amber": (
-            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.70),
+            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -418,7 +418,7 @@
         ),
         // A flasher's yellow dome.
         "flasher_yellow": (
-            albedo: (r: 0.906, g: 0.865, b: 0.487, a: 0.70),
+            albedo: (r: 0.906, g: 0.865, b: 0.487, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -432,7 +432,7 @@
         ),
         // A flasher's green dome.
         "flasher_green": (
-            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.70),
+            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -446,7 +446,7 @@
         ),
         // A flasher's blue dome.
         "flasher_blue": (
-            albedo: (r: 0.000, g: 0.276, b: 0.931, a: 0.70),
+            albedo: (r: 0.000, g: 0.276, b: 0.931, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -460,7 +460,7 @@
         ),
         // A flasher's purple dome.
         "flasher_purple": (
-            albedo: (r: 0.828, g: 0.383, b: 0.906, a: 0.70),
+            albedo: (r: 0.828, g: 0.383, b: 0.906, a: 0.82),
             backlight: (r: 0.60, g: 0.60, b: 0.60),
             backlight_scatter: 0.6,
             backlight_clear: 0.3,
@@ -475,19 +475,20 @@
         // An insert's white lens: its top, looked through.
         "insert_white": (
             uv: "Model",
-            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.15),
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.27),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
             backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),
         // The moulding under an insert's white lens, lit through from its lamp below.
         "insert_white_moulding": (
-            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.70),
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -501,7 +502,7 @@
         ),
         // The white moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
         "insert_white_stipple": (
-            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.70),
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -518,19 +519,20 @@
         // An insert's red lens: its top, looked through.
         "insert_red": (
             uv: "Model",
-            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.15),
+            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.27),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
             backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),
         // The moulding under an insert's red lens, lit through from its lamp below.
         "insert_red_moulding": (
-            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.70),
+            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -544,7 +546,7 @@
         ),
         // The red moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
         "insert_red_stipple": (
-            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.70),
+            albedo: (r: 1.000, g: 0.428, b: 0.293, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -561,19 +563,20 @@
         // An insert's amber lens: its top, looked through.
         "insert_amber": (
             uv: "Model",
-            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.15),
+            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.27),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
             backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),
         // The moulding under an insert's amber lens, lit through from its lamp below.
         "insert_amber_moulding": (
-            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.70),
+            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -587,7 +590,7 @@
         ),
         // The amber moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
         "insert_amber_stipple": (
-            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.70),
+            albedo: (r: 1.000, g: 0.737, b: 0.537, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -604,19 +607,20 @@
         // An insert's yellow lens: its top, looked through.
         "insert_yellow": (
             uv: "Model",
-            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.15),
+            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.27),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
             backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),
         // The moulding under an insert's yellow lens, lit through from its lamp below.
         "insert_yellow_moulding": (
-            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.70),
+            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -630,7 +634,7 @@
         ),
         // The yellow moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
         "insert_yellow_stipple": (
-            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.70),
+            albedo: (r: 1.000, g: 0.955, b: 0.537, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -647,19 +651,20 @@
         // An insert's green lens: its top, looked through.
         "insert_green": (
             uv: "Model",
-            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.15),
+            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.27),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
             backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),
         // The moulding under an insert's green lens, lit through from its lamp below.
         "insert_green_moulding": (
-            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.70),
+            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -673,7 +678,7 @@
         ),
         // The green moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
         "insert_green_stipple": (
-            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.70),
+            albedo: (r: 0.537, g: 1.000, b: 0.537, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -690,19 +695,20 @@
         // An insert's blue lens: its top, looked through.
         "insert_blue": (
             uv: "Model",
-            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.15),
+            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.27),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.1,
             backlight_sharpness: 0.0,
             metallic: 0.0,
             roughness: 0.05,
             transparency: "Blend",
+            opaque_parts: true,
             casts_shadow: false,
             shadow_from_back: false,
         ),
         // The moulding under an insert's blue lens, lit through from its lamp below.
         "insert_blue_moulding": (
-            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.70),
+            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -716,7 +722,7 @@
         ),
         // The blue moulding cast in a grid, as a stippled lens is: our own normal map, 1 mm a cell.
         "insert_blue_stipple": (
-            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.70),
+            albedo: (r: 0.389, g: 0.735, b: 1.000, a: 0.82),
             backlight: (r: 1.00, g: 1.00, b: 1.00),
             backlight_scatter: 0.42,
             backlight_clear: 0.56,
@@ -769,7 +775,7 @@
         ),
         // A lane guide's red plastic, cast in a grid: insert_stipple_n.
         "lane_stippled_red": (
-            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.50),
+            albedo: (r: 0.955, g: 0.000, b: 0.000, a: 0.62),
             metallic: 0.0,
             roughness: 0.10,
             transparency: "Blend",

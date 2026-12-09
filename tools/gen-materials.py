@@ -129,8 +129,18 @@ RUBBERS = {
 #: How much a clear coloured plastic covers what is behind it. Colourless
 #: plastic gets far less: at the coloured plastics' cover its near-white reads
 #: as milk, not as something seen through (first post stills).
-CLEAR_ALPHA = 0.5
-COLOURLESS_ALPHA = 0.2
+#: How much more every see-through plastic and glass covers than its first
+#: numbers (author, by eye: all of them read 10-20% too clear).
+DENSER = 0.12
+
+
+def seen(alpha):
+    """A see-through surface's alpha, made the denser `DENSER` says."""
+    return min(1.0, alpha + DENSER)
+
+
+CLEAR_ALPHA = seen(0.5)
+COLOURLESS_ALPHA = seen(0.2)
 CLEAR_ROUGHNESS = 0.1
 
 
@@ -152,8 +162,8 @@ BUMPER = {
 #: The clear caps' colours, of CLEAR_COLOURS, and how much they cover: more than
 #: a post's, a cap is thick moulding with its lamp behind it.
 CAP_COLOURS = ["clear", "red", "amber", "yellow", "green", "blue"]
-CAP_ALPHA = 0.6
-CAP_COLOURLESS_ALPHA = 0.3
+CAP_ALPHA = seen(0.6)
+CAP_COLOURLESS_ALPHA = seen(0.3)
 
 
 def srgb(c):
@@ -218,17 +228,17 @@ def main():
     out.append("        // --- lamps: bulbs, flashers, inserts " + "-" * 35)
     lamp = [("casts_shadow", "false"), ("shadow_from_back", "false")]
     out.append(entry("bulb_clear", "A bulb's clear glass.", [
-        ("albedo", rgba((0.95, 0.95, 0.95), 0.25)), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.05"),
+        ("albedo", rgba((0.95, 0.95, 0.95), seen(0.25))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.05"),
         ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
     out.append(entry("bulb_frost", "A bulb's frosted glass, seen at rather than through.", [
         ("albedo", rgba((0.8, 0.8, 0.8))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.45"),
         *lamp, ("diffuser", '"Matte"')]))
     out.append(entry("bulb_sleeve_red", "A red sleeve over a bulb.", [
-        ("albedo", rgba((0.8, 0.02, 0.02), 0.6)), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.1"),
+        ("albedo", rgba((0.8, 0.02, 0.02), seen(0.6))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "0.1"),
         ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
     for colour, lin in FLASHER_COLOURS.items():
         out.append(entry("flasher_" + colour, "A flasher's %s dome." % colour, [
-            ("albedo", rgba(lin, 0.7)), *backlight(0.6), ("metallic", "0.0"), ("roughness", "0.15"),
+            ("albedo", rgba(lin, seen(0.7))), *backlight(0.6), ("metallic", "0.0"), ("roughness", "0.15"),
             ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
     # An insert's lens is two surfaces: a flat top the eye looks through,
     # tinted, reflecting little; and the moulding under it, turned to face
@@ -240,11 +250,13 @@ def main():
         # On the model's own coordinates, which lay one picture over the top:
         # a print the author lays on the lens's slot.
         out.append(entry("insert_" + colour, "An insert's %s lens: its top, looked through." % colour, [
-            ("uv", '"Model"'), ("albedo", rgba(lin, 0.15)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("uv", '"Model"'), ("albedo", rgba(lin, seen(0.15))), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
             ("backlight_scatter", "0.1"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"),
-            ("roughness", "0.05"), ("transparency", '"Blend"'), *lamp]))
+            # A print laid on it hides the moulding's light where it is whole
+            # (author: prints read better so; Neopin's opaque_parts).
+            ("roughness", "0.05"), ("transparency", '"Blend"'), ("opaque_parts", "true"), *lamp]))
         moulding = [
-            ("albedo", rgba(lin, 0.7)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("albedo", rgba(lin, seen(0.7))), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
             ("backlight_scatter", "0.42"), ("backlight_clear", "0.56"), ("backlight_sharpness", "12.46"),
             ("metallic", "0.0"), ("roughness", "0.25"), ("transparency", '"Blend"'), *lamp,
             ("diffuser", '"Patterned"')]

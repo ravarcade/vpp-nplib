@@ -295,10 +295,18 @@ def split_top(obj, spec):
                 return True
         return False
 
-    rim = [f for f in rest if abs(f.normal.z) < 0.3 and all(near_rim(v.co.xy) for v in f.verts)]
-    if spec.get("drop_rim", False) and rim:
-        bmesh.ops.delete(bm, geom=rim, context="FACES")
-        rest = [f for f in rest if f.is_valid]
+    clear = spec.get("clear")
+    if clear:
+        # What `clear` wears standing beside the lens, on its outline above its
+        # underside: the hole's wall behind the lens's own edge, a fifth of a
+        # millimetre off it, which fought it. The lens's edge is kept whole:
+        # on a starburst it is its rays' ends, and taking it opened the rim.
+        if clear not in names:
+            sys.exit("%s: clear %r is none of its roles %s" % (obj.name, clear, names))
+        beside = [f for f in bm.faces if names[f.material_index] == clear and abs(f.normal.z) < 0.3
+                  and all(v.co.z > floor + 0.00005 and near_rim(v.co.xy) for v in f.verts)]
+        if beside:
+            bmesh.ops.delete(bm, geom=beside, context="FACES")
     sink = spec.get("sink")
     if sink:
         # What `sink` wears lying flat where the lens's underside lies (the
@@ -314,7 +322,9 @@ def split_top(obj, spec):
     for f in rest:
         f.material_index = under_index
     if spec.get("flip", False):
-        bmesh.ops.reverse_faces(bm, faces=rest)
+        # What already faces up under the top (a step in the moulding) faces
+        # the eye as it is; turned, it would face away and open a hole.
+        bmesh.ops.reverse_faces(bm, faces=[f for f in rest if f.normal.z <= 0.2])
     if spec.get("top_uv", False):
         # The top's picture coordinates: one picture over it, square on its
         # longer side and centred, as Neopin fits a drawn lens's picture —

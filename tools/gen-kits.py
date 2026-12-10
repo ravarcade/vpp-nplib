@@ -83,12 +83,27 @@ RING_DROP_MM = 18.0
 BUMPER_PROFILE = "pop"
 MODERN = [("skirt", "bumper_skirt", None, "bumper_red"), ("ring", "bumper_ring", None, "bumper_ring")]
 WHITE_SKIRT = [("skirt", "bumper_skirt", None, "bumper_white"), ("ring", "bumper_ring", None, "bumper_ring")]
+
+
+def lamp_inside(part, filament):
+    """The lamp a clear cap shows: its holder, mount and socket, its glass lit
+    with the bumper's lamp, and the filament where it has one."""
+    slots = [("holder", part, "holder", "bumper_body"), ("lamp_mount", part, "mount", "steel_dirty"),
+             ("lamp_socket", part, "socket", "plastic_black"), ("glass", part, "glass", "bulb_clear")]
+    return slots + ([("filament", part, "filament", "steel")] if filament else [])
 BUMPERS = [
     ("bumper_red", 'A bumper under a clear red 3" cap, on a red skirt.', "bumper_body",
      MODERN + [("cap", "bumper_cap_3in", None, "bumper_cap_red")]),
     *[("bumper_" + c, 'A bumper under a clear %s 3" cap.' % c, "bumper_body",
        WHITE_SKIRT + [("cap", "bumper_cap_3in", None, "bumper_cap_" + c)])
       for c in ("amber", "yellow", "green", "blue", "clear")],
+    ("bumper_clear_bulb", 'A bumper under a clear 3" cap, the bulb inside seen through it.', "bumper_body",
+     WHITE_SKIRT + [("cap", "bumper_cap_3in", None, "bumper_cap_clear")] + lamp_inside("bumper_lamp_bulb", True)),
+    ("bumper_clear_led", 'A bumper under a clear 3" cap, a low LED inside seen through it.', "bumper_body",
+     WHITE_SKIRT + [("cap", "bumper_cap_3in", None, "bumper_cap_clear")] + lamp_inside("bumper_lamp_led", False)),
+    ("bumper_clear_led_upper", 'A bumper under a clear 3" cap, a high LED inside seen through it.',
+     "bumper_body", WHITE_SKIRT + [("cap", "bumper_cap_3in", None, "bumper_cap_clear")]
+     + lamp_inside("bumper_lamp_led_upper", True)),
     ("bumper_sharp", 'A bumper under a sharp-edged clear 3" cap.', "bumper_body",
      WHITE_SKIRT + [("cap", "bumper_cap_sharp_3in", None, "bumper_cap_clear")]),
     ("bumper_circled", "A bumper under a red cap ringed with circles.", "bumper_body",
@@ -131,7 +146,7 @@ BUMPERS = [
       ("cap", "bumper_cap_gottlieb", None, "bumper_cap_clear")]),
 ]
 #: What moves and glows, as Neopin's base bumper binds it.
-BUMPER_BIND = {"skirt": "Tilt", "ring": "Stroke", "cap": "Emission", "dome": "Emission"}
+BUMPER_BIND = {"skirt": "Tilt", "ring": "Stroke", "cap": "Emission", "dome": "Emission", "glass": "Emission"}
 
 
 #: Neopin's own heights, mm: where a gate's plate foot and a spinner's hang

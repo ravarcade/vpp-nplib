@@ -796,6 +796,92 @@
                 ),
             },
         ),
+        // A bumper under a clear 3" cap, the bulb inside seen through it.
+        "bumper_clear_bulb": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                        "holder": (mesh: "bumper_lamp_bulb_holder", material: "bumper_body"),
+                        "lamp_mount": (mesh: "bumper_lamp_bulb_mount", material: "steel_dirty"),
+                        "lamp_socket": (mesh: "bumper_lamp_bulb_socket", material: "plastic_black"),
+                        "glass": (mesh: "bumper_lamp_bulb_glass", material: "bulb_clear", bind: (effect: "Emission")),
+                        "filament": (mesh: "bumper_lamp_bulb_filament", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear 3" cap, a low LED inside seen through it.
+        "bumper_clear_led": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                        "holder": (mesh: "bumper_lamp_led_holder", material: "bumper_body"),
+                        "lamp_mount": (mesh: "bumper_lamp_led_mount", material: "steel_dirty"),
+                        "lamp_socket": (mesh: "bumper_lamp_led_socket", material: "plastic_black"),
+                        "glass": (mesh: "bumper_lamp_led_glass", material: "bulb_clear", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear 3" cap, a high LED inside seen through it.
+        "bumper_clear_led_upper": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_white", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_3in", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                        "holder": (mesh: "bumper_lamp_led_upper_holder", material: "bumper_body"),
+                        "lamp_mount": (mesh: "bumper_lamp_led_upper_mount", material: "steel_dirty"),
+                        "lamp_socket": (mesh: "bumper_lamp_led_upper_socket", material: "plastic_black"),
+                        "glass": (mesh: "bumper_lamp_led_upper_glass", material: "bulb_clear", bind: (effect: "Emission")),
+                        "filament": (mesh: "bumper_lamp_led_upper_filament", material: "steel"),
+                    },
+                ),
+            },
+        ),
         // A bumper under a sharp-edged clear 3" cap.
         "bumper_sharp": (
             category: "Bumper",

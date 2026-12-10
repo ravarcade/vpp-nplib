@@ -31,6 +31,8 @@ BOARDS = {
         (1210.0, [("bumper_sun", 50.0), ("bumper_1000", 130.0), ("bumper_1000_small", 210.0),
                   ("bumper_de_stippled", 290.0), ("bumper_flat_decal", 380.0), ("bumper_flat_decal_hole", 470.0)]),
         (1330.0, [("scoop_vuk", 150.0), ("scoop_square", 350.0)]),
+        (1460.0, [("bumper_clear", 90.0), ("bumper_clear_bulb", 200.0), ("bumper_clear_led", 310.0),
+                  ("bumper_clear_led_upper", 420.0)]),
     ]),
     "bats": (520.0, [
         (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),

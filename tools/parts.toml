@@ -483,6 +483,33 @@ origin = "axis"
 kind = "Bumper"
 slots = { "Bumper - Cap Clear" = "cap", "Bumper - Cap Decal" = "decal" }
 
+# The lamp inside a bumper, seen through a clear cap: a bulb, or an LED low
+# or high, each on its holder and socket. On the bumper's own axis.
+
+[[part]]
+name = "bumper_lamp_bulb"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper - Internal Bulb"
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Plastic White" = "holder", "Metal - Steel with AO dirt" = "mount", "Plastic - Black Glossy" = "socket", "Bulb - Glass" = "glass", "Bulb - Filament Off" = "filament" }
+
+[[part]]
+name = "bumper_lamp_led"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper - Internal Inner LED"
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Plastic White" = "holder", "Metal - Steel with AO dirt" = "mount", "Plastic - Black Glossy" = "socket", "Bulb - Glass" = "glass", "Bulb - Filament Off" = "filament" }
+
+[[part]]
+name = "bumper_lamp_led_upper"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper - Internal Upper LED"
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Plastic White" = "holder", "Metal - Steel with AO dirt" = "mount", "Plastic - Black Glossy" = "socket", "Bulb - Glass" = "glass", "Bulb - Filament Off" = "filament" }
+
 [[part]]
 name = "bumper_cap_gottlieb"
 blend_order = true

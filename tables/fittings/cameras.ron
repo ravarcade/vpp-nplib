@@ -5,8 +5,8 @@
         // The whole board, from the player's end.
         (
             name: "all",
-            eye: (x: 260.0, y: 1950.0, z: 650.0),
-            target: (x: 260.0, y: 775.0, z: 0.0),
+            eye: (x: 260.0, y: 2080.0, z: 650.0),
+            target: (x: 260.0, y: 840.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // inlane_guide_stern_upper, inlane_guide_stern_upper_mirrored.
@@ -70,6 +70,13 @@
             name: "row 1330",
             eye: (x: 260.0, y: 1630.0, z: 230.0),
             target: (x: 260.0, y: 1330.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // bumper_clear, bumper_clear_bulb, bumper_clear_led, bumper_clear_led_upper.
+        (
+            name: "row 1460",
+            eye: (x: 260.0, y: 1760.0, z: 230.0),
+            target: (x: 260.0, y: 1460.0, z: 0.0),
             fov_deg: 45.0,
         ),
     ],

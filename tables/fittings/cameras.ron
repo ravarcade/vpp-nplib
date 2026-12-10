@@ -5,8 +5,8 @@
         // The whole board, from the player's end.
         (
             name: "all",
-            eye: (x: 260.0, y: 1830.0, z: 650.0),
-            target: (x: 260.0, y: 715.0, z: 0.0),
+            eye: (x: 260.0, y: 1950.0, z: 650.0),
+            target: (x: 260.0, y: 775.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // inlane_guide_stern_upper, inlane_guide_stern_upper_mirrored.
@@ -63,6 +63,13 @@
             name: "row 1210",
             eye: (x: 260.0, y: 1510.0, z: 230.0),
             target: (x: 260.0, y: 1210.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // scoop_vuk, scoop_square.
+        (
+            name: "row 1330",
+            eye: (x: 260.0, y: 1630.0, z: 230.0),
+            target: (x: 260.0, y: 1330.0, z: 0.0),
             fov_deg: 45.0,
         ),
     ],

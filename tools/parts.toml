@@ -780,8 +780,9 @@ params = { "collider.width_mm" = 25.4, "collider.height_mm" = 25.3, "collider.of
 # its kick, up the table. The cups sit under the playfield, seen through the
 # hole; their kick arm's slot is toward the player already. A scoop opens
 # toward the player upstream and is turned to face its kick; its kit turns it
-# back. Not taken: Scoop 2, set at 19.5 degrees, mirrored, a square shaft;
-# the Capcom scoop's wire, which upstream keeps at the world's origin.
+# back. A scoop over a shaft cuts the shaft's rectangle (the kits'
+# hole_size_mm). Not taken: the Capcom scoop's wire, which upstream keeps at
+# the world's origin.
 
 [[part]]
 name = "kicker_williams"
@@ -877,6 +878,25 @@ boxes = [
     { center = [0.0, 26.6, 7.8], size = [42.2, 4.0, 17.4], tilt_deg = 24.6 },
     { center = [0.0, 16.2, 22.4], size = [42.2, 4.0, 21.5], tilt_deg = 44.2 },
     { center = [0.0, -9.4, 29.6], size = [42.2, 36.9, 3.2] },
+]
+
+[[part]]
+name = "scoop_square"
+blend = "Kickers/Kickers.blend"
+object = 'Scoop 2'
+origin = "axis"
+turn_deg = 180
+offset_mm = [-3.04, -5.25, 0.0]
+kind = "Kicker"
+slots = { "drop hole 4" = "hood", "drop hole" = "hood" }
+# The hood from the foot of its back wall up and over to its lip, in five
+# pieces along its inner face.
+boxes = [
+    { center = [0.0, 17.3, 5.5], size = [33.0, 3.0, 10.6], tilt_deg = 9.6 },
+    { center = [0.0, 14.8, 14.1], size = [33.0, 3.0, 8.7], tilt_deg = 23.9 },
+    { center = [0.0, 10.2, 20.6], size = [33.0, 3.0, 8.4], tilt_deg = 47.7 },
+    { center = [0.0, 0.2, 24.7], size = [33.0, 3.0, 14.2], tilt_deg = 79.1 },
+    { center = [0.0, -10.7, 26.0], size = [33.0, 3.0, 9.2], tilt_deg = 90.0 },
 ]
 
 # --- lamps: bulbs, flashers, inserts ------------------------------------------

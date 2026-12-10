@@ -188,9 +188,11 @@ STANDING_TARGETS = [
     ("target_thin", "A narrow standing target, red.", "target_thin", "red"),
     ("target_500_5835", "A standing target on its own bracket, red.", "target_500_5835", "red"),
 ]
-#: Kickers: (kit, comment, hole radius mm, turned deg, slots: slot -> (part,
-#: role or None, material[, the slot turned back, deg])). The hole is round, wider than the cup as a
-#: playfield's routed hole is; a scoop's is the cup under its hood.
+#: Kickers: (kit, comment, hole radius mm or a shaft's (across, along) mm,
+#: turned deg, slots: slot -> (part,
+#: role or None, material[, the slot turned back, deg])). A kicker's hole is
+#: round, wider than its cup as a playfield's routed hole is; a scoop's is
+#: the cup under its hood, or the rectangle of the shaft it drops into.
 KICKERS = [
     # Kicking toward the player: its stopper stays up the table, where a ball
     # that overshoots the hole meets it and drops in, not in the kick's way.
@@ -209,9 +211,14 @@ KICKERS = [
     ("scoop_capcom", "A scoop: a hood over a cup, kicking toward the player.", 16.0, 180.0, {
         "hood": ("scoop_capcom", "hood", "aluminium_polished"),
         "cup": ("scoop_capcom", "cup", "plastic_white_translucent")}),
-    ("scoop_vuk", "A scoop over a shaft, kicking toward the player.", 21.0, 180.0, {
+    ("scoop_vuk", "A scoop over an oblong shaft, kicking toward the player.", (42.0, 54.0), 180.0, {
         "hood": ("scoop_vuk", None, "steel")}),
+    ("scoop_square", "A scoop over a square shaft, kicking toward the player.", (34.0, 35.5), 180.0, {
+        "hood": ("scoop_square", None, "steel")}),
 ]
+#: How far a scoop shaft's corners are rounded, mm: for the look alone, and
+#: more than the rim's 1 mm step in, which would close an arc to a point.
+SHAFT_CORNER_MM = 2.0
 #: The rim of a kicker's hole, as Neopin's base kicker cuts it.
 KICKER_EDGE = "[(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]"
 
@@ -651,8 +658,14 @@ def kicker(name, comment, radius_mm, turn, slots):
     ]
     if turn:
         item.append("                        rotation_deg: %s," % turn)
+    if isinstance(radius_mm, tuple):
+        # A scoop's shaft: its hole the shaft's rectangle, a millimetre's
+        # rounding at its corners for the look.
+        item += ["                        hole_size_mm: (x: %s, y: %s)," % radius_mm,
+                 "                        hole_corner_mm: %s," % SHAFT_CORNER_MM]
+    else:
+        item.append("                        radius_mm: %s," % radius_mm)
     item += [
-        "                        radius_mm: %s," % radius_mm,
         '                        role: "Kick",',
         "                        cutout: (edge: %s)," % KICKER_EDGE,
     ]

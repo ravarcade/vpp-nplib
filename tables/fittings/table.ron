@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 1430.0),
+                    size: (x: 520.0, y: 1550.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -490,6 +490,38 @@
                     "ring": (mesh: "vpp::bumper_ring", material: "vpp::bumper_ring", bind: (effect: "Stroke")),
                     "cap": (mesh: "vpp::bumper_cap_flat_hole_cap", material: "vpp::bumper_cap_glass", bind: (effect: "Emission")),
                     "decal": (mesh: "vpp::bumper_cap_flat_hole_decal", material: "vpp::bumper_decal"),
+                },
+            ),
+            "scoop_vuk_kicker": (
+                layer: "playfield",
+                item: (
+                    kind: "Kicker",
+                    center: (x: 150.000, y: 1330.000),
+                    rotation_deg: 180.0,
+                    hole_size_mm: (x: 42.0, y: 54.0),
+                    hole_corner_mm: 2.0,
+                    role: "Kick",
+                    cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                ),
+                visual: {
+                    "hood": (mesh: "vpp::scoop_vuk", material: "vpp::steel"),
+                    "cutout": (material: "vpp::wood_cut"),
+                },
+            ),
+            "scoop_square_kicker": (
+                layer: "playfield",
+                item: (
+                    kind: "Kicker",
+                    center: (x: 350.000, y: 1330.000),
+                    rotation_deg: 180.0,
+                    hole_size_mm: (x: 34.0, y: 35.5),
+                    hole_corner_mm: 2.0,
+                    role: "Kick",
+                    cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                ),
+                visual: {
+                    "hood": (mesh: "vpp::scoop_square", material: "vpp::steel"),
+                    "cutout": (material: "vpp::wood_cut"),
                 },
             ),
         },

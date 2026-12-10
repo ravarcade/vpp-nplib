@@ -1867,7 +1867,7 @@
                 ),
             },
         ),
-        // A scoop over a shaft, kicking toward the player.
+        // A scoop over an oblong shaft, kicking toward the player.
         "scoop_vuk": (
             category: "Kicker",
             elements: {
@@ -1876,12 +1876,34 @@
                         kind: "Kicker",
                         center: (x: 0.0, y: 0.0),
                         rotation_deg: 180.0,
-                        radius_mm: 21.0,
+                        hole_size_mm: (x: 42.0, y: 54.0),
+                        hole_corner_mm: 2.0,
                         role: "Kick",
                         cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
                     ),
                     visual: {
                         "hood": (mesh: "scoop_vuk", material: "steel"),
+                        "cutout": (material: "wood_cut"),
+                    },
+                ),
+            },
+        ),
+        // A scoop over a square shaft, kicking toward the player.
+        "scoop_square": (
+            category: "Kicker",
+            elements: {
+                "kicker": (
+                    item: (
+                        kind: "Kicker",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 180.0,
+                        hole_size_mm: (x: 34.0, y: 35.5),
+                        hole_corner_mm: 2.0,
+                        role: "Kick",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
+                    ),
+                    visual: {
+                        "hood": (mesh: "scoop_square", material: "steel"),
                         "cutout": (material: "wood_cut"),
                     },
                 ),

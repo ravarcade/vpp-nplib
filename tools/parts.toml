@@ -1561,6 +1561,519 @@ kind = "Ornament"
 slot = "model"
 
 [[part]]
+name = "screw_6"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #6-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_6_flat"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #6-32 - Flat Head"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_6_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #6-32 - >ith washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_6_stop_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #6-32 - With stop washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_6"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #6-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_6_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #6-32 - With washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "keps_nut_6"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Keps Nut #6-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_6"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #6-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_6_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #6-32 with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_6"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #6-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_6_flanged"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #6-32 - Flanged"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_6_flat_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #6-32 - Flat Head with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_6_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #6-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_6_filled_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #6-32 - Filled with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "keps_nut_6_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Keps Nut #6-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_6_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #6-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_6_filled_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #6-32 - Filled with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_6_slotted"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #6-32 - Slotted"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_6_slotted_flanged"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #6-32 - Slotted & Flanged"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "thread_6_1in"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = 'Thread #6-32 1"'
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "thread_6_half"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = 'Thread #6-32 1/2"'
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_8_flat_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #8-32 - Flat Head with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_8_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #8-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_8_filled_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #8-32 - Filled with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "keps_nut_8_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Keps Nut #8-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_8_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #8-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_8_filled_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #8-32 - Filled with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_8_slotted"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #8-32 - Slotted"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_8_slotted_flanged"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #8-32 - Slotted & Flanged"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "thread_8_1in"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = 'Thread #8-32 1"'
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "thread_8_half"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = 'Thread #8-32 1/2"'
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_10"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #10-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_10_flat"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #10-32 - Flat Head"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_10_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #10-32 - With washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_10_stop_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #10-32 - With stop washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_10"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #10-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_10_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #10-32 - With washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "keps_nut_10"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Keps Nut #10-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_10"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #10-32.005"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_10_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #10-32 with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_10"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #10-32"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_10_flanged"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #10-32 - Flanged"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "screw_10_flat_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Screw #10-32 - Flat Head with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_10_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #10-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "nut_10_filled_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Nut #10-32 - Filled with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "keps_nut_10_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Keps Nut #10-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_10_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #10-32 - Filled"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "stop_nut_10_filled_washer"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Stop Nut #10-32 - Filled with washer"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_10_slotted"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #10-32 - Slotted"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_10_slotted_flanged"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #10-32 - Slotted & Flanged"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "thread_10_1in"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = 'Thread #10-32 1"'
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "thread_10_half"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = 'Thread #10-32 1/2"'
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "bolt_6_filled"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Bolt #6-32 - Filled head"
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+
+[[part]]
+name = "washer_6_small"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Washer #6 - Small"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "washer_6_large"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Washer #6 - Large"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "washer_8"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Washer #8"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
+name = "washer_10"
+smooth_deg = 40
+blend = "Screws/Screws.blend"
+object = "Washer #10"
+origin = "axis"
+kind = "Ornament"
+slots = { "Screw - Zinc with NM" = "model", "Screw - Nylon with NM" = "nylon" }
+
+[[part]]
 name = "inlane_guide_stern_mirrored"
 blend_order = true
 blend = "Lane Guides/Guides.blend"

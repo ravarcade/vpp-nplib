@@ -2387,6 +2387,928 @@
                 ),
             },
         ),
+        // A #6 pan-head screw.
+        "screw_6": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_6", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 flat-head screw.
+        "screw_6_flat": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_6_flat", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 screw with its washer.
+        "screw_6_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_6_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 screw with a stop washer.
+        "screw_6_stop_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_6_stop_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 nut.
+        "nut_6": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_6", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 nut with its washer.
+        "nut_6_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_6_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 keps nut.
+        "keps_nut_6": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "keps_nut_6", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 stop nut.
+        "stop_nut_6": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_6_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_6_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #6 stop nut with its washer.
+        "stop_nut_6_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_6_washer_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_6_washer_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #6 hex bolt head.
+        "bolt_6": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_6", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 flanged hex bolt head.
+        "bolt_6_flanged": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_6_flanged", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 flat-head screw with its washer.
+        "screw_6_flat_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_6_flat_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 nut, its thread filled.
+        "nut_6_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_6_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 nut, filled, with its washer.
+        "nut_6_filled_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_6_filled_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 keps nut, filled.
+        "keps_nut_6_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "keps_nut_6_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 stop nut, filled.
+        "stop_nut_6_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_6_filled_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_6_filled_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #6 stop nut, filled, with its washer.
+        "stop_nut_6_filled_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_6_filled_washer_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_6_filled_washer_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #6 slotted hex bolt head.
+        "bolt_6_slotted": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_6_slotted", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 slotted, flanged hex bolt head.
+        "bolt_6_slotted_flanged": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_6_slotted_flanged", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 thread, 1" of it.
+        "thread_6_1in": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "thread_6_1in", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 thread, 1/2" of it.
+        "thread_6_half": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "thread_6_half", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 flat-head screw with its washer.
+        "screw_8_flat_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_8_flat_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 nut, its thread filled.
+        "nut_8_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_8_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 nut, filled, with its washer.
+        "nut_8_filled_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_8_filled_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 keps nut, filled.
+        "keps_nut_8_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "keps_nut_8_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 stop nut, filled.
+        "stop_nut_8_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_8_filled_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_8_filled_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #8 stop nut, filled, with its washer.
+        "stop_nut_8_filled_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_8_filled_washer_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_8_filled_washer_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #8 slotted hex bolt head.
+        "bolt_8_slotted": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_8_slotted", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 slotted, flanged hex bolt head.
+        "bolt_8_slotted_flanged": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_8_slotted_flanged", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 thread, 1" of it.
+        "thread_8_1in": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "thread_8_1in", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 thread, 1/2" of it.
+        "thread_8_half": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "thread_8_half", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 pan-head screw.
+        "screw_10": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_10", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 flat-head screw.
+        "screw_10_flat": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_10_flat", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 screw with its washer.
+        "screw_10_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_10_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 screw with a stop washer.
+        "screw_10_stop_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_10_stop_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 nut.
+        "nut_10": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_10", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 nut with its washer.
+        "nut_10_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_10_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 keps nut.
+        "keps_nut_10": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "keps_nut_10", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 stop nut.
+        "stop_nut_10": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_10_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_10_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #10 stop nut with its washer.
+        "stop_nut_10_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_10_washer_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_10_washer_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #10 hex bolt head.
+        "bolt_10": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_10", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 flanged hex bolt head.
+        "bolt_10_flanged": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_10_flanged", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 flat-head screw with its washer.
+        "screw_10_flat_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "screw_10_flat_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 nut, its thread filled.
+        "nut_10_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_10_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 nut, filled, with its washer.
+        "nut_10_filled_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "nut_10_filled_washer", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 keps nut, filled.
+        "keps_nut_10_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "keps_nut_10_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 stop nut, filled.
+        "stop_nut_10_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_10_filled_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_10_filled_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #10 stop nut, filled, with its washer.
+        "stop_nut_10_filled_washer": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "stop_nut_10_filled_washer_model", material: "zinc"),
+                        "nylon": (mesh: "stop_nut_10_filled_washer_nylon", material: "plastic_nylon"),
+                    },
+                ),
+            },
+        ),
+        // A #10 slotted hex bolt head.
+        "bolt_10_slotted": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_10_slotted", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 slotted, flanged hex bolt head.
+        "bolt_10_slotted_flanged": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_10_slotted_flanged", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 thread, 1" of it.
+        "thread_10_1in": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "thread_10_1in", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 thread, 1/2" of it.
+        "thread_10_half": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "thread_10_half", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #6 hex bolt head, filled.
+        "bolt_6_filled": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "bolt_6_filled", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A small #6 washer.
+        "washer_6_small": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "washer_6_small", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A large #6 washer.
+        "washer_6_large": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "washer_6_large", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #8 washer.
+        "washer_8": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "washer_8", material: "zinc"),
+                    },
+                ),
+            },
+        ),
+        // A #10 washer.
+        "washer_10": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "washer_10", material: "zinc"),
+                    },
+                ),
+            },
+        ),
         // A Williams 3" bat, yellow, red rubber Left.
         "flipper_williams_3_left": (
             category: "Flipper",

@@ -1408,6 +1408,643 @@
                     "body": (mesh: "vpp::post_thick", material: "vpp::steel"),
                 },
             ),
+            "screw_6": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 50.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_6", material: "vpp::zinc"),
+                },
+            ),
+            "screw_6_flat": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 70.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_6_flat", material: "vpp::zinc"),
+                },
+            ),
+            "screw_6_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 90.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_6_washer", material: "vpp::zinc"),
+                },
+            ),
+            "screw_6_stop_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 110.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_6_stop_washer", material: "vpp::zinc"),
+                },
+            ),
+            "nut_6": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 130.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_6", material: "vpp::zinc"),
+                },
+            ),
+            "nut_6_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 150.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_6_washer", material: "vpp::zinc"),
+                },
+            ),
+            "keps_nut_6": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 170.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::keps_nut_6", material: "vpp::zinc"),
+                },
+            ),
+            "stop_nut_6": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 190.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_6_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_6_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "stop_nut_6_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 210.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_6_washer_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_6_washer_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "bolt_6": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 230.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_6", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_6_flanged": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 250.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_6_flanged", material: "vpp::zinc"),
+                },
+            ),
+            "screw_6_flat_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 270.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_6_flat_washer", material: "vpp::zinc"),
+                },
+            ),
+            "nut_6_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 290.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_6_filled", material: "vpp::zinc"),
+                },
+            ),
+            "nut_6_filled_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 310.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_6_filled_washer", material: "vpp::zinc"),
+                },
+            ),
+            "keps_nut_6_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 330.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::keps_nut_6_filled", material: "vpp::zinc"),
+                },
+            ),
+            "stop_nut_6_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 350.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_6_filled_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_6_filled_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "stop_nut_6_filled_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 370.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_6_filled_washer_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_6_filled_washer_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "bolt_6_slotted": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 390.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_6_slotted", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_6_slotted_flanged": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 410.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_6_slotted_flanged", material: "vpp::zinc"),
+                },
+            ),
+            "thread_6_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 430.0, y: 275.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::thread_6_1in", material: "vpp::zinc"),
+                },
+            ),
+            "thread_6_half": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 50.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::thread_6_half", material: "vpp::zinc"),
+                },
+            ),
+            "screw_8_flat_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 70.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_8_flat_washer", material: "vpp::zinc"),
+                },
+            ),
+            "nut_8_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 90.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_8_filled", material: "vpp::zinc"),
+                },
+            ),
+            "nut_8_filled_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 110.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_8_filled_washer", material: "vpp::zinc"),
+                },
+            ),
+            "keps_nut_8_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 130.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::keps_nut_8_filled", material: "vpp::zinc"),
+                },
+            ),
+            "stop_nut_8_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 150.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_8_filled_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_8_filled_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "stop_nut_8_filled_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 170.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_8_filled_washer_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_8_filled_washer_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "bolt_8_slotted": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 190.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_8_slotted", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_8_slotted_flanged": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 210.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_8_slotted_flanged", material: "vpp::zinc"),
+                },
+            ),
+            "thread_8_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 230.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::thread_8_1in", material: "vpp::zinc"),
+                },
+            ),
+            "thread_8_half": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 250.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::thread_8_half", material: "vpp::zinc"),
+                },
+            ),
+            "screw_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 270.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_10", material: "vpp::zinc"),
+                },
+            ),
+            "screw_10_flat": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 290.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_10_flat", material: "vpp::zinc"),
+                },
+            ),
+            "screw_10_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 310.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_10_washer", material: "vpp::zinc"),
+                },
+            ),
+            "screw_10_stop_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 330.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_10_stop_washer", material: "vpp::zinc"),
+                },
+            ),
+            "nut_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 350.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_10", material: "vpp::zinc"),
+                },
+            ),
+            "nut_10_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 370.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_10_washer", material: "vpp::zinc"),
+                },
+            ),
+            "keps_nut_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 390.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::keps_nut_10", material: "vpp::zinc"),
+                },
+            ),
+            "stop_nut_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 410.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_10_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_10_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "stop_nut_10_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 430.0, y: 325.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_10_washer_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_10_washer_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "bolt_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 50.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_10", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_10_flanged": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 70.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_10_flanged", material: "vpp::zinc"),
+                },
+            ),
+            "screw_10_flat_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 90.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::screw_10_flat_washer", material: "vpp::zinc"),
+                },
+            ),
+            "nut_10_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 110.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_10_filled", material: "vpp::zinc"),
+                },
+            ),
+            "nut_10_filled_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 130.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::nut_10_filled_washer", material: "vpp::zinc"),
+                },
+            ),
+            "keps_nut_10_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 150.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::keps_nut_10_filled", material: "vpp::zinc"),
+                },
+            ),
+            "stop_nut_10_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 170.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_10_filled_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_10_filled_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "stop_nut_10_filled_washer": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 190.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::stop_nut_10_filled_washer_model", material: "vpp::zinc"),
+                    "nylon": (mesh: "vpp::stop_nut_10_filled_washer_nylon", material: "vpp::plastic_nylon"),
+                },
+            ),
+            "bolt_10_slotted": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 210.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_10_slotted", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_10_slotted_flanged": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 230.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_10_slotted_flanged", material: "vpp::zinc"),
+                },
+            ),
+            "thread_10_1in": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 250.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::thread_10_1in", material: "vpp::zinc"),
+                },
+            ),
+            "thread_10_half": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 270.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::thread_10_half", material: "vpp::zinc"),
+                },
+            ),
+            "bolt_6_filled": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 290.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::bolt_6_filled", material: "vpp::zinc"),
+                },
+            ),
+            "washer_6_small": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 310.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::washer_6_small", material: "vpp::zinc"),
+                },
+            ),
+            "washer_6_large": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 330.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::washer_6_large", material: "vpp::zinc"),
+                },
+            ),
+            "washer_8": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 350.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::washer_8", material: "vpp::zinc"),
+                },
+            ),
+            "washer_10": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 370.0, y: 350.0),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::washer_10", material: "vpp::zinc"),
+                },
+            ),
         },
     ),
 )

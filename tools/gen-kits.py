@@ -134,6 +134,9 @@ SLING_SWITCH_HOLE = [(-5.0, -7.0), (5.0, -7.0), (5.0, 2.0), (-5.0, 2.0)]
 CUT_EDGE = "edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]"
 
 
+#: Lenses of a look of their own, whatever colour lights them: (top, moulding).
+LENS_LOOK = {"insert_circle_translucent_1": ("insert_milky", "insert_milky_moulding")}
+
 #: Rollovers: (kit, comment, insert part, colour, the trigger's radius and
 #: height mm, the star riding it or None).
 ROLLOVERS = [
@@ -834,9 +837,9 @@ def insert_element(part, colour):
         # a millimetre down the outline, as little as a rim may (two points),
         # and wears the wall's black, so nothing of it fights the wall.
         "                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),",
-    ], [slot("lens", model(part, "lens"), "insert_" + colour),
-        slot("moulding", "%s_facets" % part, "insert_%s_%s" % (colour, "stipple" if PARTS[part].get("pattern") ==
-                                                                "stipple" else "moulding"), "Emission"),
+    ], [slot("lens", model(part, "lens"), LENS_LOOK.get(part, ("insert_" + colour,))[0]),
+        slot("moulding", "%s_facets" % part, LENS_LOOK.get(part, (None, "insert_%s_%s" % (
+            colour, "stipple" if PARTS[part].get("pattern") == "stipple" else "moulding")))[1], "Emission"),
         slot("wall", model(part, "wall"), "insert_wall"),
         slot("diffuser", model(part, "diffuser"), "insert_diffuser", "Emission"),
         '                        "cutout": (material: "insert_wall"),'])
@@ -1014,7 +1017,8 @@ def main():
         # Upstream's own name, its typos mended: "Starbust", "Lightn ing".
         words = (PARTS[part]["object"].replace("Insert - ", "").replace(" - High Poly", "")
                  .replace(" - High poly", "").replace("Starbust", "Starburst").replace("Lightn ing", "Lightning"))
-        kits.append(insert(part, "An insert: %s, clear white." % words, part, "white"))
+        kits.append(insert(part, "An insert: %s, %s white." % (words, "milky" if part in LENS_LOOK else "clear"),
+                           part, "white"))
     for row in ROLLOVERS:
         kits.append(rollover(*row))
     for colour in INSERT_KIT_COLOURS:

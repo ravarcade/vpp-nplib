@@ -887,6 +887,33 @@
             normal_texture: "insert_stipple_n",
             texture_size_mm: (x: 8.0, y: 8.0),
         ),
+        // An insert's milky white lens: its top, seen at more than through.
+        "insert_milky": (
+            uv: "Model",
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.87),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.8,
+            backlight_sharpness: 0.0,
+            metallic: 0.0,
+            roughness: 0.35,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Matte",
+        ),
+        // The moulding under an insert's milky lens: its light spread even.
+        "insert_milky_moulding": (
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.97),
+            backlight: (r: 1.00, g: 1.00, b: 1.00),
+            backlight_scatter: 0.9,
+            backlight_sharpness: 0.0,
+            metallic: 0.0,
+            roughness: 0.5,
+            transparency: "Blend",
+            casts_shadow: false,
+            shadow_from_back: false,
+            diffuser: "Matte",
+        ),
         // An insert's lens printed: lay a picture on its slot; its alpha is the clear part.
         "insert_print": (
             uv: "Model",

@@ -86,7 +86,7 @@
             target: (x: 260.0, y: 1620.0, z: 0.0),
             fov_deg: 45.0,
         ),
-        // rollover_1in, rollover_star, insert_arrow_starburst_1.
+        // rollover_1in, rollover_star, insert_arrow_starburst_1, insert_circle_translucent_1.
         (
             name: "row 1760",
             eye: (x: 260.0, y: 2060.0, z: 230.0),

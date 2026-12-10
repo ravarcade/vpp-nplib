@@ -318,6 +318,16 @@ def main():
         out.append(entry("insert_%s_stipple" % colour, "The %s moulding cast in a grid, as a stippled "
                          "lens is: our own normal map, 1 mm a cell." % colour, moulding + [
             ("normal_texture", '"insert_stipple_n"'), ("texture_size_mm", "(x: 8.0, y: 8.0)")]))
+    # A milky lens, upstream's translucent white: seen at more than through,
+    # its light spread soft and even rather than drawn into a pattern.
+    out.append(entry("insert_milky", "An insert's milky white lens: its top, seen at more than through.", [
+        ("uv", '"Model"'), ("albedo", rgba((0.9, 0.9, 0.9), seen(0.75))), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+        ("backlight_scatter", "0.8"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"), ("roughness", "0.35"),
+        ("transparency", '"Blend"'), *lamp, ("diffuser", '"Matte"')]))
+    out.append(entry("insert_milky_moulding", "The moulding under an insert's milky lens: its light spread even.", [
+        ("albedo", rgba((0.9, 0.9, 0.9), seen(0.85))), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+        ("backlight_scatter", "0.9"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"), ("roughness", "0.5"),
+        ("transparency", '"Blend"'), *lamp, ("diffuser", '"Matte"')]))
     # A printed lens: the top opaque, so a picture laid on its slot shows as
     # printed, its own alpha what lets the light and the moulding through, and
     # lit from below as the lens is. Worn in place of insert_<colour>.

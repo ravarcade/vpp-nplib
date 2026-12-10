@@ -6792,6 +6792,29 @@
                 ),
             },
         ),
+        // An insert: Circle - Translucent 1", milky white.
+        "insert_circle_translucent_1": (
+            category: "Insert",
+            elements: {
+                "insert": (
+                    item: (
+                        kind: "Insert",
+                        center: (x: 0.0, y: 0.0),
+                        lens_diameter_mm: 25.51,
+                        offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                        style: "insert_white",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                    ),
+                    visual: {
+                        "lens": (mesh: "insert_circle_translucent_1_lens", material: "insert_milky"),
+                        "moulding": (mesh: "insert_circle_translucent_1_facets", material: "insert_milky_moulding", bind: (effect: "Emission")),
+                        "wall": (mesh: "insert_circle_translucent_1_wall", material: "insert_wall"),
+                        "diffuser": (mesh: "insert_circle_translucent_1_diffuser", material: "insert_diffuser", bind: (effect: "Emission")),
+                        "cutout": (material: "insert_wall"),
+                    },
+                ),
+            },
+        ),
         // An insert: Diamond - Starburst - 1 3/4", clear white.
         "insert_diamond": (
             category: "Insert",

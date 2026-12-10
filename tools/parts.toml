@@ -1259,6 +1259,19 @@ kind = "Insert"
 slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
 drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
+# A milky lens: upstream's translucent white, its well's floor the one face
+# it hides ("Invisible"), where every other insert lays its diffuser.
+[[part]]
+name = "insert_circle_translucent_1"
+blend = "Inserts/Inserts.blend"
+object = "Insert - Circle - Translucent 1\""
+origin = "axis"
+outline_of = "lens"
+split_top = { role = "lens", under = "facets", flip = true, top_uv = true, sink = "wall", clear = "wall" }
+kind = "Insert"
+slots = { "Insert - Translucent White" = "lens", "Insert - Wood" = "wall", "Invisible" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
+
 [[part]]
 name = "insert_circle_clear_1_3_16"
 blend = "Inserts/Inserts.blend"

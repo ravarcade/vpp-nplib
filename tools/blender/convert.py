@@ -78,8 +78,11 @@ def as_mesh(obj, name, subsurf=None):
     return made
 
 
-def join(target, others):
-    """Join `others` into `target`, each keeping where it stands."""
+def join(target, others, from_origin=False):
+    """Join `others` into `target`, each keeping where it stands — or, if
+    `from_origin`, standing in `target`'s frame where it stands in the
+    world's: a child upstream left at the world origin, its parent's inverse
+    undoing the parent's place."""
     import bmesh
 
     bm = bmesh.new()
@@ -87,7 +90,7 @@ def join(target, others):
     inv = target.matrix_world.inverted()
     for other in others:
         tmp = as_mesh(other, other.name + ".vpp")
-        tmp.data.transform(inv @ tmp.matrix_world)
+        tmp.data.transform(tmp.matrix_world if from_origin else inv @ tmp.matrix_world)
         # Materials by name, appended to the target's slots as needed.
         remap = []
         for slot in tmp.material_slots:
@@ -465,8 +468,9 @@ def convert(part):
     if src is None:
         sys.exit("%s: no object %r in %s" % (part["name"], part["object"], bpy.data.filepath))
     obj = as_mesh(src, part["name"], part.get("subsurf"))
-    if part.get("join", False):
-        join(obj, [c for c in src.children_recursive if c.type in ("MESH", "CURVE")])
+    if part.get("join", False) or part.get("join_from_origin", False):
+        join(obj, [c for c in src.children_recursive if c.type in ("MESH", "CURVE")],
+             part.get("join_from_origin", False))
     if part.get("also"):
         # Objects upstream keeps beside it, not under it: a bat whose rubber
         # is an object of its own.

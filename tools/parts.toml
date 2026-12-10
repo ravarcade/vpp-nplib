@@ -41,6 +41,8 @@
 #   scale     how much larger than upstream drew it, about the origin, last
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
+#   join_from_origin  true: the same, for children upstream left at the world
+#             origin: each placed in the object's frame where it stands there
 #   also      other objects of the .blend joined into it, each where it stands
 #   tris      a budget of its own, below the profile's
 #   subsurf   the level a subdivided part is taken at, not its render's: one
@@ -959,6 +961,8 @@ name = "scoop_capcom"
 blend = "Kickers/Kickers.blend"
 object = 'Scoop - Capcom'
 origin = "axis"
+# Its switch wire, round the hole under the flange.
+join_from_origin = true
 turn_deg = 180
 offset_mm = [0.05, 4.65, 0.0]
 kind = "Kicker"

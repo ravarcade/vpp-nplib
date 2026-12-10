@@ -93,6 +93,14 @@ primitives; with `vpp` 3.09 ms, 382 calls, 869k; with `vpp_lite` 3.03 ms,
 382 calls, 320k. The triangles cost little on such a card; the draw calls,
 which lite does not lower, are what a weak machine will feel first.
 
+## Packing
+
+`python tools/pack.py` writes both builds as packages, `vpp.nplib` and
+`vpp_lite.nplib`, into `build/dist/<version>/`, after checking that the lite
+build holds the same documents, models and pictures as the full one. Each is
+named after its library, as a host looks one up: drop it into a library folder
+as it is, or put it there with `np install`.
+
 ## Licence
 
 `library/vpp` is CC BY-SA 4.0, as the models it is made from are: see its

@@ -33,6 +33,7 @@ import tomllib
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 parts_path, profile, out_dir, np_root, report_path, upstream = args
@@ -236,9 +237,14 @@ def place(obj, part):
 
 def blend_order(obj):
     """Order the triangles for a see-through part, which Neopin composites in
-    triangle order within one model: what faces down or sideways first (the
-    underside and the moulding inside, seen through the top), then what faces
-    up, each lowest first, so the outer top is drawn last, over the rest.
+    triangle order within one model: what lies inside first — a face looking
+    at another part of the model, the wall of a hole, the underside of a lens
+    over its well — then the outer skin; within each, what faces down or
+    sideways first, then what faces up, each lowest first, so the outer top is
+    drawn last, over the rest. Inside or out is asked of the model, not of a
+    view: a ray along the face's normal that meets the model again. Sorted by
+    height alone, a hole's wall drew over the skin in front of it, in
+    triangles.
 
     The modifiers (the budget's decimate) are applied first: the order is the
     final mesh's."""
@@ -250,8 +256,17 @@ def blend_order(obj):
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bm.normal_update()
-    # One number, as bmesh asks: facing up adds a metre, more than any part is tall.
-    bm.faces.sort(key=lambda f: (1.0 if f.normal.z > 0.3 else 0.0) + f.calc_center_median().z)
+    bm.faces.index_update()
+    tree = BVHTree.FromBMesh(bm)
+    inside = set()
+    for face in bm.faces:
+        start = face.calc_center_median() + face.normal * 1e-5
+        if tree.ray_cast(start, face.normal)[0] is not None:
+            inside.add(face.index)
+    # One number, as bmesh asks: facing up adds a metre, more than any part is
+    # tall, and the outer skin two.
+    bm.faces.sort(key=lambda f: (0.0 if f.index in inside else 2.0) + (1.0 if f.normal.z > 0.3 else 0.0)
+                  + f.calc_center_median().z)
     bm.to_mesh(mesh)
     bm.free()
     mesh.update()

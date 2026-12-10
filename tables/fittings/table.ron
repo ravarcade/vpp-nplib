@@ -1133,6 +1133,24 @@
                     "star": (mesh: "vpp::star_rollover_switch", material: "vpp::plastic_white_translucent", bind: (effect: "Ride")),
                 },
             ),
+            "insert_arrow_starburst_1_insert": (
+                layer: "playfield",
+                item: (
+                    kind: "Insert",
+                    center: (x: 440.000, y: 1760.000),
+                    shape: (kind: "Polygon", points: [(at: (x: -2.671, y: 1.71)), (at: (x: -2.801, y: 1.238)), (at: (x: -3.378, y: 0.452)), (at: (x: -4.246, y: 0.007)), (at: (x: -5.679, y: -0.301)), (at: (x: -6.086, y: -0.573)), (at: (x: -6.68, y: -1.35)), (at: (x: -6.845, y: -2.312)), (at: (x: -6.738, y: -2.789)), (at: (x: -1.786, y: -11.711)), (at: (x: -1.128, y: -12.391)), (at: (x: -0.702, y: -12.606)), (at: (x: 0.238, y: -12.72)), (at: (x: 1.128, y: -12.391)), (at: (x: 1.786, y: -11.711)), (at: (x: 6.738, y: -2.789)), (at: (x: 6.817, y: -1.821)), (at: (x: 6.68, y: -1.35)), (at: (x: 6.086, y: -0.573)), (at: (x: 5.217, y: -0.131)), (at: (x: 3.786, y: 0.18)), (at: (x: 3.042, y: 0.811)), (at: (x: 2.801, y: 1.238)), (at: (x: 2.671, y: 1.71)), (at: (x: 2.671, y: 10.676)), (at: (x: 2.26, y: 11.742)), (at: (x: 1.403, y: 12.486)), (at: (x: 0.286, y: 12.68)), (at: (x: -1.403, y: 12.486)), (at: (x: -1.876, y: 12.17)), (at: (x: -2.539, y: 11.233)), (at: (x: -2.671, y: 10.676))]),
+                    offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                    style: "vpp::insert_white",
+                    cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                ),
+                visual: {
+                    "lens": (mesh: "vpp::insert_arrow_starburst_1_lens", material: "vpp::insert_white"),
+                    "moulding": (mesh: "vpp::insert_arrow_starburst_1_facets", material: "vpp::insert_white_moulding", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_arrow_starburst_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_arrow_starburst_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
+                    "cutout": (material: "vpp::insert_wall"),
+                },
+            ),
         },
     ),
 )

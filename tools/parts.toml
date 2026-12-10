@@ -1156,6 +1156,20 @@ kind = "Insert"
 slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
 drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
+# Subdivided twice upstream, 57k triangles: taken at its cage, which keeps
+# its bevels and fits the budget whole.
+[[part]]
+name = "insert_arrow_starburst_1"
+blend = "Inserts/Inserts.blend"
+object = "Insert - Arrow - Starbust - 1\""
+origin = "axis"
+subsurf = 0
+outline_of = "lens"
+split_top = { role = "lens", under = "facets", flip = true, top_uv = true, sink = "wall", clear = "wall" }
+kind = "Insert"
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
+
 [[part]]
 name = "insert_arrow_starburst_2x1"
 blend = "Inserts/Inserts.blend"

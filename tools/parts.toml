@@ -38,6 +38,7 @@
 #   tilt_deg  with origin pivot: turned about X after turn_deg, so a flap
 #             upstream shows swung open hangs straight down
 #   offset_mm moved by this much after the origin, in Blender's axes (+Y away)
+#   scale     how much larger than upstream drew it, about the origin, last
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
 #   also      other objects of the .blend joined into it, each where it stands
@@ -888,15 +889,18 @@ origin = "axis"
 turn_deg = 180
 offset_mm = [-3.04, -5.25, 0.0]
 kind = "Kicker"
+scale = 1.2
 slots = { "drop hole 4" = "hood", "drop hole" = "hood" }
-# The hood from the foot of its back wall up and over to its lip, in five
-# pieces along its inner face.
+# Upstream's, larger: a ball fits under its lip. The hood from the foot of
+# its back wall up and over to its lip, in five pieces along its inner face,
+# and the one side wall it has, a little higher than a ball.
 boxes = [
-    { center = [0.0, 17.3, 5.5], size = [33.0, 3.0, 10.6], tilt_deg = 9.6 },
-    { center = [0.0, 14.8, 14.1], size = [33.0, 3.0, 8.7], tilt_deg = 23.9 },
-    { center = [0.0, 10.2, 20.6], size = [33.0, 3.0, 8.4], tilt_deg = 47.7 },
-    { center = [0.0, 0.2, 24.7], size = [33.0, 3.0, 14.2], tilt_deg = 79.1 },
-    { center = [0.0, -10.7, 26.0], size = [33.0, 3.0, 9.2], tilt_deg = 90.0 },
+    { center = [0.0, 20.8, 6.6], size = [39.6, 3.6, 12.7], tilt_deg = 9.6 },
+    { center = [0.0, 17.8, 16.9], size = [39.6, 3.6, 10.4], tilt_deg = 23.9 },
+    { center = [0.0, 12.2, 24.7], size = [39.6, 3.6, 10.1], tilt_deg = 47.7 },
+    { center = [0.0, 0.2, 29.6], size = [39.6, 3.6, 17.0], tilt_deg = 79.1 },
+    { center = [0.0, -12.8, 31.2], size = [39.6, 3.6, 11.0], tilt_deg = 90.0 },
+    { center = [20.5, 1.2, 14.5], size = [3.0, 38.0, 29.0] },
 ]
 
 # --- lamps: bulbs, flashers, inserts ------------------------------------------

@@ -1897,7 +1897,7 @@
                         kind: "Kicker",
                         center: (x: 0.0, y: 0.0),
                         rotation_deg: 180.0,
-                        hole_size_mm: (x: 34.0, y: 35.5),
+                        hole_size_mm: (x: 40.8, y: 42.6),
                         hole_corner_mm: 2.0,
                         role: "Kick",
                         cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),

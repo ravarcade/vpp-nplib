@@ -213,7 +213,7 @@ KICKERS = [
         "cup": ("scoop_capcom", "cup", "plastic_white_translucent")}),
     ("scoop_vuk", "A scoop over an oblong shaft, kicking toward the player.", (42.0, 54.0), 180.0, {
         "hood": ("scoop_vuk", None, "steel")}),
-    ("scoop_square", "A scoop over a square shaft, kicking toward the player.", (34.0, 35.5), 180.0, {
+    ("scoop_square", "A scoop over a square shaft, kicking toward the player.", (40.8, 42.6), 180.0, {
         "hood": ("scoop_square", None, "steel")}),
 ]
 #: How far a scoop shaft's corners are rounded, mm: for the look alone, and

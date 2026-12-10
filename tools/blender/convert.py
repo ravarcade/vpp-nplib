@@ -230,9 +230,14 @@ def place(obj, part):
                     normals[li] = kept[(poly.index, me.loops[li].vertex_index)]
             me.normals_split_custom_set(normals)
         lo, hi = Vector((-hi.x, lo.y, lo.z)), Vector((-lo.x, hi.y, hi.z))
+    # Larger than upstream drew it, about where it now stands: a scoop a ball
+    # does not fit under.
+    scale = float(part.get("scale", 1.0))
+    if scale != 1.0:
+        obj.data.transform(Matrix.Scale(scale, 4))
     # How high above upstream's z = 0 the origin ends up (pivot: the pivot's).
     rise = (at.z - offset.z + (0.0 if origin_mode == "pivot" else floor))
-    return lo - at + offset, hi - at + offset, rise
+    return (lo - at + offset) * scale, (hi - at + offset) * scale, rise
 
 
 def blend_order(obj):

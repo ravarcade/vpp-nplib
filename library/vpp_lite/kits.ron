@@ -2129,6 +2129,487 @@
                 ),
             },
         ),
+        // A single-sided EM lane guide 2 1/8" long, blue.
+        "lane_guide_2_1_8_single_em": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_2_1_8_single_em", material: "clear_blue"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -19.05),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 19.05),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // An EM lane guide 2 3/4" long, yellow.
+        "lane_guide_2_3_4_em": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_2_3_4_em", material: "clear_yellow"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -26.988),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 26.988),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A single-sided lane guide 2 3/4" long, clear yellow.
+        "lane_guide_2_3_4_single": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_2_3_4_single", material: "clear_yellow"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -26.988),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 26.988),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A single-sided EM lane guide 2 3/4" long, red.
+        "lane_guide_2_3_4_single_em": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_2_3_4_single_em", material: "clear_red"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -26.988),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 26.988),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // An EM lane guide 3 1/8" long, red.
+        "lane_guide_3_1_8_em": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_3_1_8_em", material: "clear_red"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -31.75),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 31.75),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A single-sided lane guide 3 1/8" long, clear green.
+        "lane_guide_3_1_8_single": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_3_1_8_single", material: "clear_green"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -31.75),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 31.75),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A single-sided EM lane guide 3 1/8" long, white.
+        "lane_guide_3_1_8_single_em": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "lane_guide_3_1_8_single_em", material: "plastic_white"),
+                    },
+                ),
+                "post_far": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -31.75),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_near": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 31.75),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // The DE/Sega/Stern inlane guide, clear yellow, with its clear upper.
+        "inlane_guide_stern_upper": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_stern", material: "clear_yellow"),
+                        "upper": (mesh: "inlane_guide_stern_upper", material: "clear_clear"),
+                    },
+                ),
+            },
+        ),
+        // The capped DE/Sega/Stern inlane guide for the other side.
+        "inlane_guide_stern_upper_mirrored": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_stern_mirrored", material: "clear_yellow"),
+                        "upper": (mesh: "inlane_guide_stern_upper_mirrored", material: "clear_clear"),
+                    },
+                ),
+            },
+        ),
+        // A steel inlane guide on one post.
+        "inlane_guide_metal_1": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_metal_1", material: "steel_dirty"),
+                    },
+                ),
+                "post_1": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 57.72, y: 21.95),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A steel inlane guide on two posts.
+        "inlane_guide_metal_2": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_metal_2", material: "steel_dirty"),
+                    },
+                ),
+                "post_1": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 61.17, y: 23.08),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_2": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 28.36, y: 1.69),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // An aluminium flat rail on its brackets.
+        "flat_rail": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "rail": (mesh: "flat_rail_rail", material: "aluminium"),
+                        "trim": (mesh: "flat_rail_trim", material: "aluminium_polished"),
+                        "bracket": (mesh: "flat_rail_bracket", material: "aluminium_dirty"),
+                    },
+                ),
+            },
+        ),
+        // A ramp's metal start flap, riveted.
+        "ramp_start_1": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "flap": (mesh: "ramp_start_1_flap", material: "steel_dirty"),
+                        "rivets": (mesh: "ramp_start_1_rivets", material: "zinc_dirty"),
+                    },
+                ),
+            },
+        ),
+        // A ramp's metal start flap, its rivets aluminium.
+        "ramp_start_2": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "flap": (mesh: "ramp_start_2_flap", material: "steel_dirty"),
+                        "rivets": (mesh: "ramp_start_2_rivets", material: "aluminium_dirty"),
+                    },
+                ),
+            },
+        ),
+        // A blue rubber stop at a ramp's end.
+        "ramp_stop_rubber": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "ramp_stop_rubber", material: "rubber_blue"),
+                    },
+                ),
+            },
+        ),
+        // A wooden guide 2" long, bare maple.
+        "wood_guide": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "wood_guide", material: "wood_wall"),
+                    },
+                ),
+            },
+        ),
+        // A wooden guide painted black over its planks.
+        "wood_guide_black": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "wood_guide", material: "wood_painted_black"),
+                    },
+                ),
+            },
+        ),
+        // A wooden guide painted black, smooth.
+        "wood_guide_black_smooth": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "wood_guide", material: "wood_painted_black_smooth"),
+                    },
+                ),
+            },
+        ),
+        // A steel bracket holding a ball guide wire, with its clip.
+        "ball_guide_bracket": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "ball_guide_bracket", material: "steel_dirty"),
+                        "fixture": (mesh: "ball_guide_fixture", material: "steel_dirty"),
+                    },
+                ),
+            },
+        ),
+        // A WPC ball trough, under the playfield.
+        "wpc_trough": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "wpc_trough_model", material: "steel"),
+                        "rubber": (mesh: "wpc_trough_rubber", material: "rubber_blue"),
+                    },
+                ),
+            },
+        ),
         // A #8 pan-head screw.
         "screw_8": (
             category: "Ornament",

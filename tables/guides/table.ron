@@ -2045,6 +2045,230 @@
                     "model": (mesh: "vpp::washer_10", material: "vpp::zinc"),
                 },
             ),
+            "lane_guide_2_1_8_single_em_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_1_8_single_em", material: "vpp::clear_blue"),
+                },
+            ),
+            "lane_guide_2_1_8_single_em_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 60.000, y: 210.950),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_1_8_single_em_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 60.000, y: 249.050),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_em_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 120.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_3_4_em", material: "vpp::clear_yellow"),
+                },
+            ),
+            "lane_guide_2_3_4_em_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 120.000, y: 203.012),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_em_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 120.000, y: 256.988),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_single_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 180.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_3_4_single", material: "vpp::clear_yellow"),
+                },
+            ),
+            "lane_guide_2_3_4_single_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 180.000, y: 203.012),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_single_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 180.000, y: 256.988),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_single_em_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 240.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_2_3_4_single_em", material: "vpp::clear_red"),
+                },
+            ),
+            "lane_guide_2_3_4_single_em_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 240.000, y: 203.012),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_2_3_4_single_em_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 240.000, y: 256.988),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_em_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_3_1_8_em", material: "vpp::clear_red"),
+                },
+            ),
+            "lane_guide_3_1_8_em_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 300.000, y: 198.250),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_em_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 300.000, y: 261.750),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_single_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 360.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_3_1_8_single", material: "vpp::clear_green"),
+                },
+            ),
+            "lane_guide_3_1_8_single_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 360.000, y: 198.250),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_single_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 360.000, y: 261.750),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_single_em_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 420.000, y: 230.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::lane_guide_3_1_8_single_em", material: "vpp::plastic_white"),
+                },
+            ),
+            "lane_guide_3_1_8_single_em_1_post_far": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 420.000, y: 198.250),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "lane_guide_3_1_8_single_em_1_post_near": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 420.000, y: 261.750),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
         },
     ),
 )

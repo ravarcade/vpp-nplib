@@ -1,0 +1,193 @@
+#![enable(implicit_some)]
+// Written by tools/gen-board.py: edit that, not this.
+(
+    format_version: 31,
+    table: (
+        elements: {
+            "playfield": (
+                layer: "playfield",
+                item: (
+                    kind: "Playfield",
+                    size: (x: 520.0, y: 1000.0),
+                    slope_deg: 6.5,
+                    material: None,
+                ),
+                visual: {"bed": (material: "base::wood_tabletop")},
+            ),
+            "inlane_guide_stern_upper_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 110.000, y: 180.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_stern", material: "vpp::clear_yellow"),
+                    "upper": (mesh: "vpp::inlane_guide_stern_upper", material: "vpp::clear_clear"),
+                },
+            ),
+            "inlane_guide_stern_upper_mirrored_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 410.000, y: 180.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_stern_mirrored", material: "vpp::clear_yellow"),
+                    "upper": (mesh: "vpp::inlane_guide_stern_upper_mirrored", material: "vpp::clear_clear"),
+                },
+            ),
+            "inlane_guide_metal_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.000, y: 440.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_metal_1", material: "vpp::steel_dirty"),
+                },
+            ),
+            "inlane_guide_metal_1_post_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 117.720, y: 461.950),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_metal_2_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.000, y: 440.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_metal_2", material: "vpp::steel_dirty"),
+                },
+            ),
+            "inlane_guide_metal_2_post_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 361.170, y: 463.080),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_metal_2_post_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 328.360, y: 441.690),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "flat_rail_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 80.000, y: 640.000),
+                ),
+                visual: {
+                    "rail": (mesh: "vpp::flat_rail_rail", material: "vpp::aluminium"),
+                    "trim": (mesh: "vpp::flat_rail_trim", material: "vpp::aluminium_polished"),
+                    "bracket": (mesh: "vpp::flat_rail_bracket", material: "vpp::aluminium_dirty"),
+                },
+            ),
+            "ball_guide_bracket_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 200.000, y: 640.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::ball_guide_bracket", material: "vpp::steel_dirty"),
+                    "fixture": (mesh: "vpp::ball_guide_fixture", material: "vpp::steel_dirty"),
+                },
+            ),
+            "ramp_stop_rubber_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 260.000, y: 640.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::ramp_stop_rubber", material: "vpp::rubber_blue"),
+                },
+            ),
+            "wood_guide_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 320.000, y: 640.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::wood_guide", material: "vpp::wood_wall"),
+                },
+            ),
+            "wood_guide_black_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 370.000, y: 640.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::wood_guide", material: "vpp::wood_painted_black"),
+                },
+            ),
+            "wood_guide_black_smooth_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 420.000, y: 640.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::wood_guide", material: "vpp::wood_painted_black_smooth"),
+                },
+            ),
+            "ramp_start_1_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 120.000, y: 780.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "flap": (mesh: "vpp::ramp_start_1_flap", material: "vpp::steel_dirty"),
+                    "rivets": (mesh: "vpp::ramp_start_1_rivets", material: "vpp::zinc_dirty"),
+                },
+            ),
+            "ramp_start_2_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 220.000, y: 780.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "flap": (mesh: "vpp::ramp_start_2_flap", material: "vpp::steel_dirty"),
+                    "rivets": (mesh: "vpp::ramp_start_2_rivets", material: "vpp::aluminium_dirty"),
+                },
+            ),
+            "wpc_trough_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 380.000, y: 780.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::wpc_trough_model", material: "vpp::steel"),
+                    "rubber": (mesh: "vpp::wpc_trough_rubber", material: "vpp::rubber_blue"),
+                },
+            ),
+        },
+    ),
+)

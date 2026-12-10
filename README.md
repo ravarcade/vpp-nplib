@@ -12,6 +12,7 @@ tables/lamps/  its bulbs, flashers and inserts, lit
 tables/guides/ its lane guides, inlane guides and hardware
 tables/flippers/ its bats, in pairs
 tables/samples/ its worn materials at several normal strengths (tools/gen-samples.py)
+tables/fittings/ its rails, ramp flaps, wooden guides, trough, on a board (tools/gen-board.py)
 tools/         the converter and helpers
 upstream/      the source .blend files (not committed: tools/fetch-upstream.ps1)
 ```
@@ -66,7 +67,7 @@ bumpers, 6 and 7 at the gates and spinners,
 10 and 11 at the kickers and scoops; `tables/lamps` 2 and 3 at the bulbs and
 flashers and the inserts, and `--lamps 1` lights them; `tables/guides` 2, 3
 and 4 at the lane guides, the hardware and the inlane guides; `tables/flippers`
-2 at every pair, 3 and 4 at the first pair, 4 from above for `--colliders 1`, 5 at a right-hand bat close and low; `tables/samples` 2 to 8 at one material's row each, with `--lamps 1`). Spacing 0 stands the parts together, as one assembly.
+2 at every pair, 3 and 4 at the first pair, 4 from above for `--colliders 1`, 5 at a right-hand bat close and low; `tables/samples` 2 to 8 at one material's row each, with `--lamps 1`; a board's 1 at all of it, then one per row). Spacing 0 stands the parts together, as one assembly.
 
 ## Two builds
 

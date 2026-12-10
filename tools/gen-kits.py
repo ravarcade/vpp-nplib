@@ -255,6 +255,60 @@ LANE_GUIDES = [
      "inlane_guide_stern_mirrored", "clear_yellow", 0.0, None),
     ("inlane_guide_williams_mirrored", "The Williams inlane guide for the other side, clear blue.",
      "inlane_guide_williams_mirrored", "clear_blue", 0.0, None),
+    ("lane_guide_2_1_8_single_em", 'A single-sided EM lane guide 2 1/8" long, blue.', "lane_guide_2_1_8_single_em",
+     "clear_blue", 38.1, "post_round_1_1_4"),
+    ("lane_guide_2_3_4_em", 'An EM lane guide 2 3/4" long, yellow.', "lane_guide_2_3_4_em",
+     "clear_yellow", 53.975, "post_round_1_1_4"),
+    ("lane_guide_2_3_4_single", 'A single-sided lane guide 2 3/4" long, clear yellow.', "lane_guide_2_3_4_single",
+     "clear_yellow", 53.975, "post_round_1_1_4"),
+    ("lane_guide_2_3_4_single_em", 'A single-sided EM lane guide 2 3/4" long, red.', "lane_guide_2_3_4_single_em",
+     "clear_red", 53.975, "post_round_1_1_4"),
+    ("lane_guide_3_1_8_em", 'An EM lane guide 3 1/8" long, red.', "lane_guide_3_1_8_em",
+     "clear_red", 63.5, "post_round_1_1_4"),
+    ("lane_guide_3_1_8_single", 'A single-sided lane guide 3 1/8" long, clear green.', "lane_guide_3_1_8_single",
+     "clear_green", 63.5, "post_round_1_1_4"),
+    ("lane_guide_3_1_8_single_em", 'A single-sided EM lane guide 3 1/8" long, white.', "lane_guide_3_1_8_single_em",
+     "plastic_white", 63.5, "post_round_1_1_4"),
+]
+#: Guides and fittings of several models: (kit, comment, slots: slot -> (part,
+#: role or None, material), collidable, posts: (part, [(x, y) mm]) or None).
+#: The metal inlane guides lie 11 mm up on 1 1/4" posts through their holes,
+#: found in the models.
+FITTINGS = [
+    ("inlane_guide_stern_upper", "The DE/Sega/Stern inlane guide, clear yellow, with its clear upper.", {
+        "model": ("inlane_guide_stern", None, "clear_yellow"),
+        "upper": ("inlane_guide_stern_upper", None, "clear_clear")}, True, None),
+    ("inlane_guide_stern_upper_mirrored", "The capped DE/Sega/Stern inlane guide for the other side.", {
+        "model": ("inlane_guide_stern_mirrored", None, "clear_yellow"),
+        "upper": ("inlane_guide_stern_upper_mirrored", None, "clear_clear")}, True, None),
+    ("inlane_guide_metal_1", "A steel inlane guide on one post.", {
+        "model": ("inlane_guide_metal_1", None, "steel_dirty")}, True,
+     ("post_round_1_1_4", [(57.72, 21.95)])),
+    ("inlane_guide_metal_2", "A steel inlane guide on two posts.", {
+        "model": ("inlane_guide_metal_2", None, "steel_dirty")}, True,
+     ("post_round_1_1_4", [(61.17, 23.08), (28.36, 1.69)])),
+    ("flat_rail", "An aluminium flat rail on its brackets.", {
+        "rail": ("flat_rail", "rail", "aluminium"), "trim": ("flat_rail", "trim", "aluminium_polished"),
+        "bracket": ("flat_rail", "bracket", "aluminium_dirty")}, True, None),
+    ("ramp_start_1", "A ramp's metal start flap, riveted.", {
+        "flap": ("ramp_start_1", "flap", "steel_dirty"), "rivets": ("ramp_start_1", "rivets", "zinc_dirty")},
+     False, None),
+    ("ramp_start_2", "A ramp's metal start flap, its rivets aluminium.", {
+        "flap": ("ramp_start_2", "flap", "steel_dirty"), "rivets": ("ramp_start_2", "rivets", "aluminium_dirty")},
+     False, None),
+    ("ramp_stop_rubber", "A blue rubber stop at a ramp's end.", {
+        "model": ("ramp_stop_rubber", None, "rubber_blue")}, True, None),
+    ("wood_guide", "A wooden guide 2\" long, bare maple.", {"model": ("wood_guide", None, "wood_wall")}, True, None),
+    ("wood_guide_black", "A wooden guide painted black over its planks.", {
+        "model": ("wood_guide", None, "wood_painted_black")}, True, None),
+    ("wood_guide_black_smooth", "A wooden guide painted black, smooth.", {
+        "model": ("wood_guide", None, "wood_painted_black_smooth")}, True, None),
+    ("ball_guide_bracket", "A steel bracket holding a ball guide wire, with its clip.", {
+        "model": ("ball_guide_bracket", None, "steel_dirty"),
+        "fixture": ("ball_guide_fixture", None, "steel_dirty")}, True, None),
+    ("wpc_trough", "A WPC ball trough, under the playfield.", {
+        "model": ("wpc_trough", "model", "steel"), "rubber": ("wpc_trough", "rubber", "rubber_blue")},
+     False, None),
 ]
 #: Hardware, the ball passing through: (kit, comment, part).
 HARDWARE = [
@@ -634,6 +688,22 @@ def lane_guide(name, comment, part, material, apart, post):
     return wrap(name, comment, "Ornament", blocks)
 
 
+def fitting(name, comment, slots, collidable, posts):
+    visual = [slot(k, model(part, role) if role else part, mat) for k, (part, role, mat) in slots.items()]
+    item = ['                        kind: "Ornament",', "                        center: (x: 0.0, y: 0.0),"]
+    if not collidable:
+        item.append("                        collidable: false,")
+    blocks = element("guide", item, visual)
+    if posts:
+        post, places = posts
+        for i, (x, y) in enumerate(places):
+            blocks += element("post_%d" % (i + 1), ['                        kind: "Post",',
+                                                    "                        center: (x: %s, y: %s)," % (x, y),
+                                                    "                        radius_mm: %s," % radius(post)],
+                              [slot("body", model(post, "body"), "steel")])
+    return wrap(name, comment, "Ornament", blocks)
+
+
 def hardware(name, comment, part):
     roles = set(PARTS[part].get("slots", {}).values()) or {"model"}
 
@@ -713,6 +783,8 @@ def main():
         kits.append(kicker(*row))
     for row in LANE_GUIDES:
         kits.append(lane_guide(*row))
+    for row in FITTINGS:
+        kits.append(fitting(*row))
     for row in HARDWARE:
         kits.append(hardware(*row))
     for row in BATS:

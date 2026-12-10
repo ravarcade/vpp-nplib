@@ -54,7 +54,8 @@
 #             (ADR-0056); with several roles, the one `collision_role` names
 #   boxes     what the ball meets instead, roughly: boxes in the model's own
 #             frame (mm, +Y down-table, +Z up), each {center, size, tilt_deg
-#             about X, role: the model it goes on where there are several}
+#             about X, turn_deg about Z after it, role: the model it goes on
+#             where there are several}
 #
 # project.ron of each profile's library is written from this: [library] and an
 # asset per model. Nothing else is in it.
@@ -2094,6 +2095,216 @@ mirror_x = true
 kind = "Ornament"
 slot = "model"
 collision = "self"
+
+# --- more lane and inlane guides, rails, ramp ends, wood, trough ---------------
+#
+# The lane guides' EM and single-sided lengths; upstream's opaque lane
+# plastics let half the light through, read as the clear colours here. Not
+# taken: the lined 2 1/8" guide, the plain red one's mesh in the same
+# colour group. The DE/Sega/Stern guide's clear upper is placed
+# as the guide below it is (origin base): upstream shows the upper 12" to
+# the side at the guide's own height. Not taken either: the guide's wire,
+# drawn by geometry nodes the converter reads no mesh from.
+
+[[part]]
+name = "lane_guide_2_1_8_single_em"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 2"1/8 [1"1/2 OC] - SIngle - EM'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "lane_guide_2_3_4_em"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 2"3/4 [2"1/8 OC] - EM'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "lane_guide_2_3_4_single"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 2"3/4 [2"1/8 OC] - Single'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "lane_guide_2_3_4_single_em"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 2"3/4 [2"1/8 OC] - SIngle - EM'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "lane_guide_3_1_8_em"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 3"1/8 [2"1/2 OC] - EM'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "lane_guide_3_1_8_single"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 3"1/8 [2"1/2 OC] - Single'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "lane_guide_3_1_8_single_em"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = 'Lane Guide - 3"1/8 [2"1/2 OC] - SIngle - EM'
+origin = "axis"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "inlane_guide_stern_upper"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - DE Sega Stern - Upper"
+origin = "pivot"
+pivot = "Bottom Lane Guide - DE Sega Stern - Upper"
+pivot_floor = true
+offset_mm = [-47.19, -41.99, 0.14]
+kind = "Ornament"
+slot = "upper"
+collision = "self"
+
+[[part]]
+name = "inlane_guide_stern_upper_mirrored"
+blend_order = true
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - DE Sega Stern - Upper"
+origin = "pivot"
+pivot = "Bottom Lane Guide - DE Sega Stern - Upper"
+pivot_floor = true
+offset_mm = [-47.19, -41.99, 0.14]
+mirror_x = true
+kind = "Ornament"
+slot = "upper"
+collision = "self"
+
+[[part]]
+name = "inlane_guide_metal_1"
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - Metal 1 Hole"
+origin = "pivot"
+pivot = "Bottom Lane Guide - Metal 1 Hole"
+pivot_floor = true
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "inlane_guide_metal_2"
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - Metal 2 Holes"
+origin = "pivot"
+pivot = "Bottom Lane Guide - Metal 2 Holes"
+pivot_floor = true
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "flat_rail"
+blend = "Lane Guides/Guides.blend"
+object = "Flat Rail with brackets"
+origin = "base"
+kind = "Ornament"
+slots = { "Metal - Aluminium Ball Guide" = "rail", "Metal - Aluminium Polished" = "trim", "Metal - Aluminium with AO dirt" = "bracket" }
+# Its band, straight and then round: its model is not closed.
+boxes = [
+    { role = "trim", center = [-20.3, 17.6, 14.1], size = [68.9, 3.0, 28.2], turn_deg = 90.0 },
+    { role = "trim", center = [-16.9, -24.5, 14.1], size = [17.9, 3.0, 28.2], turn_deg = -68.8 },
+    { role = "trim", center = [-7.8, -38.7, 14.1], size = [17.9, 3.0, 28.2], turn_deg = -45.6 },
+    { role = "trim", center = [6.3, -48.2, 14.1], size = [17.9, 3.0, 28.2], turn_deg = -22.3 },
+    { role = "trim", center = [22.9, -51.3, 14.1], size = [17.9, 3.0, 28.2], turn_deg = 0.9 },
+]
+
+[[part]]
+name = "ramp_start_1"
+blend = "Lane Guides/Guides.blend"
+object = "Ramp Start - 1"
+origin = "base"
+kind = "Ornament"
+slots = { "Ramp Start - Metal" = "flap", "Metal - Zinc with AO dirt" = "rivets" }
+
+[[part]]
+name = "ramp_start_2"
+blend = "Lane Guides/Guides.blend"
+object = "Ramp Start - 2"
+origin = "base"
+kind = "Ornament"
+slots = { "Ramp Start - Metal" = "flap", "Metal - Aluminium with AO dirt" = "rivets" }
+
+[[part]]
+name = "ramp_stop_rubber"
+blend = "Lane Guides/Guides.blend"
+object = "Ramp Stop Rubber"
+origin = "base"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "wood_guide"
+blend = "Lane Guides/Guides.blend"
+object = "Wood guide"
+origin = "base"
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "ball_guide_bracket"
+smooth_deg = 40
+blend = "Lane Guides/Guides.blend"
+object = "Ball Guide Bracket"
+origin = "pivot"
+pivot = "Ball Guide Bracket"
+pivot_floor = true
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "ball_guide_fixture"
+smooth_deg = 40
+blend = "Lane Guides/Guides.blend"
+object = "Ball Guide Fixture"
+origin = "pivot"
+pivot = "Ball Guide Bracket"
+pivot_floor = true
+kind = "Ornament"
+slot = "fixture"
+
+[[part]]
+name = "wpc_trough"
+blend = "Lane Guides/Guides.blend"
+object = "WPC Trough"
+origin = "top"
+kind = "Ornament"
+slots = { "Metal - Steel" = "model", "Rubber - Blue" = "rubber" }
 
 # --- flippers: a bat's models in the frame it swings in -----------------------
 #

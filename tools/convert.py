@@ -206,8 +206,8 @@ def write_project(parts, profile, library):
 def box(b):
     """A `boxes` entry of parts.toml as a collision entry (ADR-0056)."""
     vec = lambda v: "(x: %s, y: %s, z: %s)" % tuple(float(c) for c in v)
-    tilt = float(b.get("tilt_deg", 0.0))
-    turn = ", rotation_deg: (x: %s, y: 0.0, z: 0.0)" % tilt if tilt else ""
+    tilt, spin = float(b.get("tilt_deg", 0.0)), float(b.get("turn_deg", 0.0))
+    turn = ", rotation_deg: (x: %s, y: 0.0, z: %s)" % (tilt, spin) if tilt or spin else ""
     return '(kind: "Box", center_mm: %s, size_mm: %s%s)' % (vec(b["center"]), vec(b["size"]), turn)
 
 

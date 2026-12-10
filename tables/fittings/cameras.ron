@@ -1,0 +1,41 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // The whole board, from the player's end.
+        (
+            name: "all",
+            eye: (x: 260.0, y: 1400.0, z: 650.0),
+            target: (x: 260.0, y: 500.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // inlane_guide_stern_upper, inlane_guide_stern_upper_mirrored.
+        (
+            name: "row 180",
+            eye: (x: 260.0, y: 480.0, z: 230.0),
+            target: (x: 260.0, y: 180.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // inlane_guide_metal_1, inlane_guide_metal_2.
+        (
+            name: "row 440",
+            eye: (x: 260.0, y: 740.0, z: 230.0),
+            target: (x: 260.0, y: 440.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flat_rail, ball_guide_bracket, ramp_stop_rubber, wood_guide, wood_guide_black, wood_guide_black_smooth.
+        (
+            name: "row 640",
+            eye: (x: 260.0, y: 940.0, z: 230.0),
+            target: (x: 260.0, y: 640.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // ramp_start_1, ramp_start_2, wpc_trough.
+        (
+            name: "row 780",
+            eye: (x: 260.0, y: 1080.0, z: 230.0),
+            target: (x: 260.0, y: 780.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+    ],
+)

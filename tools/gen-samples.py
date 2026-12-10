@@ -4,8 +4,8 @@ normal strengths, to choose them by eye.
     python tools/gen-samples.py
     ./tools/np.ps1 player --table C:/work/vpp/tables/samples --shot s.png --shot-camera 2
 
-Each row is one material on a part that wears it; the leftmost column is the
-strength the library has now, the rightmost none at all. The table's own
+Each row is one material on a part that wears it, its strength falling from
+the left to none at the right. The table's own
 materials.ron holds the copies, named `<material>_<strength in hundredths>`,
 each the library's entry with only `normal_strength` changed.
 """

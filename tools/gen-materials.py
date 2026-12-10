@@ -139,9 +139,15 @@ def seen(alpha):
     return min(1.0, alpha + DENSER)
 
 
-CLEAR_ALPHA = seen(0.5)
+#: The coloured ones: 200 of 255 (author, on tables/samples).
+CLEAR_ALPHA = 200.0 / 255.0
 COLOURLESS_ALPHA = seen(0.2)
 CLEAR_ROUGHNESS = 0.1
+
+#: The woods' grain, and the black they are painted: 40 of 255 in sRGB, as
+#: linear (author, on tables/samples; 0.01 read as a hole).
+WOOD_NORMAL = "0.3"
+PAINTED_BLACK = (((40.0 / 255.0 + 0.055) / 1.055) ** 2.4,) * 3
 
 
 #: A bumper's own: (comment, linear colour, roughness, alpha, backlight).
@@ -178,11 +184,12 @@ def rgba(lin, a=1.0):
 
 #: Wear: upstream's scratches as a normal map and its speckles as roughness
 #: (gen-textures.py), laid on the surface's own millimetres. (normal
-#: strength, speckled, mm a picture) by family; None wears nothing.
+#: strength, speckled, mm a picture) by family; None wears nothing. The
+#: strengths are the author's, chosen on tables/samples (gen-samples.py).
 WEAR = {
-    "metal": (0.35, True, 60.0),
-    "plastic": (0.2, True, 80.0),
-    "clear": (0.12, False, 80.0),
+    "metal": (0.02, True, 60.0),
+    "plastic": (0.02, True, 80.0),
+    "clear": (0.03, False, 80.0),
     "rubber": (None, True, 50.0),
 }
 
@@ -322,18 +329,18 @@ def main():
     out.append("        // --- wood, wire, glass: upstream's shared materials " + "-" * 19)
     out.append(entry("wood_playfield", "A playfield's maple, lacquered: upstream's maple picture at its own pitch.", [
         ("albedo", rgba((1.0, 1.0, 1.0))), ("albedo_texture", '"wood_maple"'), ("metallic", "0.0"),
-        ("roughness", "0.45"), ("clearcoat", "0.25"), ("clearcoat_roughness", "0.1"),
+        ("roughness", "0.45"), ("clearcoat", "0.65"), ("clearcoat_roughness", "0.1"),
         ("texture_size_mm", "(x: %.1f, y: %.1f)" % MAPLE_MM)]))
     out.append(entry("wood_wall", "Bare maple with a plywood's grain: a wooden wall or guide.", [
         ("albedo", rgba((1.0, 1.0, 1.0))), ("albedo_texture", '"wood_maple"'), ("normal_texture", '"wood_plywood_n"'),
-        ("normal_strength", "3.0"), ("metallic", "0.0"), ("roughness", "0.25"), ("clearcoat", "0.075"),
+        ("normal_strength", WOOD_NORMAL), ("metallic", "0.0"), ("roughness", "0.25"), ("clearcoat", "0.075"),
         ("texture_size_mm", "(x: %.1f, y: %.1f)" % MAPLE_MM)]))
     out.append(entry("wood_painted_black", "Wood painted black over planks: a cabinet, a wooden guide.", [
-        ("albedo", rgba((0.01, 0.01, 0.01))), ("normal_texture", '"wood_planks_n"'), ("normal_strength", "3.0"),
+        ("albedo", rgba(PAINTED_BLACK)), ("normal_texture", '"wood_planks_n"'), ("normal_strength", WOOD_NORMAL),
         ("roughness_texture", '"wood_planks_rough"'), ("metallic", "0.0"), ("roughness", "1.0"),
         ("clearcoat", "0.075"), ("clearcoat_roughness", "0.25"), ("texture_size_mm", "(x: 600.0, y: 600.0)")]))
     out.append(entry("wood_painted_black_smooth", "Wood painted black, smoother, its grain showing through.", [
-        ("albedo", rgba((0.01, 0.01, 0.01))), ("normal_texture", '"wood_kitchen_n"'), ("normal_strength", "3.0"),
+        ("albedo", rgba(PAINTED_BLACK)), ("normal_texture", '"wood_kitchen_n"'), ("normal_strength", WOOD_NORMAL),
         ("metallic", "0.0"), ("roughness", "0.25"), ("clearcoat", "0.075"), ("clearcoat_roughness", "0.25"),
         ("texture_size_mm", "(x: 600.0, y: 600.0)")]))
     for colour, lin in WIRE_COLOURS.items():

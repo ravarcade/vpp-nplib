@@ -10,3 +10,6 @@
 
 # `np svg` output beside the table it draws.
 /tables/*.svg
+
+# Python bytecode, when a tool imports another.
+__pycache__/

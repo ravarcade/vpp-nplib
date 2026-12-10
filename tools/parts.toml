@@ -559,6 +559,53 @@ origin = "axis"
 kind = "Bumper"
 slots = { "Plastic - Black Glossy" = "cap", "Bumper - Plastic White" = "dome" }
 
+# --- slingshots: the arm a rubber kicks with, the switch it reports by ------
+#
+# Each stands in Neopin's frame at its node: the origin the foot of its face,
+# the face toward the band (Neopin's +Y, Blender's -Y here), upstream's z = 0
+# the playfield. An arm's face is taken where the band runs, 14 mm up; the
+# leaf switch's is its tallest blade, the one the band presses.
+
+[[part]]
+name = "sling_arm_plastic"
+blend = "Switches/Switches.blend"
+object = 'PlasticTipSlingArm'
+origin = "axis"
+turn_deg = -90
+offset_mm = [0, 3.38, 0]
+kind = "Rubber"
+slots = { "Metal - Steel with AO dirt" = "kicker", "Plastic - White Sling" = "kicker_tip" }
+
+[[part]]
+name = "sling_arm_bally_em"
+blend = "Switches/Switches.blend"
+object = 'BallyEMSlingArm'
+origin = "axis"
+turn_deg = -90
+offset_mm = [-3.81, 1.9, 0]
+kind = "Rubber"
+slot = "kicker"
+
+[[part]]
+name = "sling_arm_gottlieb_em"
+blend = "Switches/Switches.blend"
+object = 'GottliebEMSlingArm'
+origin = "axis"
+turn_deg = -90
+offset_mm = [0, 0.53, 0]
+kind = "Rubber"
+slot = "kicker"
+
+[[part]]
+name = "sling_switch"
+blend = "Switches/Switches.blend"
+object = 'Switch - Slingshot leaf switch'
+origin = "axis"
+turn_deg = 180
+offset_mm = [0, 2.37, 0]
+kind = "Rubber"
+slot = "detector"
+
 # --- gates and spinners: each part on its axis ------------------------------
 #
 # The plate (a flap, a wire) and its bracket share one origin, the axis the

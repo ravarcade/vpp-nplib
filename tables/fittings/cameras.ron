@@ -5,8 +5,8 @@
         // The whole board, from the player's end.
         (
             name: "all",
-            eye: (x: 260.0, y: 2080.0, z: 650.0),
-            target: (x: 260.0, y: 840.0, z: 0.0),
+            eye: (x: 260.0, y: 2240.0, z: 650.0),
+            target: (x: 260.0, y: 920.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // inlane_guide_stern_upper, inlane_guide_stern_upper_mirrored.
@@ -77,6 +77,13 @@
             name: "row 1460",
             eye: (x: 260.0, y: 1760.0, z: 230.0),
             target: (x: 260.0, y: 1460.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // slingshot_left, slingshot_right, slingshot_bally_em_left, slingshot_bally_em_right, slingshot_gottlieb_em_left, slingshot_gottlieb_em_right.
+        (
+            name: "row 1620",
+            eye: (x: 260.0, y: 1920.0, z: 230.0),
+            target: (x: 260.0, y: 1620.0, z: 0.0),
             fov_deg: 45.0,
         ),
     ],

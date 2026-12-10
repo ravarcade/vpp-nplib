@@ -33,6 +33,9 @@ BOARDS = {
         (1330.0, [("scoop_vuk", 150.0), ("scoop_square", 350.0)]),
         (1460.0, [("bumper_clear", 90.0), ("bumper_clear_bulb", 200.0), ("bumper_clear_led", 310.0),
                   ("bumper_clear_led_upper", 420.0)]),
+        (1620.0, [("slingshot_left", 30.0), ("slingshot_right", 140.0), ("slingshot_bally_em_left", 190.0),
+                  ("slingshot_bally_em_right", 300.0), ("slingshot_gottlieb_em_left", 350.0),
+                  ("slingshot_gottlieb_em_right", 460.0)]),
     ]),
     "bats": (520.0, [
         (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),
@@ -92,6 +95,13 @@ def stamp(kits, name, x, y):
             c = re.match(r'(\s*)center: \(x: ([-\d.]+), y: ([-\d.]+)\),', line)
             if c:
                 line = "%scenter: (x: %.3f, y: %.3f)," % (c.group(1), x + float(c.group(2)), y + float(c.group(3)))
+            if line.lstrip().startswith("(at: "):
+                # A band's own node, and where its kicker throws it: in the
+                # table's frame. A cutout's outline is in its node's, and stays.
+                line = re.sub(r'(at|thrown): \(x: ([-\d.]+), y: ([-\d.]+)\)',
+                              lambda m: "%s: (x: %.3f, y: %.3f)" % (m.group(1), x + float(m.group(2)),
+                                                                   y + float(m.group(3))), line)
+            line = re.sub(r'\(post: "(\w+)"\)', r'(post: "%s_\1")' % name, line)
             line = re.sub(r'(style|physics_profile): "(\w+)"', r'\1: "vpp::\2"', line)
             lines.append(line)
         shown = [re.sub(r'(mesh|material): "(\w+)"', r'\1: "vpp::\2"', v) for v in visual]

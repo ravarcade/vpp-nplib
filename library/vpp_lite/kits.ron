@@ -1995,6 +1995,488 @@
                 ),
             },
         ),
+        // A left slingshot: a white rubber on three posts, a plastic-tipped arm, two leaf switches.
+        "slingshot_left": (
+            category: "Rubber",
+            elements: {
+                "rubber": (
+                    item: (
+                        kind: "Rubber",
+                        shape: (kind: "Polygon", alpha: 1.0, points: [
+                            (at: (x: -11.45, y: -55.0)),
+                            (at: (x: -11.273, y: -57.004), smooth: true),
+                            (at: (x: -8.731, y: -62.408), smooth: true),
+                            (at: (x: -1.864, y: -66.297), smooth: true),
+                            (at: (x: 5.888, y: -64.82), smooth: true),
+                            (at: (x: 10.032, y: -60.52), smooth: true),
+                            (at: (x: 10.843, y: -58.679), thrown: (x: 10.989, y: -58.758)),
+                            (at: (x: 19.203, y: -34.039), role: "Detect", thrown: (x: 23.235, y: -36.23)),
+                            (at: (x: 27.273, y: -10.255), thrown: (x: 35.497, y: -13.045)),
+                            (at: (x: 29.843, y: -2.679), smooth: true, role: "Kick", thrown: (x: 39.313, y: -5.892)),
+                            (at: (x: 32.413, y: 4.897), thrown: (x: 40.638, y: 2.106)),
+                            (at: (x: 40.483, y: 28.681), role: "Detect", thrown: (x: 45.016, y: 27.967)),
+                            (at: (x: 48.843, y: 53.321), thrown: (x: 49.007, y: 53.295)),
+                            (at: (x: 49.285, y: 55.064), smooth: true),
+                            (at: (x: 48.932, y: 60.404), smooth: true),
+                            (at: (x: 44.839, y: 66.184), smooth: true),
+                            (at: (x: 38.128, y: 68.449), smooth: true),
+                            (at: (x: 32.911, y: 67.257), smooth: true),
+                            (at: (x: 31.368, y: 66.334)),
+                            (at: (x: -6.632, y: 39.334)),
+                            (at: (x: -8.647, y: 37.505), smooth: true),
+                            (at: (x: -11.127, y: 32.702), smooth: true),
+                            (at: (x: -11.45, y: 30.0)),
+                        ]),
+                        radius_mm: 2.5,
+                        axis_mm: 14.0,
+                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),
+                        reshape: true,
+                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -7.0, y: -12.0)), (at: (x: 7.0, y: -12.0)), (at: (x: 7.0, y: 4.0)), (at: (x: -7.0, y: 4.0))]))),
+                        detector: (offset_mm: 3.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -5.0, y: -7.0)), (at: (x: 5.0, y: -7.0)), (at: (x: 5.0, y: 2.0)), (at: (x: -5.0, y: 2.0))]))),
+                        pegs: [(post: "post_top"), (post: "post_inner"), (post: "post_outer")],
+                    ),
+                    visual: {
+                        "rubber": (material: "rubber_white"),
+                        "kicker": (mesh: "sling_arm_plastic_kicker", material: "steel_dirty"),
+                        "kicker_tip": (mesh: "sling_arm_plastic_kicker_tip", material: "plastic_white", bind: (effect: "Ride")),
+                        "detector": (mesh: "sling_switch", material: "steel_dirty"),
+                        "kicker_cutout": (material: "wood_cut"),
+                        "detector_cutout": (material: "wood_cut"),
+                    },
+                ),
+                "post_top": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -55.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_outer": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 30.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_inner": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 38.0, y: 57.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A right slingshot: a white rubber on three posts, a plastic-tipped arm, two leaf switches.
+        "slingshot_right": (
+            category: "Rubber",
+            elements: {
+                "rubber": (
+                    item: (
+                        kind: "Rubber",
+                        shape: (kind: "Polygon", alpha: 1.0, points: [
+                            (at: (x: 11.45, y: 30.0)),
+                            (at: (x: 11.127, y: 32.702), smooth: true),
+                            (at: (x: 8.647, y: 37.505), smooth: true),
+                            (at: (x: 6.632, y: 39.334)),
+                            (at: (x: -31.368, y: 66.334)),
+                            (at: (x: -32.911, y: 67.257), smooth: true),
+                            (at: (x: -38.128, y: 68.449), smooth: true),
+                            (at: (x: -44.839, y: 66.184), smooth: true),
+                            (at: (x: -48.932, y: 60.404), smooth: true),
+                            (at: (x: -49.285, y: 55.064), smooth: true),
+                            (at: (x: -48.843, y: 53.321), thrown: (x: -49.007, y: 53.295)),
+                            (at: (x: -40.483, y: 28.681), role: "Detect", thrown: (x: -45.016, y: 27.967)),
+                            (at: (x: -32.413, y: 4.897), thrown: (x: -40.638, y: 2.106)),
+                            (at: (x: -29.843, y: -2.679), smooth: true, role: "Kick", thrown: (x: -39.313, y: -5.892)),
+                            (at: (x: -27.273, y: -10.255), thrown: (x: -35.497, y: -13.045)),
+                            (at: (x: -19.203, y: -34.039), role: "Detect", thrown: (x: -23.235, y: -36.23)),
+                            (at: (x: -10.843, y: -58.679), thrown: (x: -10.989, y: -58.758)),
+                            (at: (x: -10.032, y: -60.52), smooth: true),
+                            (at: (x: -5.888, y: -64.82), smooth: true),
+                            (at: (x: 1.864, y: -66.297), smooth: true),
+                            (at: (x: 8.731, y: -62.408), smooth: true),
+                            (at: (x: 11.273, y: -57.004), smooth: true),
+                            (at: (x: 11.45, y: -55.0)),
+                        ]),
+                        radius_mm: 2.5,
+                        axis_mm: 14.0,
+                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),
+                        reshape: true,
+                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -7.0, y: -12.0)), (at: (x: 7.0, y: -12.0)), (at: (x: 7.0, y: 4.0)), (at: (x: -7.0, y: 4.0))]))),
+                        detector: (offset_mm: 3.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -5.0, y: -7.0)), (at: (x: 5.0, y: -7.0)), (at: (x: 5.0, y: 2.0)), (at: (x: -5.0, y: 2.0))]))),
+                        pegs: [(post: "post_outer"), (post: "post_inner"), (post: "post_top")],
+                    ),
+                    visual: {
+                        "rubber": (material: "rubber_white"),
+                        "kicker": (mesh: "sling_arm_plastic_kicker", material: "steel_dirty"),
+                        "kicker_tip": (mesh: "sling_arm_plastic_kicker_tip", material: "plastic_white", bind: (effect: "Ride")),
+                        "detector": (mesh: "sling_switch", material: "steel_dirty"),
+                        "kicker_cutout": (material: "wood_cut"),
+                        "detector_cutout": (material: "wood_cut"),
+                    },
+                ),
+                "post_top": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -0.0, y: -55.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_outer": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -0.0, y: 30.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_inner": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -38.0, y: 57.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A left slingshot kicked by a Bally EM arm.
+        "slingshot_bally_em_left": (
+            category: "Rubber",
+            elements: {
+                "rubber": (
+                    item: (
+                        kind: "Rubber",
+                        shape: (kind: "Polygon", alpha: 1.0, points: [
+                            (at: (x: -11.45, y: -55.0)),
+                            (at: (x: -11.273, y: -57.004), smooth: true),
+                            (at: (x: -8.731, y: -62.408), smooth: true),
+                            (at: (x: -1.864, y: -66.297), smooth: true),
+                            (at: (x: 5.888, y: -64.82), smooth: true),
+                            (at: (x: 10.032, y: -60.52), smooth: true),
+                            (at: (x: 10.843, y: -58.679), thrown: (x: 10.989, y: -58.758)),
+                            (at: (x: 19.203, y: -34.039), role: "Detect", thrown: (x: 23.235, y: -36.23)),
+                            (at: (x: 27.273, y: -10.255), thrown: (x: 35.497, y: -13.045)),
+                            (at: (x: 29.843, y: -2.679), smooth: true, role: "Kick", thrown: (x: 39.313, y: -5.892)),
+                            (at: (x: 32.413, y: 4.897), thrown: (x: 40.638, y: 2.106)),
+                            (at: (x: 40.483, y: 28.681), role: "Detect", thrown: (x: 45.016, y: 27.967)),
+                            (at: (x: 48.843, y: 53.321), thrown: (x: 49.007, y: 53.295)),
+                            (at: (x: 49.285, y: 55.064), smooth: true),
+                            (at: (x: 48.932, y: 60.404), smooth: true),
+                            (at: (x: 44.839, y: 66.184), smooth: true),
+                            (at: (x: 38.128, y: 68.449), smooth: true),
+                            (at: (x: 32.911, y: 67.257), smooth: true),
+                            (at: (x: 31.368, y: 66.334)),
+                            (at: (x: -6.632, y: 39.334)),
+                            (at: (x: -8.647, y: 37.505), smooth: true),
+                            (at: (x: -11.127, y: 32.702), smooth: true),
+                            (at: (x: -11.45, y: 30.0)),
+                        ]),
+                        radius_mm: 2.5,
+                        axis_mm: 14.0,
+                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),
+                        reshape: true,
+                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -7.0, y: -12.0)), (at: (x: 7.0, y: -12.0)), (at: (x: 7.0, y: 4.0)), (at: (x: -7.0, y: 4.0))]))),
+                        detector: (offset_mm: 3.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -5.0, y: -7.0)), (at: (x: 5.0, y: -7.0)), (at: (x: 5.0, y: 2.0)), (at: (x: -5.0, y: 2.0))]))),
+                        pegs: [(post: "post_top"), (post: "post_inner"), (post: "post_outer")],
+                    ),
+                    visual: {
+                        "rubber": (material: "rubber_white"),
+                        "kicker": (mesh: "sling_arm_bally_em", material: "steel_dirty"),
+                        "detector": (mesh: "sling_switch", material: "steel_dirty"),
+                        "kicker_cutout": (material: "wood_cut"),
+                        "detector_cutout": (material: "wood_cut"),
+                    },
+                ),
+                "post_top": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -55.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_outer": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 30.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_inner": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 38.0, y: 57.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A right slingshot kicked by a Bally EM arm.
+        "slingshot_bally_em_right": (
+            category: "Rubber",
+            elements: {
+                "rubber": (
+                    item: (
+                        kind: "Rubber",
+                        shape: (kind: "Polygon", alpha: 1.0, points: [
+                            (at: (x: 11.45, y: 30.0)),
+                            (at: (x: 11.127, y: 32.702), smooth: true),
+                            (at: (x: 8.647, y: 37.505), smooth: true),
+                            (at: (x: 6.632, y: 39.334)),
+                            (at: (x: -31.368, y: 66.334)),
+                            (at: (x: -32.911, y: 67.257), smooth: true),
+                            (at: (x: -38.128, y: 68.449), smooth: true),
+                            (at: (x: -44.839, y: 66.184), smooth: true),
+                            (at: (x: -48.932, y: 60.404), smooth: true),
+                            (at: (x: -49.285, y: 55.064), smooth: true),
+                            (at: (x: -48.843, y: 53.321), thrown: (x: -49.007, y: 53.295)),
+                            (at: (x: -40.483, y: 28.681), role: "Detect", thrown: (x: -45.016, y: 27.967)),
+                            (at: (x: -32.413, y: 4.897), thrown: (x: -40.638, y: 2.106)),
+                            (at: (x: -29.843, y: -2.679), smooth: true, role: "Kick", thrown: (x: -39.313, y: -5.892)),
+                            (at: (x: -27.273, y: -10.255), thrown: (x: -35.497, y: -13.045)),
+                            (at: (x: -19.203, y: -34.039), role: "Detect", thrown: (x: -23.235, y: -36.23)),
+                            (at: (x: -10.843, y: -58.679), thrown: (x: -10.989, y: -58.758)),
+                            (at: (x: -10.032, y: -60.52), smooth: true),
+                            (at: (x: -5.888, y: -64.82), smooth: true),
+                            (at: (x: 1.864, y: -66.297), smooth: true),
+                            (at: (x: 8.731, y: -62.408), smooth: true),
+                            (at: (x: 11.273, y: -57.004), smooth: true),
+                            (at: (x: 11.45, y: -55.0)),
+                        ]),
+                        radius_mm: 2.5,
+                        axis_mm: 14.0,
+                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),
+                        reshape: true,
+                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -7.0, y: -12.0)), (at: (x: 7.0, y: -12.0)), (at: (x: 7.0, y: 4.0)), (at: (x: -7.0, y: 4.0))]))),
+                        detector: (offset_mm: 3.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -5.0, y: -7.0)), (at: (x: 5.0, y: -7.0)), (at: (x: 5.0, y: 2.0)), (at: (x: -5.0, y: 2.0))]))),
+                        pegs: [(post: "post_outer"), (post: "post_inner"), (post: "post_top")],
+                    ),
+                    visual: {
+                        "rubber": (material: "rubber_white"),
+                        "kicker": (mesh: "sling_arm_bally_em", material: "steel_dirty"),
+                        "detector": (mesh: "sling_switch", material: "steel_dirty"),
+                        "kicker_cutout": (material: "wood_cut"),
+                        "detector_cutout": (material: "wood_cut"),
+                    },
+                ),
+                "post_top": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -0.0, y: -55.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_outer": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -0.0, y: 30.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_inner": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -38.0, y: 57.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A left slingshot kicked by a Gottlieb EM arm.
+        "slingshot_gottlieb_em_left": (
+            category: "Rubber",
+            elements: {
+                "rubber": (
+                    item: (
+                        kind: "Rubber",
+                        shape: (kind: "Polygon", alpha: 1.0, points: [
+                            (at: (x: -11.45, y: -55.0)),
+                            (at: (x: -11.273, y: -57.004), smooth: true),
+                            (at: (x: -8.731, y: -62.408), smooth: true),
+                            (at: (x: -1.864, y: -66.297), smooth: true),
+                            (at: (x: 5.888, y: -64.82), smooth: true),
+                            (at: (x: 10.032, y: -60.52), smooth: true),
+                            (at: (x: 10.843, y: -58.679), thrown: (x: 10.989, y: -58.758)),
+                            (at: (x: 19.203, y: -34.039), role: "Detect", thrown: (x: 23.235, y: -36.23)),
+                            (at: (x: 27.273, y: -10.255), thrown: (x: 35.497, y: -13.045)),
+                            (at: (x: 29.843, y: -2.679), smooth: true, role: "Kick", thrown: (x: 39.313, y: -5.892)),
+                            (at: (x: 32.413, y: 4.897), thrown: (x: 40.638, y: 2.106)),
+                            (at: (x: 40.483, y: 28.681), role: "Detect", thrown: (x: 45.016, y: 27.967)),
+                            (at: (x: 48.843, y: 53.321), thrown: (x: 49.007, y: 53.295)),
+                            (at: (x: 49.285, y: 55.064), smooth: true),
+                            (at: (x: 48.932, y: 60.404), smooth: true),
+                            (at: (x: 44.839, y: 66.184), smooth: true),
+                            (at: (x: 38.128, y: 68.449), smooth: true),
+                            (at: (x: 32.911, y: 67.257), smooth: true),
+                            (at: (x: 31.368, y: 66.334)),
+                            (at: (x: -6.632, y: 39.334)),
+                            (at: (x: -8.647, y: 37.505), smooth: true),
+                            (at: (x: -11.127, y: 32.702), smooth: true),
+                            (at: (x: -11.45, y: 30.0)),
+                        ]),
+                        radius_mm: 2.5,
+                        axis_mm: 14.0,
+                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),
+                        reshape: true,
+                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -7.0, y: -12.0)), (at: (x: 7.0, y: -12.0)), (at: (x: 7.0, y: 4.0)), (at: (x: -7.0, y: 4.0))]))),
+                        detector: (offset_mm: 3.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -5.0, y: -7.0)), (at: (x: 5.0, y: -7.0)), (at: (x: 5.0, y: 2.0)), (at: (x: -5.0, y: 2.0))]))),
+                        pegs: [(post: "post_top"), (post: "post_inner"), (post: "post_outer")],
+                    ),
+                    visual: {
+                        "rubber": (material: "rubber_white"),
+                        "kicker": (mesh: "sling_arm_gottlieb_em", material: "steel_dirty"),
+                        "detector": (mesh: "sling_switch", material: "steel_dirty"),
+                        "kicker_cutout": (material: "wood_cut"),
+                        "detector_cutout": (material: "wood_cut"),
+                    },
+                ),
+                "post_top": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: -55.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_outer": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 0.0, y: 30.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_inner": (
+                    item: (
+                        kind: "Post",
+                        center: (x: 38.0, y: 57.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A right slingshot kicked by a Gottlieb EM arm.
+        "slingshot_gottlieb_em_right": (
+            category: "Rubber",
+            elements: {
+                "rubber": (
+                    item: (
+                        kind: "Rubber",
+                        shape: (kind: "Polygon", alpha: 1.0, points: [
+                            (at: (x: 11.45, y: 30.0)),
+                            (at: (x: 11.127, y: 32.702), smooth: true),
+                            (at: (x: 8.647, y: 37.505), smooth: true),
+                            (at: (x: 6.632, y: 39.334)),
+                            (at: (x: -31.368, y: 66.334)),
+                            (at: (x: -32.911, y: 67.257), smooth: true),
+                            (at: (x: -38.128, y: 68.449), smooth: true),
+                            (at: (x: -44.839, y: 66.184), smooth: true),
+                            (at: (x: -48.932, y: 60.404), smooth: true),
+                            (at: (x: -49.285, y: 55.064), smooth: true),
+                            (at: (x: -48.843, y: 53.321), thrown: (x: -49.007, y: 53.295)),
+                            (at: (x: -40.483, y: 28.681), role: "Detect", thrown: (x: -45.016, y: 27.967)),
+                            (at: (x: -32.413, y: 4.897), thrown: (x: -40.638, y: 2.106)),
+                            (at: (x: -29.843, y: -2.679), smooth: true, role: "Kick", thrown: (x: -39.313, y: -5.892)),
+                            (at: (x: -27.273, y: -10.255), thrown: (x: -35.497, y: -13.045)),
+                            (at: (x: -19.203, y: -34.039), role: "Detect", thrown: (x: -23.235, y: -36.23)),
+                            (at: (x: -10.843, y: -58.679), thrown: (x: -10.989, y: -58.758)),
+                            (at: (x: -10.032, y: -60.52), smooth: true),
+                            (at: (x: -5.888, y: -64.82), smooth: true),
+                            (at: (x: 1.864, y: -66.297), smooth: true),
+                            (at: (x: 8.731, y: -62.408), smooth: true),
+                            (at: (x: 11.273, y: -57.004), smooth: true),
+                            (at: (x: 11.45, y: -55.0)),
+                        ]),
+                        radius_mm: 2.5,
+                        axis_mm: 14.0,
+                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),
+                        reshape: true,
+                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -7.0, y: -12.0)), (at: (x: 7.0, y: -12.0)), (at: (x: 7.0, y: 4.0)), (at: (x: -7.0, y: 4.0))]))),
+                        detector: (offset_mm: 3.0, cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))], shape: (kind: "Polygon", points: [(at: (x: -5.0, y: -7.0)), (at: (x: 5.0, y: -7.0)), (at: (x: 5.0, y: 2.0)), (at: (x: -5.0, y: 2.0))]))),
+                        pegs: [(post: "post_outer"), (post: "post_inner"), (post: "post_top")],
+                    ),
+                    visual: {
+                        "rubber": (material: "rubber_white"),
+                        "kicker": (mesh: "sling_arm_gottlieb_em", material: "steel_dirty"),
+                        "detector": (mesh: "sling_switch", material: "steel_dirty"),
+                        "kicker_cutout": (material: "wood_cut"),
+                        "detector_cutout": (material: "wood_cut"),
+                    },
+                ),
+                "post_top": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -0.0, y: -55.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_outer": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -0.0, y: 30.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_inner": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -38.0, y: 57.0),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
         // A lane guide 2 1/8" long, clear red, on two posts 1 1/2" apart.
         "lane_guide_2_1_8": (
             category: "Ornament",

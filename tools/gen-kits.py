@@ -75,6 +75,65 @@ RUBBER_POSTS = [
 ]
 
 
+#: Slingshots: a rubber round three 1 1/4" posts, kicked by an arm behind its
+#: long run and reporting by a leaf switch near each end. (kit, comment, side,
+#: arm slots as (slot, part, role, material, bind))
+SLINGSHOTS = [
+    ("slingshot_left", "A left slingshot: a white rubber on three posts, a plastic-tipped arm, two leaf switches.",
+     1, [("kicker", "sling_arm_plastic", "kicker", "steel_dirty", None),
+         ("kicker_tip", "sling_arm_plastic", "kicker_tip", "plastic_white", "Ride")]),
+    ("slingshot_right", "A right slingshot: a white rubber on three posts, a plastic-tipped arm, two leaf switches.",
+     -1, [("kicker", "sling_arm_plastic", "kicker", "steel_dirty", None),
+          ("kicker_tip", "sling_arm_plastic", "kicker_tip", "plastic_white", "Ride")]),
+    ("slingshot_bally_em_left", "A left slingshot kicked by a Bally EM arm.", 1,
+     [("kicker", "sling_arm_bally_em", None, "steel_dirty", None)]),
+    ("slingshot_bally_em_right", "A right slingshot kicked by a Bally EM arm.", -1,
+     [("kicker", "sling_arm_bally_em", None, "steel_dirty", None)]),
+    ("slingshot_gottlieb_em_left", "A left slingshot kicked by a Gottlieb EM arm.", 1,
+     [("kicker", "sling_arm_gottlieb_em", None, "steel_dirty", None)]),
+    ("slingshot_gottlieb_em_right", "A right slingshot kicked by a Gottlieb EM arm.", -1,
+     [("kicker", "sling_arm_gottlieb_em", None, "steel_dirty", None)]),
+]
+
+#: The left slingshot's three posts, and its band as Neopin's reshape lays it
+#: round them (np_build::reshaped, the editor's reshape): (x, y, smooth, role,
+#: thrown). The right one is its mirror. With reshape on, the editor lays it
+#: again whenever a post moves.
+SLING_POSTS = [("post_top", (0.0, -55.0)), ("post_outer", (0.0, 30.0)), ("post_inner", (38.0, 57.0))]
+SLING_PEGS = ["post_top", "post_inner", "post_outer"]
+SLING_BAND = [
+    (-11.45, -55.0, False, None, None),
+    (-11.273, -57.004, True, None, None),
+    (-8.731, -62.408, True, None, None),
+    (-1.864, -66.297, True, None, None),
+    (5.888, -64.82, True, None, None),
+    (10.032, -60.52, True, None, None),
+    (10.843, -58.679, False, None, (10.989, -58.758)),
+    (19.203, -34.039, False, 'Detect', (23.235, -36.23)),
+    (27.273, -10.255, False, None, (35.497, -13.045)),
+    (29.843, -2.679, True, 'Kick', (39.313, -5.892)),
+    (32.413, 4.897, False, None, (40.638, 2.106)),
+    (40.483, 28.681, False, 'Detect', (45.016, 27.967)),
+    (48.843, 53.321, False, None, (49.007, 53.295)),
+    (49.285, 55.064, True, None, None),
+    (48.932, 60.404, True, None, None),
+    (44.839, 66.184, True, None, None),
+    (38.128, 68.449, True, None, None),
+    (32.911, 67.257, True, None, None),
+    (31.368, 66.334, False, None, None),
+    (-6.632, 39.334, False, None, None),
+    (-8.647, 37.505, True, None, None),
+    (-11.127, 32.702, True, None, None),
+    (-11.45, 30.0, False, None, None),
+]
+
+#: The holes the arm and the switches rise through, in their frames at the
+#: node: +y toward the band. Round the arm's sweep, round the switch's blades.
+SLING_ARM_HOLE = [(-7.0, -12.0), (7.0, -12.0), (7.0, 4.0), (-7.0, 4.0)]
+SLING_SWITCH_HOLE = [(-5.0, -7.0), (5.0, -7.0), (5.0, 2.0), (-5.0, 2.0)]
+CUT_EDGE = "edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]"
+
+
 #: Bumpers: the body each era's caps sit on, and the kits. A kit's slots are
 #: (slot, part, role, material); the element takes the body's measurements and
 #: the skirt's and ring's radii. (kit, comment, body part, slots)
@@ -756,6 +815,50 @@ def insert(name, comment, part, colour):
         '                        "cutout": (material: "insert_wall"),']))
 
 
+def slingshot(name, comment, side, arm):
+    band = [(side * x, y, smooth, role, thrown and (side * thrown[0], thrown[1]))
+            for x, y, smooth, role, thrown in SLING_BAND]
+    pegs = SLING_PEGS
+    if side < 0:
+        # Mirrored, the band runs the other way round.
+        band, pegs = band[::-1], pegs[::-1]
+
+    def node(x, y, smooth, role, thrown):
+        out = "(at: (x: %s, y: %s)" % (x, y)
+        out += ", smooth: true" if smooth else ""
+        out += ', role: "%s"' % role if role else ""
+        out += ", thrown: (x: %s, y: %s)" % thrown if thrown else ""
+        return "                            %s)," % out
+
+    def hole(points):
+        return "cutout: (%s, shape: (kind: \"Polygon\", points: [%s]))" % (
+            CUT_EDGE, ", ".join("(at: (x: %s, y: %s))" % p for p in points))
+
+    item = ['                        kind: "Rubber",',
+            '                        shape: (kind: "Polygon", alpha: 1.0, points: [',
+            *[node(*n) for n in band],
+            "                        ]),",
+            "                        radius_mm: 2.5,",
+            "                        axis_mm: 14.0,",
+            "                        section: (width_mm: 5.0, height_mm: 8.0, corner_mm: 2.5),",
+            "                        reshape: true,",
+            "                        kicker: (offset_mm: 3.0, pivot_depth_mm: 20.0, %s)," % hole(SLING_ARM_HOLE),
+            "                        detector: (offset_mm: 3.0, %s)," % hole(SLING_SWITCH_HOLE),
+            "                        pegs: [%s]," % ", ".join('(post: "%s")' % p for p in pegs)]
+    visual = ['                        "rubber": (material: "rubber_white"),',
+              *[slot(s, model(part, role) if role else part, mat, bind) for s, part, role, mat, bind in arm],
+              slot("detector", "sling_switch", "steel_dirty"),
+              '                        "kicker_cutout": (material: "wood_cut"),',
+              '                        "detector_cutout": (material: "wood_cut"),']
+    blocks = element("rubber", item, visual)
+    for key, (x, y) in SLING_POSTS:
+        blocks += element(key, ['                        kind: "Post",',
+                                "                        center: (x: %s, y: %s)," % (side * x, y),
+                                "                        radius_mm: %s," % radius("post_round_1_1_4")],
+                          [slot("body", model("post_round_1_1_4", "body"), "steel")])
+    return wrap(name, comment, "Rubber", blocks)
+
+
 def lane_guide(name, comment, part, material, apart, post):
     visual = [slot("model", model(part, "model"), material)]
     if "socket" in set(PARTS[part].get("slots", {}).values()):
@@ -864,6 +967,8 @@ def main():
         kits.append(standing_target(*row))
     for row in KICKERS:
         kits.append(kicker(*row))
+    for row in SLINGSHOTS:
+        kits.append(slingshot(*row))
     for row in LANE_GUIDES:
         kits.append(lane_guide(*row))
     for row in FITTINGS:

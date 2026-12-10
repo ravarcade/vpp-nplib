@@ -1298,7 +1298,7 @@ object = "Insert - Rollover - 1\""
 origin = "axis"
 subsurf = 0
 outline_of = "lens"
-split_top = { role = "lens", under = "facets", top_uv = true, sink = "wall", clear = "wall" }
+split_top = { role = "lens", under = "facets", flip = true, top_uv = true, sink = "wall", clear = "wall" }
 blend_order = true
 kind = "Insert"
 slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }

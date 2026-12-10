@@ -6,10 +6,12 @@
 Neopin meets a bat as a base circle at the pivot, an end circle `length_mm`
 along +X, and their outer tangents. Each left-hand bat's models (its core,
 rubber and text, as the converter wrote them into library/vpp/assets) are
-seen from above; their outline is what the ball would touch, and the three
-numbers are the least-squares fit of that shape to it. The right hand takes
-the same numbers. Tables already carrying a bat are not touched: re-stamp or
-edit them.
+seen from above; their outline is what the ball touches, so the shape is
+fitted round it: as close as it can lie with none of the outline outside
+(the rubber's outer edge on its flat sides and round its ends), in
+hundredths of a millimetre so rounding does not push the rubber out. The
+right hand takes the same numbers. Tables already carrying a bat are not
+touched: re-stamp or edit them.
 """
 
 import math
@@ -60,14 +62,26 @@ def distance(q, length, base, end):
                                    a * across + b * along - base))
 
 
+#: How much more an outline point outside the shape costs than one inside.
+OUTSIDE = 1000.0
+
+
 def fit(part):
+    """(length, base, end, worst gap inside, worst point outside), mm."""
     q = outline(part)
     tip = q[:, 0].max()
-    cost = lambda v: (distance(q, *v) ** 2).mean()
-    best = min((minimize(cost, start, method="Nelder-Mead", options={"xatol": 0.01, "fatol": 1e-7, "maxiter": 6000})
-                for start in ((tip - 5, 11, 5), (tip - 8, 11, 8), (tip - 3, 10, 3))), key=lambda r: r.fun)
-    length, base, end = (round(float(v), 1) for v in best.x)
-    return length, base, end, float(numpy.abs(distance(q, length, base, end)).max())
+    near = lambda v: (distance(q, *v) ** 2).mean()
+    start = min((minimize(near, s, method="Nelder-Mead", options={"xatol": 0.01, "fatol": 1e-7, "maxiter": 6000})
+                 for s in ((tip - 5, 11, 5), (tip - 8, 11, 8), (tip - 3, 10, 3))), key=lambda r: r.fun).x
+
+    def round_it(v):
+        d = distance(q, *v)
+        return (d ** 2).mean() + OUTSIDE * (numpy.maximum(d, 0.0) ** 2).mean()
+
+    best = minimize(round_it, start, method="Nelder-Mead", options={"xatol": 0.005, "fatol": 1e-9, "maxiter": 8000})
+    length, base, end = (round(float(v), 2) for v in best.x)
+    d = distance(q, length, base, end)
+    return length, base, end, float(-d.min()), float(d.max())
 
 
 def main():
@@ -78,8 +92,9 @@ def main():
     text = open(PARTS, encoding="utf-8", newline="").read()
     nl = "\r\n" if "\r\n" in text else "\n"
     for part in bats:
-        length, base, end, worst = fit(part)
-        print("%-26s length %5.1f  base %4.1f  end %4.1f  outline within %.1f mm" % (part, length, base, end, worst))
+        length, base, end, gap, out = fit(part)
+        print("%-26s length %6.2f  base %5.2f  end %5.2f  gap to the rubber up to %.2f mm, outside %.2f"
+              % (part, length, base, end, gap, out))
         for name in (part, part + "_right"):
             at = text.find('name = "%s"%s' % (name, nl))
             if at < 0:

@@ -39,6 +39,9 @@ BOARDS = {
         (1760.0, [("rollover_1in", 200.0), ("rollover_star", 320.0), ("insert_arrow_starburst_1", 420.0),
                   ("insert_circle_translucent_1", 480.0)]),
         (1880.0, [("target_static_williams", 200.0), ("target_static_bally", 320.0)]),
+        (2000.0, [("wire_guide_1in", 30.0), ("wire_guide_1_3_8in", 80.0), ("wire_guide_1_1_2in", 130.0),
+                  ("wire_guide_2in", 180.0), ("wire_guide_2_1_2in", 230.0), ("wire_guide_3_1_4in", 280.0),
+                  ("wire_guide_1in_thin", 330.0), ("wire_guide_2in_thin", 380.0), ("inlane_guide_wire_de", 450.0)]),
     ]),
     "bats": (520.0, [
         (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),
@@ -98,9 +101,10 @@ def stamp(kits, name, x, y):
             c = re.match(r'(\s*)center: \(x: ([-\d.]+), y: ([-\d.]+)\),', line)
             if c:
                 line = "%scenter: (x: %.3f, y: %.3f)," % (c.group(1), x + float(c.group(2)), y + float(c.group(3)))
-            if line.lstrip().startswith("(at: "):
-                # A band's own node, and where its kicker throws it: in the
-                # table's frame. A cutout's outline is in its node's, and stays.
+            if line.lstrip().startswith(("(at: ", "path: [")):
+                # A band's own node, and where its kicker throws it, and a
+                # wire guide's path: in the table's frame. A cutout's outline
+                # is in its node's, and stays.
                 line = re.sub(r'(at|thrown): \(x: ([-\d.]+), y: ([-\d.]+)\)',
                               lambda m: "%s: (x: %.3f, y: %.3f)" % (m.group(1), x + float(m.group(2)),
                                                                    y + float(m.group(3))), line)

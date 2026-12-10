@@ -1831,6 +1831,150 @@
                 ),
             },
         ),
+        // A wire guide, its feet 1" apart, of 1/8" wire.
+        "wire_guide_1in": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -12.7)), (at: (x: 0.0, y: 12.7))],
+                        width_mm: 3.175,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 1 3/8" apart, of 1/8" wire.
+        "wire_guide_1_3_8in": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -17.4625)), (at: (x: 0.0, y: 17.4625))],
+                        width_mm: 3.175,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 1 1/2" apart, of 1/8" wire.
+        "wire_guide_1_1_2in": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -19.05)), (at: (x: 0.0, y: 19.05))],
+                        width_mm: 3.175,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 2" apart, of 1/8" wire.
+        "wire_guide_2in": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -25.4)), (at: (x: 0.0, y: 25.4))],
+                        width_mm: 3.175,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 2 1/2" apart, of 1/8" wire.
+        "wire_guide_2_1_2in": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -31.75)), (at: (x: 0.0, y: 31.75))],
+                        width_mm: 3.175,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 3 1/4" apart, of 1/8" wire.
+        "wire_guide_3_1_4in": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -41.275)), (at: (x: 0.0, y: 41.275))],
+                        width_mm: 3.175,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 1" apart, of 1/16" wire.
+        "wire_guide_1in_thin": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -12.7)), (at: (x: 0.0, y: 12.7))],
+                        width_mm: 1.5875,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A wire guide, its feet 2" apart, of 1/16" wire.
+        "wire_guide_2in_thin": (
+            category: "WireGuide",
+            elements: {
+                "wire_guide": (
+                    item: (
+                        kind: "WireGuide",
+                        path: [(at: (x: 0.0, y: -25.4)), (at: (x: 0.0, y: 25.4))],
+                        width_mm: 1.5875,
+                        bottom_mm: -12.7,
+                        top_mm: 12.7,
+                    ),
+                    visual: {
+                        "wire": (material: "steel"),
+                    },
+                ),
+            },
+        ),
         // A Williams static target: a bare steel leaf standing 29 mm out of the playfield.
         "target_static_williams": (
             category: "LeafTarget",
@@ -3167,6 +3311,22 @@
                     ),
                     visual: {
                         "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // The wire over a DE/Sega/Stern inlane guide: its eye over a post, its foot on the guide.
+        "inlane_guide_wire_de": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_wire_de", material: "steel"),
                     },
                 ),
             },

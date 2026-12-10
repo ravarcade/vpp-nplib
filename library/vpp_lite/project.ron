@@ -446,6 +446,7 @@
         "lane_guide_3_1_8_single_em": (path: "assets/lane_guide_3_1_8_single_em.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model"), collision: [(kind: "Mesh", mesh: "lane_guide_3_1_8_single_em")]),
         "inlane_guide_stern_upper": (path: "assets/inlane_guide_stern_upper.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "upper"), collision: [(kind: "Mesh", mesh: "inlane_guide_stern_upper")]),
         "inlane_guide_stern_upper_mirrored": (path: "assets/inlane_guide_stern_upper_mirrored.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "upper"), collision: [(kind: "Mesh", mesh: "inlane_guide_stern_upper_mirrored")]),
+        "inlane_guide_wire_de": (path: "assets/inlane_guide_wire_de.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model")),
         "inlane_guide_metal_1": (path: "assets/inlane_guide_metal_1.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model"), collision: [(kind: "Mesh", mesh: "inlane_guide_metal_1")]),
         "inlane_guide_metal_2": (path: "assets/inlane_guide_metal_2.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model"), collision: [(kind: "Mesh", mesh: "inlane_guide_metal_2")]),
         "inlane_guide_metal_1_mirrored": (path: "assets/inlane_guide_metal_1_mirrored.npmesh", kind: "Mesh", fits: (kind: "Ornament", slot: "model"), collision: [(kind: "Mesh", mesh: "inlane_guide_metal_1_mirrored")]),

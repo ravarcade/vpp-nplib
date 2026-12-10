@@ -41,6 +41,8 @@
 #   scale     how much larger than upstream drew it, about the origin, last
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
+#   node_group  the geometry-nodes group given a modifier upstream left
+#             without one
 #   join_from_origin  true: the same, for children upstream left at the world
 #             origin: each placed in the object's frame where it stands there
 #   also      other objects of the .blend joined into it, each where it stands
@@ -2514,6 +2516,18 @@ mirror_x = true
 kind = "Ornament"
 slot = "upper"
 collision = "self"
+
+# The wire upstream keeps beside the DE/Sega/Stern inlane guide: its eye
+# over a post, its foot on the guide's top. Its curve's geometry-nodes
+# modifier lost its group upstream; it is every wire ramp's.
+[[part]]
+name = "inlane_guide_wire_de"
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - DE Sega Stern - Wire"
+origin = "axis"
+node_group = "Wire Ramps"
+kind = "Ornament"
+slot = "model"
 
 [[part]]
 name = "inlane_guide_metal_1"

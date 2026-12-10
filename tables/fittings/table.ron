@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 2100.0),
+                    size: (x: 520.0, y: 2220.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -1195,6 +1195,121 @@
                 ),
                 visual: {
                     "plate": (mesh: "vpp::target_static_bally_plate", material: "vpp::steel_dirty", bind: (effect: "Ride")),
+                },
+            ),
+            "wire_guide_1in_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 30.000, y: 1987.300)), (at: (x: 30.000, y: 2012.700))],
+                    width_mm: 3.175,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_1_3_8in_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 80.000, y: 1982.537)), (at: (x: 80.000, y: 2017.463))],
+                    width_mm: 3.175,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_1_1_2in_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 130.000, y: 1980.950)), (at: (x: 130.000, y: 2019.050))],
+                    width_mm: 3.175,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_2in_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 180.000, y: 1974.600)), (at: (x: 180.000, y: 2025.400))],
+                    width_mm: 3.175,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_2_1_2in_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 230.000, y: 1968.250)), (at: (x: 230.000, y: 2031.750))],
+                    width_mm: 3.175,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_3_1_4in_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 280.000, y: 1958.725)), (at: (x: 280.000, y: 2041.275))],
+                    width_mm: 3.175,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_1in_thin_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 330.000, y: 1987.300)), (at: (x: 330.000, y: 2012.700))],
+                    width_mm: 1.5875,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "wire_guide_2in_thin_wire_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "WireGuide",
+                    path: [(at: (x: 380.000, y: 1974.600)), (at: (x: 380.000, y: 2025.400))],
+                    width_mm: 1.5875,
+                    bottom_mm: -12.7,
+                    top_mm: 12.7,
+                ),
+                visual: {
+                    "wire": (material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_wire_de_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 450.000, y: 2000.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_wire_de", material: "vpp::steel"),
                 },
             ),
         },

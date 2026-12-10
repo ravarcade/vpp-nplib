@@ -274,6 +274,21 @@ STANDING_TARGETS = [
     ("target_thin", "A narrow standing target, red.", "target_thin", "red"),
     ("target_500_5835", "A standing target on its own bracket, red.", "target_500_5835", "red"),
 ]
+#: Wire guides: a wire bent over two feet set in the playfield, which Neopin
+#: draws itself; upstream's, its axis half an inch up, its feet as deep.
+#: (kit, comment, feet apart mm, wire across mm)
+WIRE_GUIDES = [
+    ("wire_guide_1in", 'A wire guide, its feet 1" apart, of 1/8" wire.', 25.4, 3.175),
+    ("wire_guide_1_3_8in", 'A wire guide, its feet 1 3/8" apart, of 1/8" wire.', 34.925, 3.175),
+    ("wire_guide_1_1_2in", 'A wire guide, its feet 1 1/2" apart, of 1/8" wire.', 38.1, 3.175),
+    ("wire_guide_2in", 'A wire guide, its feet 2" apart, of 1/8" wire.', 50.8, 3.175),
+    ("wire_guide_2_1_2in", 'A wire guide, its feet 2 1/2" apart, of 1/8" wire.', 63.5, 3.175),
+    ("wire_guide_3_1_4in", 'A wire guide, its feet 3 1/4" apart, of 1/8" wire.', 82.55, 3.175),
+    ("wire_guide_1in_thin", 'A wire guide, its feet 1" apart, of 1/16" wire.', 25.4, 1.5875),
+    ("wire_guide_2in_thin", 'A wire guide, its feet 2" apart, of 1/16" wire.', 50.8, 1.5875),
+]
+WIRE_GUIDE_AXIS_MM = 12.7
+
 #: Static targets: the ball meets the leaf itself, which tilts back about
 #: where the stack below clamps it. (kit, comment, part)
 STATIC_TARGETS = [
@@ -400,6 +415,8 @@ LANE_GUIDES = [
 #: The metal inlane guides lie 11 mm up on 1 1/4" posts through their holes,
 #: found in the models.
 FITTINGS = [
+    ("inlane_guide_wire_de", "The wire over a DE/Sega/Stern inlane guide: its eye over a post, its foot on the guide.", {
+        "model": ("inlane_guide_wire_de", None, "steel")}, False, None),
     ("inlane_guide_stern_upper", "The DE/Sega/Stern inlane guide, clear yellow, with its clear upper.", {
         "model": ("inlane_guide_stern", None, "clear_yellow"),
         "upper": ("inlane_guide_stern_upper", None, "clear_clear")}, True, None),
@@ -746,6 +763,16 @@ def standing_target(name, comment, part, colour):
         slot("spring", model(part, "spring"), "steel", "Ride")]))
 
 
+def wire_guide(name, comment, apart, across):
+    return wrap(name, comment, "WireGuide", element("wire_guide", [
+        '                        kind: "WireGuide",',
+        "                        path: [(at: (x: 0.0, y: %s)), (at: (x: 0.0, y: %s))]," % (-apart / 2, apart / 2),
+        "                        width_mm: %s," % across,
+        "                        bottom_mm: %s," % -WIRE_GUIDE_AXIS_MM,
+        "                        top_mm: %s," % WIRE_GUIDE_AXIS_MM,
+    ], ['                        "wire": (material: "steel"),']))
+
+
 def static_target(name, comment, part):
     line, _ = collider(part)
     return wrap(name, comment, "LeafTarget", element("leaf_target", [
@@ -1018,6 +1045,8 @@ def main():
         kits.append(drop_target(*row))
     for row in STANDING_TARGETS:
         kits.append(standing_target(*row))
+    for row in WIRE_GUIDES:
+        kits.append(wire_guide(*row))
     for row in STATIC_TARGETS:
         kits.append(static_target(*row))
     for row in KICKERS:

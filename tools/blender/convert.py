@@ -60,13 +60,20 @@ def triangles(obj):
     return n
 
 
-def as_mesh(obj, name, subsurf=None):
+def as_mesh(obj, name, subsurf=None, node_group=None):
     """A new mesh object of what `obj` draws, with its world matrix: its
     modifiers as the render applies them, as export.py would evaluate them —
     the copy carries none, so it is evaluated here or nowhere. `subsurf`, a
     level of the part's own: a subdivided part the budget would otherwise
-    decimate from many times its triangles, which broke its curves."""
+    decimate from many times its triangles, which broke its curves.
+    `node_group`, the group a geometry-nodes modifier upstream left without
+    one is given: a wire whose curve draws nothing without it."""
     for modifier in obj.modifiers:
+        if modifier.type == "NODES" and modifier.node_group is None and node_group:
+            group = bpy.data.node_groups.get(node_group)
+            if group is None:
+                sys.exit("%s: node_group %r is no group in %s" % (name, node_group, bpy.data.filepath))
+            modifier.node_group = group
         modifier.show_viewport = modifier.show_render
         if modifier.type in ("SUBSURF", "MULTIRES"):
             modifier.levels = modifier.render_levels if subsurf is None else subsurf
@@ -467,7 +474,7 @@ def convert(part):
     src = bpy.data.objects.get(part["object"])
     if src is None:
         sys.exit("%s: no object %r in %s" % (part["name"], part["object"], bpy.data.filepath))
-    obj = as_mesh(src, part["name"], part.get("subsurf"))
+    obj = as_mesh(src, part["name"], part.get("subsurf"), part.get("node_group"))
     if part.get("join", False) or part.get("join_from_origin", False):
         join(obj, [c for c in src.children_recursive if c.type in ("MESH", "CURVE")],
              part.get("join_from_origin", False))

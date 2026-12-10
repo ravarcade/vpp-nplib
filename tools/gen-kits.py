@@ -134,6 +134,15 @@ SLING_SWITCH_HOLE = [(-5.0, -7.0), (5.0, -7.0), (5.0, 2.0), (-5.0, 2.0)]
 CUT_EDGE = "edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]"
 
 
+#: Rollovers: (kit, comment, insert part, colour, the trigger's radius and
+#: height mm, the star riding it or None).
+ROLLOVERS = [
+    ("rollover_1in", 'A 1" rollover button, amber, half a millimetre proud of the playfield.',
+     "insert_rollover_1", "amber", 8.5, 1.0, None),
+    ("rollover_star", "A star rollover: a white star on a green lens, pushed down as the ball rolls over.",
+     "insert_star_rollover", "green", 11.0, 4.2, "star_rollover_switch"),
+]
+
 #: Bumpers: the body each era's caps sit on, and the kits. A kit's slots are
 #: (slot, part, role, material); the element takes the body's measurements and
 #: the skirt's and ring's radii. (kit, comment, body part, slots)
@@ -789,6 +798,24 @@ INSERT_LAMP_Z_MM = -19.2
 
 
 def insert(name, comment, part, colour):
+    return wrap(name, comment, "Insert", insert_element(part, colour))
+
+
+def rollover(name, comment, part, colour, radius_mm, height_mm, star):
+    """A rollover: its lens an insert, and over it the trigger the ball rolls
+    over; a star stands on the trigger and rides it down."""
+    item = ['                        kind: "Trigger",',
+            "                        center: (x: 0.0, y: 0.0),",
+            '                        shape: (kind: "Circle", center: (x: 0.0, y: 0.0), radius: %s),' % radius_mm,
+            "                        height_mm: %s," % height_mm]
+    visual = []
+    if star:
+        item.append("                        travel_mm: %s," % height_mm)
+        visual.append(slot("star", star, "plastic_white_translucent", "Ride"))
+    return wrap(name, comment, "Insert", insert_element(part, colour) + element("switch", item, visual))
+
+
+def insert_element(part, colour):
     points = OUTLINES[part]["outline"]
     lamp_z = INSERT_LAMP_Z_MM
     xs = [x for x, _ in points]
@@ -797,7 +824,7 @@ def insert(name, comment, part, colour):
     else:
         shape = ('                        shape: (kind: "Polygon", points: [%s]),'
                  % ", ".join("(at: (x: %s, y: %s))" % (x, y) for x, y in points))
-    return wrap(name, comment, "Insert", element("insert", [
+    return element("insert", [
         '                        kind: "Insert",',
         "                        center: (x: 0.0, y: 0.0),",
         shape,
@@ -812,7 +839,7 @@ def insert(name, comment, part, colour):
                                                                 "stipple" else "moulding"), "Emission"),
         slot("wall", model(part, "wall"), "insert_wall"),
         slot("diffuser", model(part, "diffuser"), "insert_diffuser", "Emission"),
-        '                        "cutout": (material: "insert_wall"),']))
+        '                        "cutout": (material: "insert_wall"),'])
 
 
 def slingshot(name, comment, side, arm):
@@ -988,6 +1015,8 @@ def main():
         words = (PARTS[part]["object"].replace("Insert - ", "").replace(" - High Poly", "")
                  .replace(" - High poly", "").replace("Starbust", "Starburst").replace("Lightn ing", "Lightning"))
         kits.append(insert(part, "An insert: %s, clear white." % words, part, "white"))
+    for row in ROLLOVERS:
+        kits.append(rollover(*row))
     for colour in INSERT_KIT_COLOURS:
         kits.append(insert("insert_circle_starburst_1_" + colour, 'An insert: a 1" starburst circle, %s.' % colour,
                            "insert_circle_starburst_1", colour))

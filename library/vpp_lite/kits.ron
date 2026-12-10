@@ -6999,6 +6999,29 @@
                 ),
             },
         ),
+        // An insert: Rollover - 1", clear white.
+        "insert_rollover_1": (
+            category: "Insert",
+            elements: {
+                "insert": (
+                    item: (
+                        kind: "Insert",
+                        center: (x: 0.0, y: 0.0),
+                        shape: (kind: "Polygon", points: [(at: (x: 7.93, y: 1.577)), (at: (x: 8.085, y: -0.0)), (at: (x: 7.93, y: -1.577)), (at: (x: 7.47, y: -3.094)), (at: (x: 6.722, y: -4.492)), (at: (x: 5.717, y: -5.717)), (at: (x: 4.492, y: -6.722)), (at: (x: 3.094, y: -7.47)), (at: (x: 1.577, y: -7.93)), (at: (x: 0.0, y: -8.085)), (at: (x: -1.577, y: -7.93)), (at: (x: -3.094, y: -7.47)), (at: (x: -4.492, y: -6.722)), (at: (x: -5.717, y: -5.717)), (at: (x: -6.722, y: -4.492)), (at: (x: -7.47, y: -3.094)), (at: (x: -7.93, y: -1.577)), (at: (x: -8.085, y: -0.0)), (at: (x: -7.93, y: 1.577)), (at: (x: -7.47, y: 3.094)), (at: (x: -6.722, y: 4.492)), (at: (x: -5.717, y: 5.717)), (at: (x: -4.492, y: 6.722)), (at: (x: -3.094, y: 7.469)), (at: (x: -1.577, y: 7.93)), (at: (x: -0.0, y: 8.085)), (at: (x: 1.577, y: 7.93)), (at: (x: 3.094, y: 7.47)), (at: (x: 4.492, y: 6.722)), (at: (x: 5.717, y: 5.717)), (at: (x: 6.722, y: 4.492)), (at: (x: 7.47, y: 3.094))]),
+                        offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                        style: "insert_white",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                    ),
+                    visual: {
+                        "lens": (mesh: "insert_rollover_1_lens", material: "insert_white"),
+                        "moulding": (mesh: "insert_rollover_1_facets", material: "insert_white_moulding", bind: (effect: "Emission")),
+                        "wall": (mesh: "insert_rollover_1_wall", material: "insert_wall"),
+                        "diffuser": (mesh: "insert_rollover_1_diffuser", material: "insert_diffuser", bind: (effect: "Emission")),
+                        "cutout": (material: "insert_wall"),
+                    },
+                ),
+            },
+        ),
         // An insert: GOT Shield, clear white.
         "insert_shield": (
             category: "Insert",
@@ -7091,6 +7114,29 @@
                 ),
             },
         ),
+        // An insert: Star Rollover, clear white.
+        "insert_star_rollover": (
+            category: "Insert",
+            elements: {
+                "insert": (
+                    item: (
+                        kind: "Insert",
+                        center: (x: 0.0, y: 0.0),
+                        shape: (kind: "Polygon", points: [(at: (x: -10.214, y: -7.421)), (at: (x: -11.664, y: -4.832)), (at: (x: -12.277, y: -2.947)), (at: (x: -12.626, y: 0.0)), (at: (x: -12.47, y: 1.975)), (at: (x: -12.008, y: 3.902)), (at: (x: -10.765, y: 6.597)), (at: (x: -9.601, y: 8.2)), (at: (x: -7.421, y: 10.214)), (at: (x: -5.732, y: 11.249)), (at: (x: -2.947, y: 12.277)), (at: (x: -0.991, y: 12.587)), (at: (x: 1.975, y: 12.47)), (at: (x: 4.832, y: 11.664)), (at: (x: 6.597, y: 10.765)), (at: (x: 8.928, y: 8.928)), (at: (x: 10.214, y: 7.421)), (at: (x: 11.664, y: 4.832)), (at: (x: 12.277, y: 2.947)), (at: (x: 12.626, y: -0.0)), (at: (x: 12.47, y: -1.975)), (at: (x: 12.008, y: -3.902)), (at: (x: 10.765, y: -6.597)), (at: (x: 8.928, y: -8.928)), (at: (x: 7.421, y: -10.214)), (at: (x: 5.732, y: -11.249)), (at: (x: 2.947, y: -12.277)), (at: (x: 0.991, y: -12.587)), (at: (x: -1.975, y: -12.47)), (at: (x: -3.902, y: -12.008)), (at: (x: -6.597, y: -10.765)), (at: (x: -8.928, y: -8.928))]),
+                        offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                        style: "insert_white",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                    ),
+                    visual: {
+                        "lens": (mesh: "insert_star_rollover_lens", material: "insert_white"),
+                        "moulding": (mesh: "insert_star_rollover_facets", material: "insert_white_moulding", bind: (effect: "Emission")),
+                        "wall": (mesh: "insert_star_rollover_wall", material: "insert_wall"),
+                        "diffuser": (mesh: "insert_star_rollover_diffuser", material: "insert_diffuser", bind: (effect: "Emission")),
+                        "cutout": (material: "insert_wall"),
+                    },
+                ),
+            },
+        ),
         // An insert: Tri - Starburst - 1 3/16", clear white.
         "insert_triangle": (
             category: "Insert",
@@ -7110,6 +7156,74 @@
                         "wall": (mesh: "insert_triangle_wall", material: "insert_wall"),
                         "diffuser": (mesh: "insert_triangle_diffuser", material: "insert_diffuser", bind: (effect: "Emission")),
                         "cutout": (material: "insert_wall"),
+                    },
+                ),
+            },
+        ),
+        // A 1" rollover button, amber, half a millimetre proud of the playfield.
+        "rollover_1in": (
+            category: "Insert",
+            elements: {
+                "insert": (
+                    item: (
+                        kind: "Insert",
+                        center: (x: 0.0, y: 0.0),
+                        shape: (kind: "Polygon", points: [(at: (x: 7.93, y: 1.577)), (at: (x: 8.085, y: -0.0)), (at: (x: 7.93, y: -1.577)), (at: (x: 7.47, y: -3.094)), (at: (x: 6.722, y: -4.492)), (at: (x: 5.717, y: -5.717)), (at: (x: 4.492, y: -6.722)), (at: (x: 3.094, y: -7.47)), (at: (x: 1.577, y: -7.93)), (at: (x: 0.0, y: -8.085)), (at: (x: -1.577, y: -7.93)), (at: (x: -3.094, y: -7.47)), (at: (x: -4.492, y: -6.722)), (at: (x: -5.717, y: -5.717)), (at: (x: -6.722, y: -4.492)), (at: (x: -7.47, y: -3.094)), (at: (x: -7.93, y: -1.577)), (at: (x: -8.085, y: -0.0)), (at: (x: -7.93, y: 1.577)), (at: (x: -7.47, y: 3.094)), (at: (x: -6.722, y: 4.492)), (at: (x: -5.717, y: 5.717)), (at: (x: -4.492, y: 6.722)), (at: (x: -3.094, y: 7.469)), (at: (x: -1.577, y: 7.93)), (at: (x: -0.0, y: 8.085)), (at: (x: 1.577, y: 7.93)), (at: (x: 3.094, y: 7.47)), (at: (x: 4.492, y: 6.722)), (at: (x: 5.717, y: 5.717)), (at: (x: 6.722, y: 4.492)), (at: (x: 7.47, y: 3.094))]),
+                        offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                        style: "insert_amber",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                    ),
+                    visual: {
+                        "lens": (mesh: "insert_rollover_1_lens", material: "insert_amber"),
+                        "moulding": (mesh: "insert_rollover_1_facets", material: "insert_amber_moulding", bind: (effect: "Emission")),
+                        "wall": (mesh: "insert_rollover_1_wall", material: "insert_wall"),
+                        "diffuser": (mesh: "insert_rollover_1_diffuser", material: "insert_diffuser", bind: (effect: "Emission")),
+                        "cutout": (material: "insert_wall"),
+                    },
+                ),
+                "switch": (
+                    item: (
+                        kind: "Trigger",
+                        center: (x: 0.0, y: 0.0),
+                        shape: (kind: "Circle", center: (x: 0.0, y: 0.0), radius: 8.5),
+                        height_mm: 1.0,
+                    ),
+                    visual: {
+                    },
+                ),
+            },
+        ),
+        // A star rollover: a white star on a green lens, pushed down as the ball rolls over.
+        "rollover_star": (
+            category: "Insert",
+            elements: {
+                "insert": (
+                    item: (
+                        kind: "Insert",
+                        center: (x: 0.0, y: 0.0),
+                        shape: (kind: "Polygon", points: [(at: (x: -10.214, y: -7.421)), (at: (x: -11.664, y: -4.832)), (at: (x: -12.277, y: -2.947)), (at: (x: -12.626, y: 0.0)), (at: (x: -12.47, y: 1.975)), (at: (x: -12.008, y: 3.902)), (at: (x: -10.765, y: 6.597)), (at: (x: -9.601, y: 8.2)), (at: (x: -7.421, y: 10.214)), (at: (x: -5.732, y: 11.249)), (at: (x: -2.947, y: 12.277)), (at: (x: -0.991, y: 12.587)), (at: (x: 1.975, y: 12.47)), (at: (x: 4.832, y: 11.664)), (at: (x: 6.597, y: 10.765)), (at: (x: 8.928, y: 8.928)), (at: (x: 10.214, y: 7.421)), (at: (x: 11.664, y: 4.832)), (at: (x: 12.277, y: 2.947)), (at: (x: 12.626, y: -0.0)), (at: (x: 12.47, y: -1.975)), (at: (x: 12.008, y: -3.902)), (at: (x: 10.765, y: -6.597)), (at: (x: 8.928, y: -8.928)), (at: (x: 7.421, y: -10.214)), (at: (x: 5.732, y: -11.249)), (at: (x: 2.947, y: -12.277)), (at: (x: 0.991, y: -12.587)), (at: (x: -1.975, y: -12.47)), (at: (x: -3.902, y: -12.008)), (at: (x: -6.597, y: -10.765)), (at: (x: -8.928, y: -8.928))]),
+                        offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                        style: "insert_green",
+                        cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                    ),
+                    visual: {
+                        "lens": (mesh: "insert_star_rollover_lens", material: "insert_green"),
+                        "moulding": (mesh: "insert_star_rollover_facets", material: "insert_green_moulding", bind: (effect: "Emission")),
+                        "wall": (mesh: "insert_star_rollover_wall", material: "insert_wall"),
+                        "diffuser": (mesh: "insert_star_rollover_diffuser", material: "insert_diffuser", bind: (effect: "Emission")),
+                        "cutout": (material: "insert_wall"),
+                    },
+                ),
+                "switch": (
+                    item: (
+                        kind: "Trigger",
+                        center: (x: 0.0, y: 0.0),
+                        shape: (kind: "Circle", center: (x: 0.0, y: 0.0), radius: 11.0),
+                        height_mm: 4.2,
+                        travel_mm: 4.2,
+                    ),
+                    visual: {
+                        "star": (mesh: "star_rollover_switch", material: "plastic_white_translucent", bind: (effect: "Ride")),
                     },
                 ),
             },

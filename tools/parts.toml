@@ -1287,6 +1287,41 @@ kind = "Insert"
 slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
 drop = ["Insert - Light Stopper", "Insert - Reflector"]
 
+# A rollover button: a 1" lens standing half a millimetre proud, which the
+# ball rolls over; and a star rollover, its star standing on a lens.
+[[part]]
+name = "insert_rollover_1"
+blend = "Inserts/Inserts.blend"
+object = "Insert - Rollover - 1\""
+origin = "axis"
+outline_of = "lens"
+split_top = { role = "lens", under = "facets", flip = true, top_uv = true, sink = "wall", clear = "wall" }
+kind = "Insert"
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
+
+[[part]]
+name = "insert_star_rollover"
+blend = "Inserts/Inserts.blend"
+object = "Insert - Star Rollover"
+origin = "axis"
+outline_of = "lens"
+split_top = { role = "lens", under = "facets", flip = true, top_uv = true, sink = "wall", clear = "wall" }
+kind = "Insert"
+slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
+drop = ["Insert - Light Stopper", "Insert - Reflector"]
+
+# The star, on its insert's axis at the playfield: it rides the trigger down.
+[[part]]
+name = "star_rollover_switch"
+blend = "Inserts/Inserts.blend"
+object = "Insert - Star Rollover - Switch"
+origin = "pivot"
+pivot = "Insert - Star Rollover"
+pivot_floor = true
+kind = "Trigger"
+slot = "star"
+
 [[part]]
 name = "insert_circle_starburst_1_3_16"
 blend = "Inserts/Inserts.blend"

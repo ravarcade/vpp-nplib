@@ -5,8 +5,8 @@
         // The whole board, from the player's end.
         (
             name: "all",
-            eye: (x: 260.0, y: 2240.0, z: 650.0),
-            target: (x: 260.0, y: 920.0, z: 0.0),
+            eye: (x: 260.0, y: 2380.0, z: 650.0),
+            target: (x: 260.0, y: 990.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // inlane_guide_stern_upper, inlane_guide_stern_upper_mirrored.
@@ -84,6 +84,13 @@
             name: "row 1620",
             eye: (x: 260.0, y: 1920.0, z: 230.0),
             target: (x: 260.0, y: 1620.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // rollover_1in, rollover_star.
+        (
+            name: "row 1760",
+            eye: (x: 260.0, y: 2060.0, z: 230.0),
+            target: (x: 260.0, y: 1760.0, z: 0.0),
             fov_deg: 45.0,
         ),
     ],

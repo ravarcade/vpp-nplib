@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 1840.0),
+                    size: (x: 520.0, y: 1980.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -1082,6 +1082,55 @@
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "rollover_1in_insert": (
+                layer: "playfield",
+                item: (
+                    kind: "Insert",
+                    center: (x: 200.000, y: 1760.000),
+                    shape: (kind: "Polygon", points: [(at: (x: 7.93, y: 1.577)), (at: (x: 8.085, y: -0.0)), (at: (x: 7.93, y: -1.577)), (at: (x: 7.47, y: -3.094)), (at: (x: 6.722, y: -4.492)), (at: (x: 5.717, y: -5.717)), (at: (x: 4.492, y: -6.722)), (at: (x: 3.094, y: -7.47)), (at: (x: 1.577, y: -7.93)), (at: (x: 0.0, y: -8.085)), (at: (x: -1.577, y: -7.93)), (at: (x: -3.094, y: -7.47)), (at: (x: -4.492, y: -6.722)), (at: (x: -5.717, y: -5.717)), (at: (x: -6.722, y: -4.492)), (at: (x: -7.47, y: -3.094)), (at: (x: -7.93, y: -1.577)), (at: (x: -8.085, y: -0.0)), (at: (x: -7.93, y: 1.577)), (at: (x: -7.47, y: 3.094)), (at: (x: -6.722, y: 4.492)), (at: (x: -5.717, y: 5.717)), (at: (x: -4.492, y: 6.722)), (at: (x: -3.094, y: 7.469)), (at: (x: -1.577, y: 7.93)), (at: (x: -0.0, y: 8.085)), (at: (x: 1.577, y: 7.93)), (at: (x: 3.094, y: 7.47)), (at: (x: 4.492, y: 6.722)), (at: (x: 5.717, y: 5.717)), (at: (x: 6.722, y: 4.492)), (at: (x: 7.47, y: 3.094))]),
+                    offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                    style: "vpp::insert_amber",
+                    cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                ),
+                visual: {
+                    "lens": (mesh: "vpp::insert_rollover_1_lens", material: "vpp::insert_amber"),
+                    "moulding": (mesh: "vpp::insert_rollover_1_facets", material: "vpp::insert_amber_moulding", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_rollover_1_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_rollover_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
+                    "cutout": (material: "vpp::insert_wall"),
+                },
+            ),
+            "rollover_star_insert": (
+                layer: "playfield",
+                item: (
+                    kind: "Insert",
+                    center: (x: 320.000, y: 1760.000),
+                    shape: (kind: "Polygon", points: [(at: (x: -10.214, y: -7.421)), (at: (x: -11.664, y: -4.832)), (at: (x: -12.277, y: -2.947)), (at: (x: -12.626, y: 0.0)), (at: (x: -12.47, y: 1.975)), (at: (x: -12.008, y: 3.902)), (at: (x: -10.765, y: 6.597)), (at: (x: -9.601, y: 8.2)), (at: (x: -7.421, y: 10.214)), (at: (x: -5.732, y: 11.249)), (at: (x: -2.947, y: 12.277)), (at: (x: -0.991, y: 12.587)), (at: (x: 1.975, y: 12.47)), (at: (x: 4.832, y: 11.664)), (at: (x: 6.597, y: 10.765)), (at: (x: 8.928, y: 8.928)), (at: (x: 10.214, y: 7.421)), (at: (x: 11.664, y: 4.832)), (at: (x: 12.277, y: 2.947)), (at: (x: 12.626, y: -0.0)), (at: (x: 12.47, y: -1.975)), (at: (x: 12.008, y: -3.902)), (at: (x: 10.765, y: -6.597)), (at: (x: 8.928, y: -8.928)), (at: (x: 7.421, y: -10.214)), (at: (x: 5.732, y: -11.249)), (at: (x: 2.947, y: -12.277)), (at: (x: 0.991, y: -12.587)), (at: (x: -1.975, y: -12.47)), (at: (x: -3.902, y: -12.008)), (at: (x: -6.597, y: -10.765)), (at: (x: -8.928, y: -8.928))]),
+                    offset_mm: (x: 0.0, y: 0.0, z: -19.2),
+                    style: "vpp::insert_green",
+                    cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 0.0, y: -0.05))]),
+                ),
+                visual: {
+                    "lens": (mesh: "vpp::insert_star_rollover_lens", material: "vpp::insert_green"),
+                    "moulding": (mesh: "vpp::insert_star_rollover_facets", material: "vpp::insert_green_moulding", bind: (effect: "Emission")),
+                    "wall": (mesh: "vpp::insert_star_rollover_wall", material: "vpp::insert_wall"),
+                    "diffuser": (mesh: "vpp::insert_star_rollover_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
+                    "cutout": (material: "vpp::insert_wall"),
+                },
+            ),
+            "rollover_star_switch": (
+                layer: "playfield",
+                item: (
+                    kind: "Trigger",
+                    center: (x: 320.000, y: 1760.000),
+                    shape: (kind: "Circle", center: (x: 0.0, y: 0.0), radius: 11.0),
+                    height_mm: 4.2,
+                    travel_mm: 4.2,
+                ),
+                visual: {
+                    "star": (mesh: "vpp::star_rollover_switch", material: "vpp::plastic_white_translucent", bind: (effect: "Ride")),
                 },
             ),
         },

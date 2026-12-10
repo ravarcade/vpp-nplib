@@ -1,0 +1,25 @@
+#![enable(implicit_some)]
+(
+    format_version: 5,
+    name: "samples_brushed",
+    author: "",
+    min_player_version: "0.0.1",
+    layers: {
+        "playfield": (
+            name: "Playfield",
+            visible: true,
+            order: 0,
+        ),
+    },
+    assets: {
+        "brushed_colour": (path: "textures/brushed_colour.png", kind: "Texture"),
+        "brushed_n": (path: "textures/brushed_n.png", kind: "Texture"),
+        "brushed_rough": (path: "textures/brushed_rough.png", kind: "Texture"),
+        "brushed_metal": (path: "textures/brushed_metal.png", kind: "Texture"),
+    },
+    libraries: [
+        (name: "vpp", version: "0.1.0")
+    ],
+    fallback: None,
+    version: None,
+)

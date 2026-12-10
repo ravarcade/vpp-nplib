@@ -1,0 +1,202 @@
+// Written by tools/gen-brushed.py: the library's metals under upstream's
+// Brushed_Metal_1 maps, `<metal>_<column>`.
+(
+    format_version: 0,
+    materials: {
+        // aluminium_polished, as now.
+        "aluminium_polished_0": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.16,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // aluminium_polished, roughness map.
+        "aluminium_polished_1": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // aluminium_polished, normal map.
+        "aluminium_polished_2": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.16,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // aluminium_polished, colour map.
+        "aluminium_polished_3": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.16,
+            texture_size_mm: (x: 60.0, y: 60.0),
+            albedo_texture: "brushed_colour",
+        ),
+        // aluminium_polished, all four.
+        "aluminium_polished_4": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 1.0,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 60.0, y: 60.0),
+            albedo_texture: "brushed_colour",
+            metallic_texture: "brushed_metal",
+        ),
+        // aluminium_polished, all four, twice the size.
+        "aluminium_polished_5": (
+            albedo: (r: 0.961, g: 0.964, b: 0.966, a: 1.00),
+            metallic: 1.0,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 120.0, y: 120.0),
+            albedo_texture: "brushed_colour",
+            metallic_texture: "brushed_metal",
+        ),
+        // steel, as now.
+        "steel_0": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.50,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // steel, roughness map.
+        "steel_1": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // steel, normal map.
+        "steel_2": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.50,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // steel, colour map.
+        "steel_3": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.50,
+            texture_size_mm: (x: 60.0, y: 60.0),
+            albedo_texture: "brushed_colour",
+        ),
+        // steel, all four.
+        "steel_4": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 1.0,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 60.0, y: 60.0),
+            albedo_texture: "brushed_colour",
+            metallic_texture: "brushed_metal",
+        ),
+        // steel, all four, twice the size.
+        "steel_5": (
+            albedo: (r: 0.774, g: 0.780, b: 0.786, a: 1.00),
+            metallic: 1.0,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 120.0, y: 120.0),
+            albedo_texture: "brushed_colour",
+            metallic_texture: "brushed_metal",
+        ),
+        // zinc, as now.
+        "zinc_0": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.40,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // zinc, roughness map.
+        "zinc_1": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // zinc, normal map.
+        "zinc_2": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.40,
+            texture_size_mm: (x: 60.0, y: 60.0),
+        ),
+        // zinc, colour map.
+        "zinc_3": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 0.85,
+            normal_texture: "vpp::wear_scratches_n",
+            normal_strength: 0.02,
+            roughness_texture: "vpp::wear_speckles_rough",
+            roughness: 0.40,
+            texture_size_mm: (x: 60.0, y: 60.0),
+            albedo_texture: "brushed_colour",
+        ),
+        // zinc, all four.
+        "zinc_4": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 1.0,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 60.0, y: 60.0),
+            albedo_texture: "brushed_colour",
+            metallic_texture: "brushed_metal",
+        ),
+        // zinc, all four, twice the size.
+        "zinc_5": (
+            albedo: (r: 0.808, g: 0.784, b: 0.761, a: 1.00),
+            metallic: 1.0,
+            normal_texture: "brushed_n",
+            normal_strength: 1.0,
+            roughness_texture: "brushed_rough",
+            roughness: 1.0,
+            texture_size_mm: (x: 120.0, y: 120.0),
+            albedo_texture: "brushed_colour",
+            metallic_texture: "brushed_metal",
+        ),
+    },
+)

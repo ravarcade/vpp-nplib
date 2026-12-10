@@ -1,0 +1,432 @@
+#![enable(implicit_some)]
+(
+    format_version: 31,
+    table: (
+        elements: {
+            "playfield": (
+                layer: "playfield",
+                item: (
+                    kind: "Playfield",
+                    size: (x: 520.0, y: 980.0),
+                    slope_deg: 6.5,
+                    material: None,
+                ),
+                visual: {"bed": (material: "base::wood_tabletop")},
+            ),
+            "aluminium_polished_0": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.0, y: 130.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "aluminium_polished_0")},
+            ),
+            "aluminium_polished_0_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 88.0, y: 85.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "aluminium_polished_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 140.0, y: 130.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "aluminium_polished_1")},
+            ),
+            "aluminium_polished_1_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 168.0, y: 85.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "aluminium_polished_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 220.0, y: 130.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "aluminium_polished_2")},
+            ),
+            "aluminium_polished_2_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 248.0, y: 85.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "aluminium_polished_3": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.0, y: 130.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "aluminium_polished_3")},
+            ),
+            "aluminium_polished_3_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 328.0, y: 85.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "aluminium_polished_4": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 380.0, y: 130.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "aluminium_polished_4")},
+            ),
+            "aluminium_polished_4_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 408.0, y: 85.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "aluminium_polished_5": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 460.0, y: 130.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "aluminium_polished_5")},
+            ),
+            "aluminium_polished_5_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 488.0, y: 85.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "steel_0": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.0, y: 390.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "steel_0")},
+            ),
+            "steel_0_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 88.0, y: 345.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "steel_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 140.0, y: 390.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "steel_1")},
+            ),
+            "steel_1_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 168.0, y: 345.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "steel_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 220.0, y: 390.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "steel_2")},
+            ),
+            "steel_2_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 248.0, y: 345.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "steel_3": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.0, y: 390.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "steel_3")},
+            ),
+            "steel_3_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 328.0, y: 345.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "steel_4": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 380.0, y: 390.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "steel_4")},
+            ),
+            "steel_4_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 408.0, y: 345.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "steel_5": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 460.0, y: 390.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "steel_5")},
+            ),
+            "steel_5_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 488.0, y: 345.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "zinc_0": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 60.0, y: 650.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "zinc_0")},
+            ),
+            "zinc_0_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 88.0, y: 605.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "zinc_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 140.0, y: 650.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "zinc_1")},
+            ),
+            "zinc_1_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 168.0, y: 605.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "zinc_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 220.0, y: 650.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "zinc_2")},
+            ),
+            "zinc_2_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 248.0, y: 605.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "zinc_3": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 300.0, y: 650.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "zinc_3")},
+            ),
+            "zinc_3_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 328.0, y: 605.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "zinc_4": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 380.0, y: 650.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "zinc_4")},
+            ),
+            "zinc_4_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 408.0, y: 605.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+            "zinc_5": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 460.0, y: 650.0),
+                    rotation_deg: 90.0,
+                    collidable: false,
+                ),
+                visual: {"model": (mesh: "vpp::scoop_vuk", material: "zinc_5")},
+            ),
+            "zinc_5_lamp": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 488.0, y: 605.0),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "base::bulb_white",
+                ),
+                visual: {
+                    "bulb": (mesh: "base::lamp_bulb", bind: (effect: "Emission")),
+                    "mount": (mesh: "base::lamp_bulb_mount", material: "base::lamp_mount"),
+                },
+            ),
+        },
+    ),
+)

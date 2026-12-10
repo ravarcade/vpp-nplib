@@ -1,0 +1,34 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // Every row, from the player's end.
+        (
+            name: "all",
+            eye: (x: 260.0, y: 1430.0, z: 700.0),
+            target: (x: 260.0, y: 490.0, z: 0.0),
+            fov_deg: 42.0,
+        ),
+        // aluminium_polished: as now; roughness map; normal map; colour map; all four; all four, twice the size.
+        (
+            name: "aluminium_polished",
+            eye: (x: 260.0, y: 430.0, z: 260.0),
+            target: (x: 260.0, y: 130.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // steel: as now; roughness map; normal map; colour map; all four; all four, twice the size.
+        (
+            name: "steel",
+            eye: (x: 260.0, y: 690.0, z: 260.0),
+            target: (x: 260.0, y: 390.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // zinc: as now; roughness map; normal map; colour map; all four; all four, twice the size.
+        (
+            name: "zinc",
+            eye: (x: 260.0, y: 950.0, z: 260.0),
+            target: (x: 260.0, y: 650.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+    ],
+)

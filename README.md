@@ -12,6 +12,7 @@ tables/lamps/  its bulbs, flashers and inserts, lit
 tables/guides/ its lane guides, inlane guides and hardware
 tables/flippers/ its bats, in pairs
 tables/samples/ its worn materials at several normal strengths (tools/gen-samples.py)
+tables/samples_brushed/ upstream's brushed metal maps tried on its metals (tools/gen-brushed.py)
 tables/fittings/ its rails, ramp flaps, wooden guides, trough, on a board (tools/gen-board.py)
 tables/bats/   the bats the flippers table has no room for, on a board
 tools/         the converter and helpers

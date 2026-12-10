@@ -1102,7 +1102,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 60.0, y: 140.95),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1113,7 +1113,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 60.0, y: 179.05),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1134,7 +1134,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 100.0, y: 133.012),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1145,7 +1145,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 100.0, y: 186.988),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1166,7 +1166,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 140.0, y: 128.25),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1177,7 +1177,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 140.0, y: 191.75),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1198,7 +1198,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 180.0, y: 140.95),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1209,7 +1209,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 180.0, y: 179.05),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1230,7 +1230,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 220.0, y: 140.95),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1241,7 +1241,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 220.0, y: 179.05),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1262,7 +1262,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 260.0, y: 144.125),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -1273,7 +1273,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 260.0, y: 175.875),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2060,7 +2060,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 60.000, y: 210.950),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2071,7 +2071,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 60.000, y: 249.050),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2092,7 +2092,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 120.000, y: 203.012),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2103,7 +2103,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 120.000, y: 256.988),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2124,7 +2124,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 180.000, y: 203.012),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2135,7 +2135,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 180.000, y: 256.988),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2156,7 +2156,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 240.000, y: 203.012),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2167,7 +2167,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 240.000, y: 256.988),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2188,7 +2188,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 300.000, y: 198.250),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2199,7 +2199,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 300.000, y: 261.750),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2220,7 +2220,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 360.000, y: 198.250),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2231,7 +2231,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 360.000, y: 261.750),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2252,7 +2252,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 420.000, y: 198.250),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
@@ -2263,7 +2263,7 @@
                 item: (
                     kind: "Post",
                     center: (x: 420.000, y: 261.750),
-                    radius_mm: 4.65,
+                    radius_mm: 3.2,
                 ),
                 visual: {
                     "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),

@@ -64,14 +64,15 @@ METAL_POSTS = [
 ]
 
 #: Rubber posts: a metal post and the ring Neopin lays round it, sized as
-#: upstream's rings are. (kit, part, comment, width, height)
+#: upstream's rings are: the width runs from the post where a ball meets it
+#: out to the ring's outside. (kit, part, comment, width, height)
 RUBBER_POSTS = [
     ("rubber_post", "post_hex_1_3_16",
-     'A hex post, 1 3/16", in a white ring 5/16" inside, 18 mm across.', 4.5, 5.5),
+     'A hex post, 1 3/16", in a white ring 5/16" inside, 18 mm across.', 6.15, 5.5),
     ("rubber_post_round", "post_round_1_1_4",
-     'A round post, 1 1/4", in the same ring.', 4.45, 5.5),
+     'A round post, 1 1/4", in the same ring.', 5.9, 5.5),
     ("rubber_post_mini", "post_mini_1in",
-     'A mini post, 1", in a small white ring 7/16" across.', 1.7, 4.7),
+     'A mini post, 1", in a small white ring 7/16" across.', 3.35, 4.7),
 ]
 
 
@@ -102,29 +103,29 @@ SLINGSHOTS = [
 SLING_POSTS = [("post_top", (0.0, -55.0)), ("post_outer", (0.0, 30.0)), ("post_inner", (38.0, 57.0))]
 SLING_PEGS = ["post_top", "post_inner", "post_outer"]
 SLING_BAND = [
-    (-11.45, -55.0, False, None, None),
-    (-11.273, -57.004, True, None, None),
-    (-8.731, -62.408, True, None, None),
-    (-1.864, -66.297, True, None, None),
-    (5.888, -64.82, True, None, None),
-    (10.032, -60.52, True, None, None),
-    (10.843, -58.679, False, None, (10.989, -58.758)),
-    (19.203, -34.039, False, 'Detect', (23.235, -36.23)),
-    (27.273, -10.255, False, None, (35.497, -13.045)),
-    (29.843, -2.679, True, 'Kick', (39.313, -5.892)),
-    (32.413, 4.897, False, None, (40.638, 2.106)),
-    (40.483, 28.681, False, 'Detect', (45.016, 27.967)),
-    (48.843, 53.321, False, None, (49.007, 53.295)),
-    (49.285, 55.064, True, None, None),
-    (48.932, 60.404, True, None, None),
-    (44.839, 66.184, True, None, None),
-    (38.128, 68.449, True, None, None),
-    (32.911, 67.257, True, None, None),
-    (31.368, 66.334, False, None, None),
-    (-6.632, 39.334, False, None, None),
-    (-8.647, 37.505, True, None, None),
-    (-11.127, 32.702, True, None, None),
-    (-11.45, 30.0, False, None, None),
+    (-5.7, -55.0, False, None, None),
+    (-5.612, -55.998, True, None, None),
+    (-4.346, -58.688, True, None, None),
+    (-0.928, -60.624, True, None, None),
+    (2.931, -59.889, True, None, None),
+    (4.994, -57.748, True, None, None),
+    (5.398, -56.831, False, None, None),
+    (13.758, -32.191, False, 'Detect', (17.747, -34.367)),
+    (21.827, -8.407, False, None, (30.052, -11.198)),
+    (24.398, -0.831, True, 'Kick', (33.868, -4.044)),
+    (26.968, 6.744, False, None, (35.193, 3.954)),
+    (35.038, 30.529, False, 'Detect', (39.528, 29.828)),
+    (43.398, 55.169, False, None, None),
+    (43.618, 56.036, True, None, None),
+    (43.442, 58.694, True, None, None),
+    (41.404, 61.572, True, None, None),
+    (38.064, 62.7, True, None, None),
+    (35.467, 62.106, True, None, None),
+    (34.699, 61.647, False, None, None),
+    (-3.301, 34.647, False, None, None),
+    (-4.305, 33.736, True, None, None),
+    (-5.539, 31.345, True, None, None),
+    (-5.7, 30.0, False, None, None),
 ]
 
 #: The holes the arm and the switches rise through, in their frames at the

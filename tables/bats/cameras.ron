@@ -1,0 +1,41 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // The whole board, from the player's end.
+        (
+            name: "all",
+            eye: (x: 260.0, y: 1060.0, z: 650.0),
+            target: (x: 260.0, y: 330.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flipper_2in_left, flipper_2in_right, flipper_2_1_4in_left, flipper_2_1_4in_right.
+        (
+            name: "row 110",
+            eye: (x: 260.0, y: 410.0, z: 230.0),
+            target: (x: 260.0, y: 110.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flipper_3in_left, flipper_3in_right, flipper_2in_text_left, flipper_2in_text_right.
+        (
+            name: "row 220",
+            eye: (x: 260.0, y: 520.0, z: 230.0),
+            target: (x: 260.0, y: 220.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flipper_gottlieb_3_v2_left, flipper_gottlieb_3_v2_right, flipper_gottlieb_3_v3_left, flipper_gottlieb_3_v3_right.
+        (
+            name: "row 330",
+            eye: (x: 260.0, y: 630.0, z: 230.0),
+            target: (x: 260.0, y: 330.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flipper_mini_1_left, flipper_mini_1_right, flipper_mini_2_left, flipper_mini_2_right.
+        (
+            name: "row 440",
+            eye: (x: 260.0, y: 740.0, z: 230.0),
+            target: (x: 260.0, y: 440.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+    ],
+)

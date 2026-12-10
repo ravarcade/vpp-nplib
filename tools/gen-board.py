@@ -27,6 +27,16 @@ BOARDS = {
         (900.0, [("ball_silver", 50.0), ("leveler", 100.0), ("magnet_core", 150.0), ("em_wheel", 220.0),
                  ("solenoid", 320.0), ("wire_collar", 400.0), ("wires", 460.0)]),
     ]),
+    "bats": (520.0, [
+        (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),
+                 ("flipper_2_1_4in_left", 280.0), ("flipper_2_1_4in_right", 440.0)]),
+        (220.0, [("flipper_3in_left", 60.0), ("flipper_3in_right", 220.0),
+                 ("flipper_2in_text_left", 280.0), ("flipper_2in_text_right", 440.0)]),
+        (330.0, [("flipper_gottlieb_3_v2_left", 60.0), ("flipper_gottlieb_3_v2_right", 220.0),
+                 ("flipper_gottlieb_3_v3_left", 280.0), ("flipper_gottlieb_3_v3_right", 440.0)]),
+        (440.0, [("flipper_mini_1_left", 60.0), ("flipper_mini_1_right", 220.0),
+                 ("flipper_mini_2_left", 280.0), ("flipper_mini_2_right", 440.0)]),
+    ]),
 }
 
 PROJECT = """#![enable(implicit_some)]

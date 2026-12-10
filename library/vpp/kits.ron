@@ -4305,6 +4305,360 @@
                 ),
             },
         ),
+        // A 2" bat, yellow, red rubber Left.
+        "flipper_2in_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 48.0,
+                        base_radius_mm: 11.6,
+                        end_radius_mm: 3.6,
+                        height_mm: 25.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_2in_core", material: "bat_yellow", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_2in_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 2" bat, yellow, red rubber Right.
+        "flipper_2in_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 48.0,
+                        base_radius_mm: 11.6,
+                        end_radius_mm: 3.6,
+                        height_mm: 25.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_2in_right_core", material: "bat_yellow", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_2in_right_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 2 1/4" bat, white, red rubber Left.
+        "flipper_2_1_4in_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 50.0,
+                        base_radius_mm: 8.7,
+                        end_radius_mm: 3.6,
+                        height_mm: 25.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_2_1_4in_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_2_1_4in_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 2 1/4" bat, white, red rubber Right.
+        "flipper_2_1_4in_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 50.0,
+                        base_radius_mm: 8.7,
+                        end_radius_mm: 3.6,
+                        height_mm: 25.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_2_1_4in_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_2_1_4in_right_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 3" bat, white, blue rubber Left.
+        "flipper_3in_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 64.0,
+                        base_radius_mm: 10.6,
+                        end_radius_mm: 5.8,
+                        height_mm: 25.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_3in_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_3in_rubber", material: "rubber_blue", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 3" bat, white, blue rubber Right.
+        "flipper_3in_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 64.0,
+                        base_radius_mm: 10.6,
+                        end_radius_mm: 5.8,
+                        height_mm: 25.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_3in_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_3in_right_rubber", material: "rubber_blue", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 2" bat with raised text, white, black rubber Left.
+        "flipper_2in_text_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 49.0,
+                        base_radius_mm: 11.6,
+                        end_radius_mm: 2.6,
+                        height_mm: 24.2,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_2in_text_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_2in_text_rubber", material: "rubber_black", bind: (effect: "Ride")),
+                        "text": (mesh: "bat_2in_text_text", material: "bat_blue", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A 2" bat with raised text, white, black rubber Right.
+        "flipper_2in_text_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 49.0,
+                        base_radius_mm: 11.6,
+                        end_radius_mm: 2.6,
+                        height_mm: 24.2,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_2in_text_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_2in_text_right_rubber", material: "rubber_black", bind: (effect: "Ride")),
+                        "text": (mesh: "bat_2in_text_right_text", material: "bat_blue", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A Gottlieb 3" bat, second style, white, red rubber Left.
+        "flipper_gottlieb_3_v2_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 63.0,
+                        base_radius_mm: 12.9,
+                        end_radius_mm: 6.5,
+                        height_mm: 23.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_gottlieb_3_v2_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_gottlieb_3_v2_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A Gottlieb 3" bat, second style, white, red rubber Right.
+        "flipper_gottlieb_3_v2_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 63.0,
+                        base_radius_mm: 12.9,
+                        end_radius_mm: 6.5,
+                        height_mm: 23.4,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_gottlieb_3_v2_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_gottlieb_3_v2_right_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A Gottlieb 3" bat, third style, white, red rubber Left.
+        "flipper_gottlieb_3_v3_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 66.1,
+                        base_radius_mm: 11.2,
+                        end_radius_mm: 1.6,
+                        height_mm: 20.6,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_gottlieb_3_v3_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_gottlieb_3_v3_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A Gottlieb 3" bat, third style, white, red rubber Right.
+        "flipper_gottlieb_3_v3_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 66.1,
+                        base_radius_mm: 11.2,
+                        end_radius_mm: 1.6,
+                        height_mm: 20.6,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_gottlieb_3_v3_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_gottlieb_3_v3_right_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A mini bat, white, red rubber Left.
+        "flipper_mini_1_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 49.0,
+                        base_radius_mm: 10.9,
+                        end_radius_mm: 2.5,
+                        height_mm: 24.2,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_mini_1_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_mini_1_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A mini bat, white, red rubber Right.
+        "flipper_mini_1_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 49.0,
+                        base_radius_mm: 10.9,
+                        end_radius_mm: 2.5,
+                        height_mm: 24.2,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_mini_1_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_mini_1_right_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A mini bat, white, black rubber Left.
+        "flipper_mini_2_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 48.0,
+                        base_radius_mm: 11.5,
+                        end_radius_mm: 3.1,
+                        height_mm: 26.0,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_mini_2_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_mini_2_rubber", material: "rubber_black", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A mini bat, white, black rubber Right.
+        "flipper_mini_2_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 48.0,
+                        base_radius_mm: 11.5,
+                        end_radius_mm: 3.1,
+                        height_mm: 26.0,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_mini_2_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_mini_2_right_rubber", material: "rubber_black", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
         // A Bally 2" bat, white, white rubber Left.
         "flipper_bally_2_left": (
             category: "Flipper",

@@ -2505,6 +2505,174 @@ slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat 
 params = { length_mm = 46.2, base_radius_mm = 10.7, end_radius_mm = 4.9, height_mm = 26.0 }
 
 [[part]]
+name = "bat_2in"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 2"'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.30]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 48.0, base_radius_mm = 11.6, end_radius_mm = 3.6, height_mm = 25.4 }
+
+[[part]]
+name = "bat_2in_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 2"'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.30]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 48.0, base_radius_mm = 11.6, end_radius_mm = 3.6, height_mm = 25.4 }
+
+[[part]]
+name = "bat_2_1_4in"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 2"1/4'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.30]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 50.0, base_radius_mm = 8.7, end_radius_mm = 3.6, height_mm = 25.4 }
+
+[[part]]
+name = "bat_2_1_4in_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 2"1/4'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.30]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 50.0, base_radius_mm = 8.7, end_radius_mm = 3.6, height_mm = 25.4 }
+
+[[part]]
+name = "bat_3in"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 3"'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.20]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 64.0, base_radius_mm = 10.6, end_radius_mm = 5.8, height_mm = 25.4 }
+
+[[part]]
+name = "bat_3in_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 3"'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.20]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 64.0, base_radius_mm = 10.6, end_radius_mm = 5.8, height_mm = 25.4 }
+
+[[part]]
+name = "bat_2in_text"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 2" - Left'
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.70]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 49.0, base_radius_mm = 11.6, end_radius_mm = 2.6, height_mm = 24.2 }
+
+[[part]]
+name = "bat_2in_text_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper 2" - Left'
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.70]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 49.0, base_radius_mm = 11.6, end_radius_mm = 2.6, height_mm = 24.2 }
+
+[[part]]
+name = "bat_gottlieb_3_v2"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Gottlieb 3" v2'
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.45]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 63.0, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.4 }
+
+[[part]]
+name = "bat_gottlieb_3_v2_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Gottlieb 3" v2'
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.45]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 63.0, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.4 }
+
+[[part]]
+name = "bat_gottlieb_3_v3"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Gottlieb 3" v3'
+origin = "axis"
+offset_mm = [0.0, 0.0, -10.80]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 66.1, base_radius_mm = 11.2, end_radius_mm = 1.6, height_mm = 20.6 }
+
+[[part]]
+name = "bat_gottlieb_3_v3_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Gottlieb 3" v3'
+origin = "axis"
+offset_mm = [0.0, 0.0, -10.80]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 66.1, base_radius_mm = 11.2, end_radius_mm = 1.6, height_mm = 20.6 }
+
+[[part]]
+name = "bat_mini_1"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Mini 1'
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.70]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 49.0, base_radius_mm = 10.9, end_radius_mm = 2.5, height_mm = 24.2 }
+
+[[part]]
+name = "bat_mini_1_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Mini 1'
+origin = "axis"
+offset_mm = [0.0, 0.0, -12.70]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 49.0, base_radius_mm = 10.9, end_radius_mm = 2.5, height_mm = 24.2 }
+
+[[part]]
+name = "bat_mini_2"
+blend = "Flipper/Flippers.blend"
+object = 'Mini Flipper'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.60]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 48.0, base_radius_mm = 11.5, end_radius_mm = 3.1, height_mm = 26.0 }
+
+[[part]]
+name = "bat_mini_2_right"
+blend = "Flipper/Flippers.blend"
+object = 'Mini Flipper'
+origin = "axis"
+offset_mm = [0.0, 0.0, -13.60]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 48.0, base_radius_mm = 11.5, end_radius_mm = 3.1, height_mm = 26.0 }
+
+[[part]]
 name = "bat_bally_2"
 blend = "Flipper/Flippers.blend"
 object = "Flipper Bally 2\" - No Text"

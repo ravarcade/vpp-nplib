@@ -1,0 +1,62 @@
+#![enable(implicit_some)]
+(
+    format_version: 0,
+    presets: [
+        // Every row, from the player's end.
+        (
+            name: "all",
+            eye: (x: 260.0, y: 2470.0, z: 700.0),
+            target: (x: 260.0, y: 1010.0, z: 0.0),
+            fov_deg: 42.0,
+        ),
+        // steel: 0.35, 0.1, 0.05, 0.02, 0.01, 0
+        (
+            name: "steel",
+            eye: (x: 260.0, y: 430.0, z: 260.0),
+            target: (x: 260.0, y: 130.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // aluminium_polished: 0.35, 0.1, 0.05, 0.02, 0.01, 0
+        (
+            name: "aluminium_polished",
+            eye: (x: 260.0, y: 690.0, z: 260.0),
+            target: (x: 260.0, y: 390.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // plastic_white: 0.2, 0.1, 0.05, 0.02, 0.01, 0
+        (
+            name: "plastic_white",
+            eye: (x: 260.0, y: 950.0, z: 260.0),
+            target: (x: 260.0, y: 650.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // clear_amber: 0.12, 0.06, 0.03, 0.02, 0.01, 0
+        (
+            name: "clear_amber",
+            eye: (x: 260.0, y: 1210.0, z: 260.0),
+            target: (x: 260.0, y: 910.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // wood_wall: 3, 1, 0.6, 0.3, 0.15, 0
+        (
+            name: "wood_wall",
+            eye: (x: 260.0, y: 1470.0, z: 260.0),
+            target: (x: 260.0, y: 1170.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // wood_painted_black: 3, 1, 0.6, 0.3, 0.15, 0
+        (
+            name: "wood_painted_black",
+            eye: (x: 260.0, y: 1730.0, z: 260.0),
+            target: (x: 260.0, y: 1430.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+        // wood_painted_black_smooth: 3, 1, 0.6, 0.3, 0.15, 0
+        (
+            name: "wood_painted_black_smooth",
+            eye: (x: 260.0, y: 1990.0, z: 260.0),
+            target: (x: 260.0, y: 1690.0, z: 15.0),
+            fov_deg: 45.0,
+        ),
+    ],
+)

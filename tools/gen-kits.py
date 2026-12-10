@@ -296,6 +296,12 @@ FITTINGS = [
     ("inlane_guide_metal_2", "A steel inlane guide on two posts.", {
         "model": ("inlane_guide_metal_2", None, "steel_dirty")}, True,
      ("post_round_1_1_4", [(61.17, 23.08), (28.36, 1.69)])),
+    ("inlane_guide_metal_1_mirrored", "The steel inlane guide on one post, for the other side.", {
+        "model": ("inlane_guide_metal_1_mirrored", None, "steel_dirty")}, True,
+     ("post_round_1_1_4", [(-57.72, 21.95)])),
+    ("inlane_guide_metal_2_mirrored", "The steel inlane guide on two posts, for the other side.", {
+        "model": ("inlane_guide_metal_2_mirrored", None, "steel_dirty")}, True,
+     ("post_round_1_1_4", [(-61.17, 23.08), (-28.36, 1.69)])),
     ("flat_rail", "An aluminium flat rail on its brackets.", {
         "rail": ("flat_rail", "rail", "aluminium"), "trim": ("flat_rail", "trim", "aluminium_polished"),
         "bracket": ("flat_rail", "bracket", "aluminium_dirty")}, True, None),
@@ -307,17 +313,12 @@ FITTINGS = [
      False, None),
     ("ramp_stop_rubber", "A blue rubber stop at a ramp's end.", {
         "model": ("ramp_stop_rubber", None, "rubber_blue")}, True, None),
-    ("wood_guide", "A wooden guide 2\" long, bare maple.", {"model": ("wood_guide", None, "wood_wall")}, True, None),
-    ("wood_guide_black", "A wooden guide painted black over its planks.", {
-        "model": ("wood_guide", None, "wood_painted_black")}, True, None),
-    ("wood_guide_black_smooth", "A wooden guide painted black, smooth.", {
-        "model": ("wood_guide", None, "wood_painted_black_smooth")}, True, None),
     ("ball_guide_bracket", "A steel bracket holding a ball guide wire, with its clip.", {
         "model": ("ball_guide_bracket", None, "steel_dirty"),
         "fixture": ("ball_guide_fixture", None, "steel_dirty")}, True, None),
     ("wpc_trough", "A WPC ball trough, under the playfield.", {
         "model": ("wpc_trough", "model", "steel"), "rubber": ("wpc_trough", "rubber", "rubber_blue")},
-     False, None),
+     True, None),
     ("ball_silver", "A pinball, still: for a toy or a display.", {"model": ("ball_silver", None, "silver")},
      False, None),
     ("leveler", "A bubble level, as on an apron.", {
@@ -325,9 +326,9 @@ FITTINGS = [
         "bubble": ("leveler", "bubble", "clear_clear")}, False, None),
     ("magnet_core", "A magnet's core, under the playfield.", {"model": ("magnet_core", None, "steel_dirty")},
      False, None),
-    ("em_wheel", "An EM game's rubber wheel on its hub.", {
+    ("em_wheel", "An EM game's rubber wheel on its hub, its rubber met.", {
         "rubber": ("em_wheel", "rubber", "rubber_magenta"), "hub": ("em_wheel", "hub", "steel_dirty"),
-        "nut": ("em_wheel", "nut", "zinc_dirty")}, False, None),
+        "nut": ("em_wheel", "nut", "zinc_dirty")}, True, None),
     ("solenoid", "A coil on its frame, its wrap plain.", {
         "frame": ("solenoid", "frame", "steel"), "wrap": ("solenoid", "wrap", "plastic_white"),
         "bobbin": ("solenoid", "bobbin", "plastic_white_translucent")}, False, None),

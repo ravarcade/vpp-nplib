@@ -204,10 +204,14 @@ def write_project(parts, profile, library):
 
 
 def box(b):
-    """A `boxes` entry of parts.toml as a collision entry (ADR-0056)."""
+    """A `boxes` entry of parts.toml as a collision entry (ADR-0056): a box,
+    or a cylinder where it gives a radius and a length."""
     vec = lambda v: "(x: %s, y: %s, z: %s)" % tuple(float(c) for c in v)
     tilt, spin = float(b.get("tilt_deg", 0.0)), float(b.get("turn_deg", 0.0))
     turn = ", rotation_deg: (x: %s, y: 0.0, z: %s)" % (tilt, spin) if tilt or spin else ""
+    if "radius" in b:
+        return '(kind: "Cylinder", center_mm: %s, radius_mm: %s, length_mm: %s%s)' % (
+            vec(b["center"]), float(b["radius"]), float(b["length"]), turn)
     return '(kind: "Box", center_mm: %s, size_mm: %s%s)' % (vec(b["center"]), vec(b["size"]), turn)
 
 

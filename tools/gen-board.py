@@ -20,13 +20,13 @@ KITS = os.path.join(ROOT, "library", "vpp", "kits.ron")
 BOARDS = {
     "fittings": (520.0, [
         (180.0, [("inlane_guide_stern_upper", 110.0), ("inlane_guide_stern_upper_mirrored", 410.0)]),
-        (440.0, [("inlane_guide_metal_1", 60.0), ("inlane_guide_metal_2", 300.0)]),
-        (640.0, [("flat_rail", 80.0), ("ball_guide_bracket", 200.0), ("ramp_stop_rubber", 260.0),
-                 ("wood_guide", 320.0), ("wood_guide_black", 370.0), ("wood_guide_black_smooth", 420.0)]),
-        (780.0, [("ramp_start_1", 120.0), ("ramp_start_2", 220.0), ("wpc_trough", 380.0)]),
-        (900.0, [("ball_silver", 50.0), ("leveler", 100.0), ("magnet_core", 150.0), ("em_wheel", 220.0),
+        (400.0, [("inlane_guide_metal_1", 40.0), ("inlane_guide_metal_1_mirrored", 480.0)]),
+        (560.0, [("inlane_guide_metal_2", 60.0), ("inlane_guide_metal_2_mirrored", 460.0)]),
+        (700.0, [("flat_rail", 80.0), ("ball_guide_bracket", 220.0), ("ramp_stop_rubber", 320.0)]),
+        (820.0, [("ramp_start_1", 120.0), ("ramp_start_2", 220.0), ("wpc_trough", 380.0)]),
+        (950.0, [("ball_silver", 50.0), ("leveler", 100.0), ("magnet_core", 150.0), ("em_wheel", 220.0),
                  ("solenoid", 320.0), ("wire_collar", 400.0), ("wires", 460.0)]),
-        (1040.0, [("bulb_555_sleeved", 50.0), ("bulb_86", 90.0), ("light_socket", 140.0), ("spotlight", 210.0),
+        (1080.0, [("bulb_555_sleeved", 50.0), ("bulb_86", 90.0), ("light_socket", 140.0), ("spotlight", 210.0),
                   ("flasher_rivet", 280.0), ("bumper_gottlieb_screw", 400.0)]),
     ]),
     "bats": (520.0, [

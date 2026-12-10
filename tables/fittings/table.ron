@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 1260.0),
+                    size: (x: 520.0, y: 1300.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -40,7 +40,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 60.000, y: 440.000),
+                    center: (x: 40.000, y: 400.000),
                 ),
                 visual: {
                     "model": (mesh: "vpp::inlane_guide_metal_1", material: "vpp::steel_dirty"),
@@ -50,7 +50,28 @@
                 layer: "playfield",
                 item: (
                     kind: "Post",
-                    center: (x: 117.720, y: 461.950),
+                    center: (x: 97.720, y: 421.950),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_metal_1_mirrored_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 480.000, y: 400.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_metal_1_mirrored", material: "vpp::steel_dirty"),
+                },
+            ),
+            "inlane_guide_metal_1_mirrored_post_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 422.280, y: 421.950),
                     radius_mm: 4.65,
                 ),
                 visual: {
@@ -61,7 +82,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 300.000, y: 440.000),
+                    center: (x: 60.000, y: 560.000),
                 ),
                 visual: {
                     "model": (mesh: "vpp::inlane_guide_metal_2", material: "vpp::steel_dirty"),
@@ -71,7 +92,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Post",
-                    center: (x: 361.170, y: 463.080),
+                    center: (x: 121.170, y: 583.080),
                     radius_mm: 4.65,
                 ),
                 visual: {
@@ -82,7 +103,39 @@
                 layer: "playfield",
                 item: (
                     kind: "Post",
-                    center: (x: 328.360, y: 441.690),
+                    center: (x: 88.360, y: 561.690),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_metal_2_mirrored_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 460.000, y: 560.000),
+                ),
+                visual: {
+                    "model": (mesh: "vpp::inlane_guide_metal_2_mirrored", material: "vpp::steel_dirty"),
+                },
+            ),
+            "inlane_guide_metal_2_mirrored_post_1": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 398.830, y: 583.080),
+                    radius_mm: 4.65,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::post_round_1_1_4", material: "vpp::steel"),
+                },
+            ),
+            "inlane_guide_metal_2_mirrored_post_2": (
+                layer: "playfield",
+                item: (
+                    kind: "Post",
+                    center: (x: 431.640, y: 561.690),
                     radius_mm: 4.65,
                 ),
                 visual: {
@@ -93,7 +146,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 80.000, y: 640.000),
+                    center: (x: 80.000, y: 700.000),
                 ),
                 visual: {
                     "rail": (mesh: "vpp::flat_rail_rail", material: "vpp::aluminium"),
@@ -105,7 +158,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 200.000, y: 640.000),
+                    center: (x: 220.000, y: 700.000),
                 ),
                 visual: {
                     "model": (mesh: "vpp::ball_guide_bracket", material: "vpp::steel_dirty"),
@@ -116,47 +169,17 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 260.000, y: 640.000),
+                    center: (x: 320.000, y: 700.000),
                 ),
                 visual: {
                     "model": (mesh: "vpp::ramp_stop_rubber", material: "vpp::rubber_blue"),
-                },
-            ),
-            "wood_guide_guide": (
-                layer: "playfield",
-                item: (
-                    kind: "Ornament",
-                    center: (x: 320.000, y: 640.000),
-                ),
-                visual: {
-                    "model": (mesh: "vpp::wood_guide", material: "vpp::wood_wall"),
-                },
-            ),
-            "wood_guide_black_guide": (
-                layer: "playfield",
-                item: (
-                    kind: "Ornament",
-                    center: (x: 370.000, y: 640.000),
-                ),
-                visual: {
-                    "model": (mesh: "vpp::wood_guide", material: "vpp::wood_painted_black"),
-                },
-            ),
-            "wood_guide_black_smooth_guide": (
-                layer: "playfield",
-                item: (
-                    kind: "Ornament",
-                    center: (x: 420.000, y: 640.000),
-                ),
-                visual: {
-                    "model": (mesh: "vpp::wood_guide", material: "vpp::wood_painted_black_smooth"),
                 },
             ),
             "ramp_start_1_guide": (
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 120.000, y: 780.000),
+                    center: (x: 120.000, y: 820.000),
                     collidable: false,
                 ),
                 visual: {
@@ -168,7 +191,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 220.000, y: 780.000),
+                    center: (x: 220.000, y: 820.000),
                     collidable: false,
                 ),
                 visual: {
@@ -180,8 +203,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 380.000, y: 780.000),
-                    collidable: false,
+                    center: (x: 380.000, y: 820.000),
                 ),
                 visual: {
                     "model": (mesh: "vpp::wpc_trough_model", material: "vpp::steel"),
@@ -192,7 +214,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 50.000, y: 900.000),
+                    center: (x: 50.000, y: 950.000),
                     collidable: false,
                 ),
                 visual: {
@@ -203,7 +225,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 100.000, y: 900.000),
+                    center: (x: 100.000, y: 950.000),
                     collidable: false,
                 ),
                 visual: {
@@ -216,7 +238,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 150.000, y: 900.000),
+                    center: (x: 150.000, y: 950.000),
                     collidable: false,
                 ),
                 visual: {
@@ -227,8 +249,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 220.000, y: 900.000),
-                    collidable: false,
+                    center: (x: 220.000, y: 950.000),
                 ),
                 visual: {
                     "rubber": (mesh: "vpp::em_wheel_rubber", material: "vpp::rubber_magenta"),
@@ -240,7 +261,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 320.000, y: 900.000),
+                    center: (x: 320.000, y: 950.000),
                     collidable: false,
                 ),
                 visual: {
@@ -253,7 +274,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 400.000, y: 900.000),
+                    center: (x: 400.000, y: 950.000),
                     collidable: false,
                 ),
                 visual: {
@@ -264,7 +285,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 460.000, y: 900.000),
+                    center: (x: 460.000, y: 950.000),
                     collidable: false,
                 ),
                 visual: {
@@ -276,7 +297,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Light",
-                    center: (x: 50.000, y: 1040.000),
+                    center: (x: 50.000, y: 1080.000),
                     offset_mm: (x: 0.0, y: 0.0, z: 6.3),
                     style: "vpp::bulb_warm",
                 ),
@@ -290,7 +311,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Light",
-                    center: (x: 90.000, y: 1040.000),
+                    center: (x: 90.000, y: 1080.000),
                     offset_mm: (x: 0.0, y: 0.0, z: 5.8),
                     style: "vpp::bulb_warm",
                 ),
@@ -303,7 +324,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Light",
-                    center: (x: 140.000, y: 1040.000),
+                    center: (x: 140.000, y: 1080.000),
                     offset_mm: (x: 0.0, y: 0.0, z: 17.0),
                     style: "vpp::bulb_warm",
                 ),
@@ -316,7 +337,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Light",
-                    center: (x: 210.000, y: 1040.000),
+                    center: (x: 210.000, y: 1080.000),
                     offset_mm: (x: 0.0, y: 0.0, z: 17.8),
                     style: "vpp::bulb_warm",
                 ),
@@ -330,7 +351,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Ornament",
-                    center: (x: 280.000, y: 1040.000),
+                    center: (x: 280.000, y: 1080.000),
                     collidable: false,
                 ),
                 visual: {
@@ -341,7 +362,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Bumper",
-                    center: (x: 400.000, y: 1040.000),
+                    center: (x: 400.000, y: 1080.000),
                     body_radius_mm: 16.0,
                     skirt_radius_mm: 25.0,
                     ring_radius_mm: 30.0,

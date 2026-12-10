@@ -5,8 +5,8 @@
         // The whole board, from the player's end.
         (
             name: "all",
-            eye: (x: 260.0, y: 1660.0, z: 650.0),
-            target: (x: 260.0, y: 630.0, z: 0.0),
+            eye: (x: 260.0, y: 1700.0, z: 650.0),
+            target: (x: 260.0, y: 650.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // inlane_guide_stern_upper, inlane_guide_stern_upper_mirrored.
@@ -16,39 +16,46 @@
             target: (x: 260.0, y: 180.0, z: 0.0),
             fov_deg: 45.0,
         ),
-        // inlane_guide_metal_1, inlane_guide_metal_2.
+        // inlane_guide_metal_1, inlane_guide_metal_1_mirrored.
         (
-            name: "row 440",
-            eye: (x: 260.0, y: 740.0, z: 230.0),
-            target: (x: 260.0, y: 440.0, z: 0.0),
+            name: "row 400",
+            eye: (x: 260.0, y: 700.0, z: 230.0),
+            target: (x: 260.0, y: 400.0, z: 0.0),
             fov_deg: 45.0,
         ),
-        // flat_rail, ball_guide_bracket, ramp_stop_rubber, wood_guide, wood_guide_black, wood_guide_black_smooth.
+        // inlane_guide_metal_2, inlane_guide_metal_2_mirrored.
         (
-            name: "row 640",
-            eye: (x: 260.0, y: 940.0, z: 230.0),
-            target: (x: 260.0, y: 640.0, z: 0.0),
+            name: "row 560",
+            eye: (x: 260.0, y: 860.0, z: 230.0),
+            target: (x: 260.0, y: 560.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flat_rail, ball_guide_bracket, ramp_stop_rubber.
+        (
+            name: "row 700",
+            eye: (x: 260.0, y: 1000.0, z: 230.0),
+            target: (x: 260.0, y: 700.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // ramp_start_1, ramp_start_2, wpc_trough.
         (
-            name: "row 780",
-            eye: (x: 260.0, y: 1080.0, z: 230.0),
-            target: (x: 260.0, y: 780.0, z: 0.0),
+            name: "row 820",
+            eye: (x: 260.0, y: 1120.0, z: 230.0),
+            target: (x: 260.0, y: 820.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // ball_silver, leveler, magnet_core, em_wheel, solenoid, wire_collar, wires.
         (
-            name: "row 900",
-            eye: (x: 260.0, y: 1200.0, z: 230.0),
-            target: (x: 260.0, y: 900.0, z: 0.0),
+            name: "row 950",
+            eye: (x: 260.0, y: 1250.0, z: 230.0),
+            target: (x: 260.0, y: 950.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // bulb_555_sleeved, bulb_86, light_socket, spotlight, flasher_rivet, bumper_gottlieb_screw.
         (
-            name: "row 1040",
-            eye: (x: 260.0, y: 1340.0, z: 230.0),
-            target: (x: 260.0, y: 1040.0, z: 0.0),
+            name: "row 1080",
+            eye: (x: 260.0, y: 1380.0, z: 230.0),
+            target: (x: 260.0, y: 1080.0, z: 0.0),
             fov_deg: 45.0,
         ),
     ],

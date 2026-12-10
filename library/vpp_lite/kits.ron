@@ -2489,6 +2489,66 @@
                 ),
             },
         ),
+        // The steel inlane guide on one post, for the other side.
+        "inlane_guide_metal_1_mirrored": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_metal_1_mirrored", material: "steel_dirty"),
+                    },
+                ),
+                "post_1": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -57.72, y: 21.95),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // The steel inlane guide on two posts, for the other side.
+        "inlane_guide_metal_2_mirrored": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                    ),
+                    visual: {
+                        "model": (mesh: "inlane_guide_metal_2_mirrored", material: "steel_dirty"),
+                    },
+                ),
+                "post_1": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -61.17, y: 23.08),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+                "post_2": (
+                    item: (
+                        kind: "Post",
+                        center: (x: -28.36, y: 1.69),
+                        radius_mm: 4.65,
+                    ),
+                    visual: {
+                        "body": (mesh: "post_round_1_1_4", material: "steel"),
+                    },
+                ),
+            },
+        ),
         // An aluminium flat rail on its brackets.
         "flat_rail": (
             category: "Ornament",
@@ -2555,51 +2615,6 @@
                 ),
             },
         ),
-        // A wooden guide 2" long, bare maple.
-        "wood_guide": (
-            category: "Ornament",
-            elements: {
-                "guide": (
-                    item: (
-                        kind: "Ornament",
-                        center: (x: 0.0, y: 0.0),
-                    ),
-                    visual: {
-                        "model": (mesh: "wood_guide", material: "wood_wall"),
-                    },
-                ),
-            },
-        ),
-        // A wooden guide painted black over its planks.
-        "wood_guide_black": (
-            category: "Ornament",
-            elements: {
-                "guide": (
-                    item: (
-                        kind: "Ornament",
-                        center: (x: 0.0, y: 0.0),
-                    ),
-                    visual: {
-                        "model": (mesh: "wood_guide", material: "wood_painted_black"),
-                    },
-                ),
-            },
-        ),
-        // A wooden guide painted black, smooth.
-        "wood_guide_black_smooth": (
-            category: "Ornament",
-            elements: {
-                "guide": (
-                    item: (
-                        kind: "Ornament",
-                        center: (x: 0.0, y: 0.0),
-                    ),
-                    visual: {
-                        "model": (mesh: "wood_guide", material: "wood_painted_black_smooth"),
-                    },
-                ),
-            },
-        ),
         // A steel bracket holding a ball guide wire, with its clip.
         "ball_guide_bracket": (
             category: "Ornament",
@@ -2624,7 +2639,6 @@
                     item: (
                         kind: "Ornament",
                         center: (x: 0.0, y: 0.0),
-                        collidable: false,
                     ),
                     visual: {
                         "model": (mesh: "wpc_trough_model", material: "steel"),
@@ -2683,7 +2697,7 @@
                 ),
             },
         ),
-        // An EM game's rubber wheel on its hub.
+        // An EM game's rubber wheel on its hub, its rubber met.
         "em_wheel": (
             category: "Ornament",
             elements: {
@@ -2691,7 +2705,6 @@
                     item: (
                         kind: "Ornament",
                         center: (x: 0.0, y: 0.0),
-                        collidable: false,
                     ),
                     visual: {
                         "rubber": (mesh: "em_wheel_rubber", material: "rubber_magenta"),

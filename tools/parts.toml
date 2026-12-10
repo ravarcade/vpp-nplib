@@ -55,7 +55,8 @@
 #   boxes     what the ball meets instead, roughly: boxes in the model's own
 #             frame (mm, +Y down-table, +Z up), each {center, size, tilt_deg
 #             about X, turn_deg about Z after it, role: the model it goes on
-#             where there are several}
+#             where there are several}; with radius and length instead of
+#             size, a cylinder along its own z
 #
 # project.ron of each profile's library is written from this: [library] and an
 # asset per model. Nothing else is in it.
@@ -2151,7 +2152,8 @@ collision = "self"
 # The lane guides' EM and single-sided lengths; upstream's opaque lane
 # plastics let half the light through, read as the clear colours here. Not
 # taken: the lined 2 1/8" guide, the plain red one's mesh in the same
-# colour group. The DE/Sega/Stern guide's clear upper is placed
+# colour group; the wood guides, upstream's samples of its wood materials.
+# The DE/Sega/Stern guide's clear upper is placed
 # as the guide below it is (origin base): upstream shows the upper 12" to
 # the side at the guide's own height. Not taken either: the guide's wire,
 # drawn by geometry nodes the converter reads no mesh from.
@@ -2276,6 +2278,30 @@ slot = "model"
 collision = "self"
 
 [[part]]
+name = "inlane_guide_metal_1_mirrored"
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - Metal 1 Hole"
+origin = "pivot"
+pivot = "Bottom Lane Guide - Metal 1 Hole"
+pivot_floor = true
+mirror_x = true
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
+name = "inlane_guide_metal_2_mirrored"
+blend = "Lane Guides/Guides.blend"
+object = "Bottom Lane Guide - Metal 2 Holes"
+origin = "pivot"
+pivot = "Bottom Lane Guide - Metal 2 Holes"
+pivot_floor = true
+mirror_x = true
+kind = "Ornament"
+slot = "model"
+collision = "self"
+
+[[part]]
 name = "flat_rail"
 blend = "Lane Guides/Guides.blend"
 object = "Flat Rail with brackets"
@@ -2317,15 +2343,6 @@ slot = "model"
 collision = "self"
 
 [[part]]
-name = "wood_guide"
-blend = "Lane Guides/Guides.blend"
-object = "Wood guide"
-origin = "base"
-kind = "Ornament"
-slot = "model"
-collision = "self"
-
-[[part]]
 name = "ball_guide_bracket"
 smooth_deg = 40
 blend = "Lane Guides/Guides.blend"
@@ -2355,6 +2372,18 @@ object = "WPC Trough"
 origin = "top"
 kind = "Ornament"
 slots = { "Metal - Steel" = "model", "Rubber - Blue" = "rubber" }
+# A sketch of what a ball meets inside (author): the floor it rolls down,
+# its sides and upper end, the end wall rising, the chute's plate and the
+# rubber over it that turns the ball back down.
+boxes = [
+    { role = "model", center = [0.0, -26.1, -90.7], size = [34.0, 190.9, 3.0], tilt_deg = -5.6 },
+    { role = "model", center = [-17.5, -10.0, -81.5], size = [2.0, 222.0, 47.0] },
+    { role = "model", center = [17.5, -10.0, -81.5], size = [2.0, 222.0, 47.0] },
+    { role = "model", center = [0.0, -121.0, -69.0], size = [34.0, 2.0, 24.0] },
+    { role = "model", center = [0.0, 90.2, -74.2], size = [34.0, 83.1, 3.0], tilt_deg = 59.6 },
+    { role = "model", center = [0.0, 71.9, -35.5], size = [34.0, 51.0, 3.0], tilt_deg = 69.7 },
+    { role = "model", center = [0.0, 89.5, -7.1], size = [26.0, 27.6, 3.0], tilt_deg = 20.6 },
+]
 
 # --- flippers: a bat's models in the frame it swings in -----------------------
 #
@@ -2800,6 +2829,9 @@ object = "Rubber EM Wheel"
 origin = "base"
 kind = "Ornament"
 slots = { "Rubber - Magenta" = "rubber", "Rubber - Black" = "tyre", "Metal - Steel with AO dirt" = "hub", "Metal - Zinc with AO dirt" = "nut" }
+# Its rubber is what a ball meets: a wheel standing on the bed, its axis
+# level and turned 135 degrees in plan.
+boxes = [{ role = "rubber", center = [-9.4, 9.5, 19.4], radius = 19.4, length = 13.3, tilt_deg = 90.0, turn_deg = 225.0 }]
 
 [[part]]
 name = "solenoid"

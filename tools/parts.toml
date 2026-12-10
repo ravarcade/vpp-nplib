@@ -2544,3 +2544,66 @@ offset_mm = [0.0, 0.0, -11.9]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
 params = { length_mm = 45.1, base_radius_mm = 10.0, end_radius_mm = 7.0, height_mm = 24.2 }
+
+# --- miscellaneous: decoration, met by nothing --------------------------------
+#
+# Not taken: the plastic with a decal (another game's ramp art); the
+# solenoid's printed label is left plain.
+
+[[part]]
+name = "ball_silver"
+smooth_deg = 40
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Ball"
+origin = "base"
+kind = "Ornament"
+slot = "model"
+
+[[part]]
+name = "leveler"
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Leveler"
+origin = "base"
+kind = "Ornament"
+slots = { "Plastic - Black Glossy" = "body", "Leveler - Material" = "liquid", "Leveler - Bubble" = "bubble" }
+
+[[part]]
+name = "magnet_core"
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Magnet Core"
+origin = "top"
+kind = "Ornament"
+slot = "model"
+
+[[part]]
+name = "em_wheel"
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Rubber EM Wheel"
+origin = "base"
+kind = "Ornament"
+slots = { "Rubber - Magenta" = "rubber", "Rubber - Black" = "tyre", "Metal - Steel with AO dirt" = "hub", "Metal - Zinc with AO dirt" = "nut" }
+
+[[part]]
+name = "solenoid"
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Solenoid"
+origin = "base"
+kind = "Ornament"
+slots = { "Metal - Steel" = "frame", "Solenoid AE-26-1500" = "wrap", "Plastic - White Translucent" = "bobbin" }
+
+[[part]]
+name = "wire_collar"
+smooth_deg = 40
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Wire Collar"
+origin = "base"
+kind = "Ornament"
+slot = "model"
+
+[[part]]
+name = "wires"
+blend = "Miscellaneous/Miscellaneous.blend"
+object = "Wires"
+origin = "axis"
+kind = "Ornament"
+slots = { "Plastic - Wire Red" = "red", "Plastic - Wire Black" = "black", "Plastic - Wire White" = "white", "Plastic - Wire Green" = "green", "Plastic - Wire Grey" = "grey", "Plastic - Wire Brown" = "brown", "Plastic - Wire Orange" = "orange", "Plastic - Wire Yellow" = "yellow" }

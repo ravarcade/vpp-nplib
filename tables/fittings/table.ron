@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 1000.0),
+                    size: (x: 520.0, y: 1120.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -186,6 +186,90 @@
                 visual: {
                     "model": (mesh: "vpp::wpc_trough_model", material: "vpp::steel"),
                     "rubber": (mesh: "vpp::wpc_trough_rubber", material: "vpp::rubber_blue"),
+                },
+            ),
+            "ball_silver_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 50.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::ball_silver", material: "vpp::silver"),
+                },
+            ),
+            "leveler_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 100.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "body": (mesh: "vpp::leveler_body", material: "vpp::plastic_black"),
+                    "liquid": (mesh: "vpp::leveler_liquid", material: "vpp::clear_green"),
+                    "bubble": (mesh: "vpp::leveler_bubble", material: "vpp::clear_clear"),
+                },
+            ),
+            "magnet_core_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 150.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::magnet_core", material: "vpp::steel_dirty"),
+                },
+            ),
+            "em_wheel_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 220.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "rubber": (mesh: "vpp::em_wheel_rubber", material: "vpp::rubber_magenta"),
+                    "hub": (mesh: "vpp::em_wheel_hub", material: "vpp::steel_dirty"),
+                    "nut": (mesh: "vpp::em_wheel_nut", material: "vpp::zinc_dirty"),
+                },
+            ),
+            "solenoid_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 320.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "frame": (mesh: "vpp::solenoid_frame", material: "vpp::steel"),
+                    "wrap": (mesh: "vpp::solenoid_wrap", material: "vpp::plastic_white"),
+                    "bobbin": (mesh: "vpp::solenoid_bobbin", material: "vpp::plastic_white_translucent"),
+                },
+            ),
+            "wire_collar_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 400.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::wire_collar", material: "vpp::plastic_white"),
+                },
+            ),
+            "wires_guide": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 460.000, y: 900.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "white": (mesh: "vpp::wires_white", material: "vpp::plastic_wire_white"),
+                    "green": (mesh: "vpp::wires_green", material: "vpp::plastic_wire_green"),
                 },
             ),
         },

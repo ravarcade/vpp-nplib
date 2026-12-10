@@ -24,6 +24,8 @@ BOARDS = {
         (640.0, [("flat_rail", 80.0), ("ball_guide_bracket", 200.0), ("ramp_stop_rubber", 260.0),
                  ("wood_guide", 320.0), ("wood_guide_black", 370.0), ("wood_guide_black_smooth", 420.0)]),
         (780.0, [("ramp_start_1", 120.0), ("ramp_start_2", 220.0), ("wpc_trough", 380.0)]),
+        (900.0, [("ball_silver", 50.0), ("leveler", 100.0), ("magnet_core", 150.0), ("em_wheel", 220.0),
+                 ("solenoid", 320.0), ("wire_collar", 400.0), ("wires", 460.0)]),
     ]),
 }
 

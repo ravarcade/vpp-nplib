@@ -309,6 +309,23 @@ FITTINGS = [
     ("wpc_trough", "A WPC ball trough, under the playfield.", {
         "model": ("wpc_trough", "model", "steel"), "rubber": ("wpc_trough", "rubber", "rubber_blue")},
      False, None),
+    ("ball_silver", "A pinball, still: for a toy or a display.", {"model": ("ball_silver", None, "silver")},
+     False, None),
+    ("leveler", "A bubble level, as on an apron.", {
+        "body": ("leveler", "body", "plastic_black"), "liquid": ("leveler", "liquid", "clear_green"),
+        "bubble": ("leveler", "bubble", "clear_clear")}, False, None),
+    ("magnet_core", "A magnet's core, under the playfield.", {"model": ("magnet_core", None, "steel_dirty")},
+     False, None),
+    ("em_wheel", "An EM game's rubber wheel on its hub.", {
+        "rubber": ("em_wheel", "rubber", "rubber_magenta"), "hub": ("em_wheel", "hub", "steel_dirty"),
+        "nut": ("em_wheel", "nut", "zinc_dirty")}, False, None),
+    ("solenoid", "A coil on its frame, its wrap plain.", {
+        "frame": ("solenoid", "frame", "steel"), "wrap": ("solenoid", "wrap", "plastic_white"),
+        "bobbin": ("solenoid", "bobbin", "plastic_white_translucent")}, False, None),
+    ("wire_collar", "A white collar on a wire.", {"model": ("wire_collar", None, "plastic_white")}, False, None),
+    ("wires", "A run of wires through the playfield, white and green.", {
+        "white": ("wires", "white", "plastic_wire_white"), "green": ("wires", "green", "plastic_wire_green")},
+     False, None),
 ]
 #: Hardware, the ball passing through: (kit, comment, part).
 HARDWARE = [

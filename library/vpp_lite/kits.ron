@@ -2610,6 +2610,125 @@
                 ),
             },
         ),
+        // A pinball, still: for a toy or a display.
+        "ball_silver": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "ball_silver", material: "silver"),
+                    },
+                ),
+            },
+        ),
+        // A bubble level, as on an apron.
+        "leveler": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "body": (mesh: "leveler_body", material: "plastic_black"),
+                        "liquid": (mesh: "leveler_liquid", material: "clear_green"),
+                        "bubble": (mesh: "leveler_bubble", material: "clear_clear"),
+                    },
+                ),
+            },
+        ),
+        // A magnet's core, under the playfield.
+        "magnet_core": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "magnet_core", material: "steel_dirty"),
+                    },
+                ),
+            },
+        ),
+        // An EM game's rubber wheel on its hub.
+        "em_wheel": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "rubber": (mesh: "em_wheel_rubber", material: "rubber_magenta"),
+                        "hub": (mesh: "em_wheel_hub", material: "steel_dirty"),
+                        "nut": (mesh: "em_wheel_nut", material: "zinc_dirty"),
+                    },
+                ),
+            },
+        ),
+        // A coil on its frame, its wrap plain.
+        "solenoid": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "frame": (mesh: "solenoid_frame", material: "steel"),
+                        "wrap": (mesh: "solenoid_wrap", material: "plastic_white"),
+                        "bobbin": (mesh: "solenoid_bobbin", material: "plastic_white_translucent"),
+                    },
+                ),
+            },
+        ),
+        // A white collar on a wire.
+        "wire_collar": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "wire_collar", material: "plastic_white"),
+                    },
+                ),
+            },
+        ),
+        // A run of wires through the playfield, white and green.
+        "wires": (
+            category: "Ornament",
+            elements: {
+                "guide": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "white": (mesh: "wires_white", material: "plastic_wire_white"),
+                        "green": (mesh: "wires_green", material: "plastic_wire_green"),
+                    },
+                ),
+            },
+        ),
         // A #8 pan-head screw.
         "screw_8": (
             category: "Ornament",

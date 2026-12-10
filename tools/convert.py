@@ -1,6 +1,7 @@
 """Build the library's models from upstream/pinball-parts.
 
     python tools/convert.py [--profile full|lite] [--only <name> ...]
+    python tools/convert.py --index     # project.ron alone, both profiles
 
 Reads tools/parts.toml. For every .blend it names, one Blender run
 (tools/blender/convert.py) writes the parts as Neopin's intermediate into
@@ -31,11 +32,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--profile", default="full")
     ap.add_argument("--only", nargs="*", help="build only these parts")
+    ap.add_argument("--index", action="store_true", help="write project.ron alone, from the models there")
     a = ap.parse_args()
 
     parts_path = os.path.join(ROOT, "tools", "parts.toml")
     with open(parts_path, "rb") as f:
         parts = tomllib.load(f)
+    if a.index:
+        for profile in parts["profile"].values():
+            write_project(parts, profile, os.path.join(ROOT, "library", profile["library"]))
+        return
     profile = parts["profile"][a.profile]
     chosen = [p for p in parts["part"] if not a.only or p["name"] in a.only]
     if a.only and len(chosen) != len(set(a.only)):
@@ -163,6 +169,9 @@ def write_project(parts, profile, library):
             if part.get("collision") == "self" and (len(found) == 1 or slot == part.get("collision_role")):
                 # The model is what the ball meets, as one closed surface (ADR-0056).
                 fields.append('collision: [(kind: "Mesh", mesh: "%s")]' % stem)
+            boxes = [b for b in part.get("boxes", []) if b.get("role", slot) == slot]
+            if boxes:
+                fields.append("collision: [%s]" % ", ".join(box(b) for b in boxes))
             rows.append('        "%s": (%s),' % (stem, ", ".join(fields)))
     # Textures beside the models: written by tools/gen-textures.py into
     # textures/, which a full run's wipe of assets/ leaves alone.
@@ -192,6 +201,14 @@ def write_project(parts, profile, library):
     with open(os.path.join(library, "project.ron"), "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     print("%s: %d models" % (os.path.relpath(os.path.join(library, "project.ron"), ROOT), len(rows)))
+
+
+def box(b):
+    """A `boxes` entry of parts.toml as a collision entry (ADR-0056)."""
+    vec = lambda v: "(x: %s, y: %s, z: %s)" % tuple(float(c) for c in v)
+    tilt = float(b.get("tilt_deg", 0.0))
+    turn = ", rotation_deg: (x: %s, y: 0.0, z: 0.0)" % tilt if tilt else ""
+    return '(kind: "Box", center_mm: %s, size_mm: %s%s)' % (vec(b["center"]), vec(b["size"]), turn)
 
 
 def cook_mesh():

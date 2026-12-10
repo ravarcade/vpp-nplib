@@ -171,13 +171,15 @@ STANDING_TARGETS = [
     ("target_500_5835", "A standing target on its own bracket, red.", "target_500_5835", "red"),
 ]
 #: Kickers: (kit, comment, hole radius mm, turned deg, slots: slot -> (part,
-#: role or None, material)). The hole is round, wider than the cup as a
+#: role or None, material[, the slot turned back, deg])). The hole is round, wider than the cup as a
 #: playfield's routed hole is; a scoop's is the cup under its hood.
 KICKERS = [
-    ("kicker_williams", "A kicker: a red cup, its blue stopper behind and its switch.", 20.5, 0.0, {
+    # Kicking toward the player: its stopper stays up the table, where a ball
+    # that overshoots the hole meets it and drops in, not in the kick's way.
+    ("kicker_williams", "A kicker: a red cup, its blue stopper behind and its switch.", 20.5, 180.0, {
         "cup": ("kicker_williams", None, "kicker_red"),
-        "stopper": ("kicker_williams_stop", "stopper", "rubber_blue"),
-        "bracket": ("kicker_williams_stop", "bracket", "zinc"),
+        "stopper": ("kicker_williams_stop", "stopper", "rubber_blue", 180.0),
+        "bracket": ("kicker_williams_stop", "bracket", "zinc", 180.0),
         "switch": ("kicker_williams_switch", None, "steel")}),
     ("kicker_de", "A kicker with an amber cup.", 23.0, 0.0, {"cup": ("kicker_de", None, "kicker_amber")}),
     ("kicker_sys7", "A kicker: a red cup and its blade.", 20.5, 0.0, {
@@ -401,8 +403,10 @@ def element(key, item, visual):
             "                ),"]
 
 
-def slot(name, mesh, material, bind=None):
+def slot(name, mesh, material, bind=None, turn=0.0):
     b = ', bind: (effect: "%s")' % bind if bind else ""
+    if turn:
+        b += ", transform: (rotation_deg: (x: 0.0, y: 0.0, z: %s))" % turn
     return '                        "%s": (mesh: "%s", material: "%s"%s),' % (name, mesh, material, b)
 
 
@@ -486,7 +490,8 @@ def kicker(name, comment, radius_mm, turn, slots):
         '                        role: "Kick",',
         "                        cutout: (edge: %s)," % KICKER_EDGE,
     ]
-    visual = [slot(k, model(part, role or k) if role else part, mat) for k, (part, role, mat) in slots.items()]
+    visual = [slot(k, model(part, row[1] or k) if row[1] else part, row[2], turn=row[3] if len(row) > 3 else 0.0)
+              for k, row in slots.items() for part in [row[0]]]
     visual.append('                        "cutout": (material: "wood_cut"),')
     return wrap(name, comment, "Kicker", element("kicker", item, visual))
 

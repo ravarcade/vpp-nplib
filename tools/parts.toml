@@ -52,6 +52,9 @@
 #   params    the model's own measurements, as the kind reads them (ADR-0045)
 #   collision "self": the model is also what the ball meets, as a mesh
 #             (ADR-0056); with several roles, the one `collision_role` names
+#   boxes     what the ball meets instead, roughly: boxes in the model's own
+#             frame (mm, +Y down-table, +Z up), each {center, size, tilt_deg
+#             about X, role: the model it goes on where there are several}
 #
 # project.ron of each profile's library is written from this: [library] and an
 # asset per model. Nothing else is in it.
@@ -724,6 +727,9 @@ pivot = 'Kicker - Williams - Seat'
 pivot_floor = true
 kind = "Kicker"
 slots = { "Metal - Zinc with AO dirt" = "bracket", "blue stopper blue" = "stopper" }
+# The plate and the bracket's upright, leaning over the hole: what turns a
+# ball that overshoots down into it.
+boxes = [{ role = "stopper", center = [-0.3, -16.3, 11.2], size = [13.5, 6.8, 24.9], tilt_deg = -30.0 }]
 
 [[part]]
 name = "kicker_williams_switch"
@@ -776,6 +782,12 @@ turn_deg = 180
 offset_mm = [0.05, 4.65, 0.0]
 kind = "Kicker"
 slots = { "Metal - Aluminium Polished" = "hood", "Metal - Steel" = "hood", "Metal - Zinc with AO dirt" = "hood", "Plastic - White Translucent" = "cup" }
+# The hood's back in two pieces along its curve, and its lip.
+boxes = [
+    { role = "hood", center = [0.0, 15.8, 7.1], size = [29.7, 4.0, 16.0], tilt_deg = 2.9 },
+    { role = "hood", center = [0.0, 8.0, 23.1], size = [29.7, 4.0, 22.9], tilt_deg = 42.1 },
+    { role = "hood", center = [0.0, -7.3, 30.6], size = [29.7, 13.8, 2.9] },
+]
 
 [[part]]
 name = "scoop_vuk"
@@ -786,6 +798,13 @@ turn_deg = 180
 offset_mm = [0.0, -8.8, 0.0]
 kind = "Kicker"
 slot = "hood"
+# The hood's back in two pieces along its curve, and its lip, 1 mm above a
+# ball on the bed (the model's is at 27 mm, a ball's height).
+boxes = [
+    { center = [0.0, 26.6, 7.8], size = [42.2, 4.0, 17.4], tilt_deg = 24.6 },
+    { center = [0.0, 16.2, 22.4], size = [42.2, 4.0, 21.5], tilt_deg = 44.2 },
+    { center = [0.0, -9.4, 29.6], size = [42.2, 36.9, 3.2] },
+]
 
 # --- lamps: bulbs, flashers, inserts ------------------------------------------
 #

@@ -2065,14 +2065,15 @@
                 item: (
                     kind: "Kicker",
                     center: (x: 190.0, y: 760.0),
+                    rotation_deg: 180.0,
                     radius_mm: 20.5,
                     role: "Kick",
                     cutout: (edge: [(at: (x: 0.0, y: 0.0)), (at: (x: 1.0, y: 0.0)), (at: (x: 1.0, y: -10.0))]),
                 ),
                 visual: {
                     "cup": (mesh: "vpp::kicker_williams", material: "vpp::kicker_red"),
-                    "stopper": (mesh: "vpp::kicker_williams_stop_stopper", material: "vpp::rubber_blue"),
-                    "bracket": (mesh: "vpp::kicker_williams_stop_bracket", material: "vpp::zinc"),
+                    "stopper": (mesh: "vpp::kicker_williams_stop_stopper", material: "vpp::rubber_blue", transform: (rotation_deg: (x: 0.0, y: 0.0, z: 180.0))),
+                    "bracket": (mesh: "vpp::kicker_williams_stop_bracket", material: "vpp::zinc", transform: (rotation_deg: (x: 0.0, y: 0.0, z: 180.0))),
                     "switch": (mesh: "vpp::kicker_williams_switch", material: "vpp::steel"),
                     "cutout": (material: "vpp::wood_cut"),
                 },

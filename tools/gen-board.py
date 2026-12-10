@@ -38,6 +38,7 @@ BOARDS = {
                   ("slingshot_gottlieb_em_right", 460.0)]),
         (1760.0, [("rollover_1in", 200.0), ("rollover_star", 320.0), ("insert_arrow_starburst_1", 420.0),
                   ("insert_circle_translucent_1", 480.0)]),
+        (1880.0, [("target_static_williams", 200.0), ("target_static_bally", 320.0)]),
     ]),
     "bats": (520.0, [
         (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),

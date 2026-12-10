@@ -1831,6 +1831,44 @@
                 ),
             },
         ),
+        // A Williams static target: a bare steel leaf standing 29 mm out of the playfield.
+        "target_static_williams": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 9.5, height_mm: 29.28, thickness_mm: 1.65, offset_mm: 0.0),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 24.8,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_static_williams_plate", material: "steel_dirty", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A Bally static target: a bare steel leaf standing 17 mm out of the playfield.
+        "target_static_bally": (
+            category: "LeafTarget",
+            elements: {
+                "leaf_target": (
+                    item: (
+                        kind: "LeafTarget",
+                        center: (x: 0.0, y: 0.0),
+                        rotation_deg: 0.0,
+                        collider: (width_mm: 9.5, height_mm: 16.77, thickness_mm: 1.65, offset_mm: 0.0),
+                        travel_mm: 3.0,
+                        pivot_depth_mm: 24.8,
+                    ),
+                    visual: {
+                        "plate": (mesh: "target_static_bally_plate", material: "steel_dirty", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
         // A kicker: a red cup, its blue stopper behind and its switch.
         "kicker_williams": (
             category: "Kicker",

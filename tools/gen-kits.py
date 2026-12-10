@@ -274,6 +274,15 @@ STANDING_TARGETS = [
     ("target_thin", "A narrow standing target, red.", "target_thin", "red"),
     ("target_500_5835", "A standing target on its own bracket, red.", "target_500_5835", "red"),
 ]
+#: Static targets: the ball meets the leaf itself, which tilts back about
+#: where the stack below clamps it. (kit, comment, part)
+STATIC_TARGETS = [
+    ("target_static_williams", "A Williams static target: a bare steel leaf standing 29 mm out of the playfield.",
+     "target_static_williams"),
+    ("target_static_bally", "A Bally static target: a bare steel leaf standing 17 mm out of the playfield.",
+     "target_static_bally"),
+]
+STATIC_PIVOT_DEPTH_MM = 24.8
 #: Kickers: (kit, comment, hole radius mm or a shaft's (across, along) mm,
 #: turned deg, slots: slot -> (part,
 #: role or None, material[, the slot turned back, deg])). A kicker's hole is
@@ -737,6 +746,20 @@ def standing_target(name, comment, part, colour):
         slot("spring", model(part, "spring"), "steel", "Ride")]))
 
 
+def static_target(name, comment, part):
+    line, _ = collider(part)
+    return wrap(name, comment, "LeafTarget", element("leaf_target", [
+        '                        kind: "LeafTarget",',
+        "                        center: (x: 0.0, y: 0.0),",
+        "                        rotation_deg: 0.0,",
+        line,
+        "                        travel_mm: %s," % LEAF_TRAVEL_MM,
+        "                        pivot_depth_mm: %s," % STATIC_PIVOT_DEPTH_MM,
+    # Only the leaf: its contact and stack lie wholly below the playfield,
+    # seen by nobody without a hole there; they stay in the library.
+    ], [slot("plate", model(part, "plate"), "steel_dirty", "Ride")]))
+
+
 def kicker(name, comment, radius_mm, turn, slots):
     item = [
         '                        kind: "Kicker",',
@@ -995,6 +1018,8 @@ def main():
         kits.append(drop_target(*row))
     for row in STANDING_TARGETS:
         kits.append(standing_target(*row))
+    for row in STATIC_TARGETS:
+        kits.append(static_target(*row))
     for row in KICKERS:
         kits.append(kicker(*row))
     for row in SLINGSHOTS:

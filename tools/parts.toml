@@ -831,6 +831,36 @@ kind = "LeafTarget"
 slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
 params = { "collider.width_mm" = 25.2, "collider.height_mm" = 25.2, "collider.offset_mm" = 1.0, "collider.thickness_mm" = 3.5 }
 
+# A static target: no face, the ball meets the leaf itself, standing out of
+# the playfield; its contact and the stack it is clamped in lie below. The
+# frame's origin is the middle of the leaf above the playfield: the middle
+# of the whole leaf, then down by half of how deep it reaches (43.75 mm).
+[[part]]
+name = "target_static_williams"
+blend = "Switches/Switches.blend"
+object = "Target Static Williams 80's"
+origin = "middle"
+middle_of = "plate"
+turn_deg = 180
+offset_mm = [0, 0, -21.88]
+subsurf = 0
+kind = "LeafTarget"
+slots = { "Metal - Steel with AO dirt" = "plate", "Metal - Copper" = "contact", "Rubber - Black" = "stack" }
+params = { "collider.width_mm" = 9.5, "collider.height_mm" = 29.28, "collider.offset_mm" = 0, "collider.thickness_mm" = 1.65 }
+
+[[part]]
+name = "target_static_bally"
+blend = "Switches/Switches.blend"
+object = "Target Static Bally 80's"
+origin = "middle"
+middle_of = "plate"
+turn_deg = 180
+offset_mm = [0, 0, -21.88]
+subsurf = 0
+kind = "LeafTarget"
+slots = { "Metal - Steel with AO dirt" = "plate", "Metal - Copper" = "contact", "Rubber - Black" = "stack" }
+params = { "collider.width_mm" = 9.5, "collider.height_mm" = 16.77, "collider.offset_mm" = 0, "collider.thickness_mm" = 1.65 }
+
 [[part]]
 name = "target_thin"
 blend = "Switches/Switches.blend"

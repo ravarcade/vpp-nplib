@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 1980.0),
+                    size: (x: 520.0, y: 2100.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -1167,6 +1167,34 @@
                     "wall": (mesh: "vpp::insert_circle_translucent_1_wall", material: "vpp::insert_wall"),
                     "diffuser": (mesh: "vpp::insert_circle_translucent_1_diffuser", material: "vpp::insert_diffuser", bind: (effect: "Emission")),
                     "cutout": (material: "vpp::insert_wall"),
+                },
+            ),
+            "target_static_williams_leaf_target": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 200.000, y: 1880.000),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 9.5, height_mm: 29.28, thickness_mm: 1.65, offset_mm: 0.0),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 24.8,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_static_williams_plate", material: "vpp::steel_dirty", bind: (effect: "Ride")),
+                },
+            ),
+            "target_static_bally_leaf_target": (
+                layer: "playfield",
+                item: (
+                    kind: "LeafTarget",
+                    center: (x: 320.000, y: 1880.000),
+                    rotation_deg: 0.0,
+                    collider: (width_mm: 9.5, height_mm: 16.77, thickness_mm: 1.65, offset_mm: 0.0),
+                    travel_mm: 3.0,
+                    pivot_depth_mm: 24.8,
+                ),
+                visual: {
+                    "plate": (mesh: "vpp::target_static_bally_plate", material: "vpp::steel_dirty", bind: (effect: "Ride")),
                 },
             ),
         },

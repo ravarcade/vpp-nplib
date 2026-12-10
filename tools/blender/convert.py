@@ -209,8 +209,25 @@ def place(obj, part):
     if part.get("mirror_x", False):
         # The other hand: mirrored across its own axis, its faces turned back
         # out, as a mirror turns them in.
-        obj.data.transform(Matrix.Scale(-1.0, 4, Vector((1.0, 0.0, 0.0))))
-        obj.data.flip_normals()
+        me = obj.data
+        # flip_normals reorders each face's corners and leaves the custom
+        # normals where they were, each on another corner: kept by (face,
+        # vertex), mirrored, and set back after it.
+        kept = None
+        if me.has_custom_normals:
+            kept = {}
+            for poly in me.polygons:
+                for li in poly.loop_indices:
+                    n = me.corner_normals[li].vector
+                    kept[(poly.index, me.loops[li].vertex_index)] = (-n.x, n.y, n.z)
+        me.transform(Matrix.Scale(-1.0, 4, Vector((1.0, 0.0, 0.0))))
+        me.flip_normals()
+        if kept is not None:
+            normals = [None] * len(me.loops)
+            for poly in me.polygons:
+                for li in poly.loop_indices:
+                    normals[li] = kept[(poly.index, me.loops[li].vertex_index)]
+            me.normals_split_custom_set(normals)
         lo, hi = Vector((-hi.x, lo.y, lo.z)), Vector((-lo.x, hi.y, hi.z))
     # How high above upstream's z = 0 the origin ends up (pivot: the pivot's).
     rise = (at.z - offset.z + (0.0 if origin_mode == "pivot" else floor))

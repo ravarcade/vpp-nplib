@@ -111,6 +111,10 @@ BUMPERS = [
     ("bumper_gottlieb", "A Gottlieb-style bumper: a wide body under a stippled clear cap.",
      "bumper_body_gottlieb",
      [("base", "bumper_base_gottlieb", None, "bumper_body"), ("cap", "bumper_cap_gottlieb", None, "bumper_cap_clear")]),
+    ("bumper_gottlieb_screw", "A Gottlieb-style bumper, its body screwed down with a copper screw.",
+     "bumper_body_gottlieb_screw",
+     [("screw", "bumper_body_gottlieb_screw", "screw", "copper"), ("base", "bumper_base_gottlieb", None, "bumper_body"),
+      ("cap", "bumper_cap_gottlieb", None, "bumper_cap_clear")]),
 ]
 #: What moves and glows, as Neopin's base bumper binds it.
 BUMPER_BIND = {"skirt": "Tilt", "ring": "Stroke", "cap": "Emission", "dome": "Emission"}
@@ -206,6 +210,11 @@ BULBS = [
     ("bulb_89", "A #89 bulb, clear, large.", "bulb_89", "bulb_clear", 7.8),
     ("bulb_906", "A #906 wedge bulb, clear, tall.", "bulb_906", "bulb_clear", 12.9),
     ("bulb_flat_head", "A flat-headed bulb, frosted.", "bulb_flat_head", "bulb_frost", 6.7),
+    ("bulb_555_sleeved", "A #555 wedge bulb in a red sleeve.", "bulb_555_sleeved", "bulb_clear", 6.3),
+    ("bulb_86", "A #86 bulb, clear, small.", "bulb_86", "bulb_clear", 5.8),
+    ("light_socket", "A lamp socket on its black base, its bulb left to the table.", "light_socket",
+     "bulb_clear", 17.0),
+    ("spotlight", "A spotlight: a reflector and its bulb on a black base.", "spotlight", "bulb_clear", 17.8),
 ]
 #: Flashers: (kit, comment, slots {slot: (part, role, material or None for
 #: the dome's colour)}, light's height mm).
@@ -340,6 +349,7 @@ HARDWARE = [
     ("post_cap_round", "A plastic cap on a round post's top.", "post_cap_round"),
     ("rivet_1", "A rivet.", "rivet_1"), ("rivet_2", "A rivet, domed.", "rivet_2"),
     ("retaining_ring", "A retaining ring.", "retaining_ring"),
+    ("flasher_rivet", "The rivet that locks a flasher dome.", "flasher_rivet"),
     ("screw_6", "A #6 pan-head screw.", "screw_6"),
     ("screw_6_flat", "A #6 flat-head screw.", "screw_6_flat"),
     ("screw_6_washer", "A #6 screw with its washer.", "screw_6_washer"),
@@ -401,7 +411,7 @@ HARDWARE = [
 HARDWARE_LOOK = {"model": "zinc", "nylon": "plastic_nylon"}
 ONE_LOOK = {"post_cap_hex": "plastic_white_translucent", "post_cap_round": "plastic_white_translucent",
             "rivet_1": "zinc", "rivet_2": "zinc", "retaining_ring": "zinc",
-            "bolt_6_filled": "zinc"}
+            "bolt_6_filled": "zinc", "flasher_rivet": "zinc"}
 
 #: Flippers: (kit stem, comment, part, plastic, rubber). Each a left and a
 #: right kit, the right wearing the part's mirror.
@@ -509,7 +519,7 @@ def bumper(name, comment, body, slots):
     if any(slot == "ring" for slot, *_ in slots):
         item.append("                        ring_drop_mm: %s," % RING_DROP_MM)
     item.append('                        physics_profile: "%s",' % BUMPER_PROFILE)
-    visual = ['                        "body": (mesh: "%s", material: "bumper_body"),' % body]
+    visual = ['                        "body": (mesh: "%s", material: "bumper_body"),' % model(body, "body")]
     for slot, part, role, material in slots:
         bind = ', bind: (effect: "%s")' % BUMPER_BIND[slot] if slot in BUMPER_BIND else ""
         visual.append('                        "%s": (mesh: "%s", material: "%s"%s),'
@@ -642,7 +652,8 @@ def bulb(name, comment, part, glass, height):
     def made(stem):
         return os.path.exists(os.path.join(ROOT, "library", "vpp", "assets", stem + ".npmesh"))
 
-    looks = {"bulb": (glass, "Emission"), "mount": ("steel", None), "sleeve": ("bulb_sleeve_red", "Emission")}
+    looks = {"bulb": (glass, "Emission"), "mount": ("steel", None), "sleeve": ("bulb_sleeve_red", "Emission"),
+             "socket": ("plastic_black", None)}
     slots = [slot(role, "%s_%s" % (part, role), mat, bind) for role, (mat, bind) in looks.items()
              if made("%s_%s" % (part, role))]
     if not slots:

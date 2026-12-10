@@ -26,6 +26,8 @@ BOARDS = {
         (780.0, [("ramp_start_1", 120.0), ("ramp_start_2", 220.0), ("wpc_trough", 380.0)]),
         (900.0, [("ball_silver", 50.0), ("leveler", 100.0), ("magnet_core", 150.0), ("em_wheel", 220.0),
                  ("solenoid", 320.0), ("wire_collar", 400.0), ("wires", 460.0)]),
+        (1040.0, [("bulb_555_sleeved", 50.0), ("bulb_86", 90.0), ("light_socket", 140.0), ("spotlight", 210.0),
+                  ("flasher_rivet", 280.0), ("bumper_gottlieb_screw", 400.0)]),
     ]),
     "bats": (520.0, [
         (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),
@@ -84,6 +86,7 @@ def stamp(kits, name, x, y):
             c = re.match(r'(\s*)center: \(x: ([-\d.]+), y: ([-\d.]+)\),', line)
             if c:
                 line = "%scenter: (x: %.3f, y: %.3f)," % (c.group(1), x + float(c.group(2)), y + float(c.group(3)))
+            line = re.sub(r'(style|physics_profile): "(\w+)"', r'\1: "vpp::\2"', line)
             lines.append(line)
         shown = [re.sub(r'(mesh|material): "(\w+)"', r'\1: "vpp::\2"', v) for v in visual]
         out += ['            "%s_%s": (' % (name, key), '                layer: "playfield",',

@@ -355,6 +355,15 @@ slot = "body"
 params = { body_radius_mm = 16, height_mm = 37.5 }
 
 [[part]]
+name = "bumper_body_gottlieb_screw"
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Base - Gottlieb body with screw mount"
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Plastic White" = "body", "Metal - Copper" = "screw" }
+params = { body_radius_mm = 16, height_mm = 37.5 }
+
+[[part]]
 name = "bumper_base_gottlieb"
 blend = "Bumpers/Bumpers.blend"
 object = "Bumper Base - Gottlieb base"
@@ -845,6 +854,14 @@ kind = "Light"
 slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filament Off" = "mount", "Metal - Steel" = "mount", "Metal - Steel with AO dirt" = "mount", "Bulb - Sleeve" = "mount", "Bulb - Sleeve Red" = "sleeve" }
 
 [[part]]
+name = "bulb_555_sleeved"
+blend = "Bulbs/Bulbs.blend"
+object = "Bulb.R555.Sleeved"
+origin = "axis"
+kind = "Light"
+slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filament Off" = "mount", "Metal - Steel" = "mount", "Metal - Steel with AO dirt" = "mount", "Bulb - Sleeve" = "mount", "Bulb - Sleeve Red" = "sleeve" }
+
+[[part]]
 name = "bulb_89"
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R89"
@@ -867,6 +884,30 @@ object = "Bulb Flat Head"
 origin = "axis"
 kind = "Light"
 slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filament Off" = "mount", "Metal - Steel" = "mount", "Metal - Steel with AO dirt" = "mount", "Bulb - Sleeve" = "mount", "Bulb - Sleeve Red" = "sleeve" }
+
+[[part]]
+name = "bulb_86"
+blend = "Bulbs/Bulbs.blend"
+object = "Bulb.R86"
+origin = "axis"
+kind = "Light"
+slots = { "Bulb - Glass.002" = "bulb", "Bulb - Filament Off.002" = "mount", "Metal - Steel.001" = "mount" }
+
+[[part]]
+name = "light_socket"
+blend = "Bulbs/Bulbs.blend"
+object = "Light Socket"
+origin = "axis"
+kind = "Light"
+slots = { "Bulb - Glass" = "bulb", "Metal - Chromium" = "mount", "Metal - Steel with AO dirt" = "mount", "Plastic - Black Glossy" = "socket" }
+
+[[part]]
+name = "spotlight"
+blend = "Bulbs/Bulbs.blend"
+object = "SpotLight"
+origin = "axis"
+kind = "Light"
+slots = { "Bulb - Glass" = "bulb", "Metal - Chromium" = "mount", "Metal - Steel with AO dirt" = "mount", "Plastic - Black Glossy" = "socket" }
 
 [[part]]
 name = "flasher"
@@ -1558,6 +1599,15 @@ smooth_deg = 40
 blend = "Screws/Screws.blend"
 object = "Retaining Ring"
 origin = "axis"
+kind = "Ornament"
+slot = "model"
+
+[[part]]
+name = "flasher_rivet"
+smooth_deg = 40
+blend = "Bulbs/Flashers.blend"
+object = "Flasher Lockable Rivet"
+origin = "base"
 kind = "Ornament"
 slot = "model"
 

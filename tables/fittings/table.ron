@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 1120.0),
+                    size: (x: 520.0, y: 1260.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -270,6 +270,89 @@
                 visual: {
                     "white": (mesh: "vpp::wires_white", material: "vpp::plastic_wire_white"),
                     "green": (mesh: "vpp::wires_green", material: "vpp::plastic_wire_green"),
+                },
+            ),
+            "bulb_555_sleeved_bulb": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 50.000, y: 1040.000),
+                    offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                    style: "vpp::bulb_warm",
+                ),
+                visual: {
+                    "bulb": (mesh: "vpp::bulb_555_sleeved_bulb", material: "vpp::bulb_clear", bind: (effect: "Emission")),
+                    "mount": (mesh: "vpp::bulb_555_sleeved_mount", material: "vpp::steel"),
+                    "sleeve": (mesh: "vpp::bulb_555_sleeved_sleeve", material: "vpp::bulb_sleeve_red", bind: (effect: "Emission")),
+                },
+            ),
+            "bulb_86_bulb": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 90.000, y: 1040.000),
+                    offset_mm: (x: 0.0, y: 0.0, z: 5.8),
+                    style: "vpp::bulb_warm",
+                ),
+                visual: {
+                    "bulb": (mesh: "vpp::bulb_86_bulb", material: "vpp::bulb_clear", bind: (effect: "Emission")),
+                    "mount": (mesh: "vpp::bulb_86_mount", material: "vpp::steel"),
+                },
+            ),
+            "light_socket_bulb": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 140.000, y: 1040.000),
+                    offset_mm: (x: 0.0, y: 0.0, z: 17.0),
+                    style: "vpp::bulb_warm",
+                ),
+                visual: {
+                    "mount": (mesh: "vpp::light_socket_mount", material: "vpp::steel"),
+                    "socket": (mesh: "vpp::light_socket_socket", material: "vpp::plastic_black"),
+                },
+            ),
+            "spotlight_bulb": (
+                layer: "playfield",
+                item: (
+                    kind: "Light",
+                    center: (x: 210.000, y: 1040.000),
+                    offset_mm: (x: 0.0, y: 0.0, z: 17.8),
+                    style: "vpp::bulb_warm",
+                ),
+                visual: {
+                    "bulb": (mesh: "vpp::spotlight_bulb", material: "vpp::bulb_clear", bind: (effect: "Emission")),
+                    "mount": (mesh: "vpp::spotlight_mount", material: "vpp::steel"),
+                    "socket": (mesh: "vpp::spotlight_socket", material: "vpp::plastic_black"),
+                },
+            ),
+            "flasher_rivet_hardware": (
+                layer: "playfield",
+                item: (
+                    kind: "Ornament",
+                    center: (x: 280.000, y: 1040.000),
+                    collidable: false,
+                ),
+                visual: {
+                    "model": (mesh: "vpp::flasher_rivet", material: "vpp::zinc"),
+                },
+            ),
+            "bumper_gottlieb_screw_bumper": (
+                layer: "playfield",
+                item: (
+                    kind: "Bumper",
+                    center: (x: 400.000, y: 1040.000),
+                    body_radius_mm: 16.0,
+                    skirt_radius_mm: 25.0,
+                    ring_radius_mm: 30.0,
+                    height_mm: 37.5,
+                    physics_profile: "vpp::pop",
+                ),
+                visual: {
+                    "body": (mesh: "vpp::bumper_body_gottlieb_screw_body", material: "vpp::bumper_body"),
+                    "screw": (mesh: "vpp::bumper_body_gottlieb_screw_screw", material: "vpp::copper"),
+                    "base": (mesh: "vpp::bumper_base_gottlieb", material: "vpp::bumper_body"),
+                    "cap": (mesh: "vpp::bumper_cap_gottlieb", material: "vpp::bumper_cap_clear", bind: (effect: "Emission")),
                 },
             ),
         },

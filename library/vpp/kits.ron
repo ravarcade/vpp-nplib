@@ -990,6 +990,29 @@
                 ),
             },
         ),
+        // A Gottlieb-style bumper, its body screwed down with a copper screw.
+        "bumper_gottlieb_screw": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_gottlieb_screw_body", material: "bumper_body"),
+                        "screw": (mesh: "bumper_body_gottlieb_screw_screw", material: "copper"),
+                        "base": (mesh: "bumper_base_gottlieb", material: "bumper_body"),
+                        "cap": (mesh: "bumper_cap_gottlieb", material: "bumper_cap_clear", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
         // A one-way gate: a flap hung from one side bracket.
         "gate_a8096": (
             category: "Gate",
@@ -2987,6 +3010,22 @@
                 ),
             },
         ),
+        // The rivet that locks a flasher dome.
+        "flasher_rivet": (
+            category: "Ornament",
+            elements: {
+                "hardware": (
+                    item: (
+                        kind: "Ornament",
+                        center: (x: 0.0, y: 0.0),
+                        collidable: false,
+                    ),
+                    visual: {
+                        "model": (mesh: "flasher_rivet", material: "zinc"),
+                    },
+                ),
+            },
+        ),
         // A #6 pan-head screw.
         "screw_6": (
             category: "Ornament",
@@ -4852,6 +4891,80 @@
                     ),
                     visual: {
                         "bulb": (mesh: "bulb_flat_head", material: "bulb_frost", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A #555 wedge bulb in a red sleeve.
+        "bulb_555_sleeved": (
+            category: "Light",
+            elements: {
+                "bulb": (
+                    item: (
+                        kind: "Light",
+                        center: (x: 0.0, y: 0.0),
+                        offset_mm: (x: 0.0, y: 0.0, z: 6.3),
+                        style: "bulb_warm",
+                    ),
+                    visual: {
+                        "bulb": (mesh: "bulb_555_sleeved_bulb", material: "bulb_clear", bind: (effect: "Emission")),
+                        "mount": (mesh: "bulb_555_sleeved_mount", material: "steel"),
+                        "sleeve": (mesh: "bulb_555_sleeved_sleeve", material: "bulb_sleeve_red", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A #86 bulb, clear, small.
+        "bulb_86": (
+            category: "Light",
+            elements: {
+                "bulb": (
+                    item: (
+                        kind: "Light",
+                        center: (x: 0.0, y: 0.0),
+                        offset_mm: (x: 0.0, y: 0.0, z: 5.8),
+                        style: "bulb_warm",
+                    ),
+                    visual: {
+                        "bulb": (mesh: "bulb_86_bulb", material: "bulb_clear", bind: (effect: "Emission")),
+                        "mount": (mesh: "bulb_86_mount", material: "steel"),
+                    },
+                ),
+            },
+        ),
+        // A lamp socket on its black base, its bulb left to the table.
+        "light_socket": (
+            category: "Light",
+            elements: {
+                "bulb": (
+                    item: (
+                        kind: "Light",
+                        center: (x: 0.0, y: 0.0),
+                        offset_mm: (x: 0.0, y: 0.0, z: 17.0),
+                        style: "bulb_warm",
+                    ),
+                    visual: {
+                        "mount": (mesh: "light_socket_mount", material: "steel"),
+                        "socket": (mesh: "light_socket_socket", material: "plastic_black"),
+                    },
+                ),
+            },
+        ),
+        // A spotlight: a reflector and its bulb on a black base.
+        "spotlight": (
+            category: "Light",
+            elements: {
+                "bulb": (
+                    item: (
+                        kind: "Light",
+                        center: (x: 0.0, y: 0.0),
+                        offset_mm: (x: 0.0, y: 0.0, z: 17.8),
+                        style: "bulb_warm",
+                    ),
+                    visual: {
+                        "bulb": (mesh: "spotlight_bulb", material: "bulb_clear", bind: (effect: "Emission")),
+                        "mount": (mesh: "spotlight_mount", material: "steel"),
+                        "socket": (mesh: "spotlight_socket", material: "plastic_black"),
                     },
                 ),
             },

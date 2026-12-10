@@ -4711,6 +4711,50 @@
                 ),
             },
         ),
+        // A Bally 3" bat, white, red rubber Left.
+        "flipper_bally_3_left": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: 115.0,
+                        swing_angle_deg: -55.0,
+                        length_mm: 60.98,
+                        base_radius_mm: 13.24,
+                        end_radius_mm: 9.17,
+                        height_mm: 20.9,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_bally_3_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_bally_3_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
+        // A Bally 3" bat, white, red rubber Right.
+        "flipper_bally_3_right": (
+            category: "Flipper",
+            elements: {
+                "flipper": (
+                    item: (
+                        kind: "Flipper",
+                        center: (x: 0.0, y: 0.0),
+                        start_angle_deg: -115.0,
+                        swing_angle_deg: 55.0,
+                        length_mm: 60.98,
+                        base_radius_mm: 13.24,
+                        end_radius_mm: 9.17,
+                        height_mm: 20.9,
+                    ),
+                    visual: {
+                        "core": (mesh: "bat_bally_3_right_core", material: "bat_white", bind: (effect: "Ride")),
+                        "rubber": (mesh: "bat_bally_3_right_rubber", material: "rubber_red", bind: (effect: "Ride")),
+                    },
+                ),
+            },
+        ),
         // A Bally 2" bat, white, white rubber Left.
         "flipper_bally_2_left": (
             category: "Flipper",

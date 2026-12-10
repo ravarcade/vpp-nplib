@@ -424,6 +424,13 @@ def convert(part):
     obj = as_mesh(src, part["name"])
     if part.get("join", False):
         join(obj, [c for c in src.children_recursive if c.type in ("MESH", "CURVE")])
+    if part.get("also"):
+        # Objects upstream keeps beside it, not under it: a bat whose rubber
+        # is an object of its own.
+        others = [bpy.data.objects.get(name) for name in part["also"]]
+        if None in others:
+            sys.exit("%s: also names no object: %s" % (part["name"], part["also"]))
+        join(obj, others)
     for slot_index, slot in enumerate(src.material_slots):
         if slot_index < len(obj.material_slots) and slot.link == "OBJECT":
             obj.material_slots[slot_index].material = slot.material

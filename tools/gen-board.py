@@ -38,6 +38,7 @@ BOARDS = {
                  ("flipper_gottlieb_3_v3_left", 280.0), ("flipper_gottlieb_3_v3_right", 440.0)]),
         (440.0, [("flipper_mini_1_left", 60.0), ("flipper_mini_1_right", 220.0),
                  ("flipper_mini_2_left", 280.0), ("flipper_mini_2_right", 440.0)]),
+        (550.0, [("flipper_bally_3_left", 60.0), ("flipper_bally_3_right", 220.0)]),
     ]),
 }
 

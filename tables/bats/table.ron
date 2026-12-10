@@ -8,7 +8,7 @@
                 layer: "playfield",
                 item: (
                     kind: "Playfield",
-                    size: (x: 520.0, y: 660.0),
+                    size: (x: 520.0, y: 770.0),
                     slope_deg: 6.5,
                     material: None,
                 ),
@@ -286,6 +286,40 @@
                 visual: {
                     "core": (mesh: "vpp::bat_mini_2_right_core", material: "vpp::bat_white", bind: (effect: "Ride")),
                     "rubber": (mesh: "vpp::bat_mini_2_right_rubber", material: "vpp::rubber_black", bind: (effect: "Ride")),
+                },
+            ),
+            "flipper_bally_3_left_flipper": (
+                layer: "playfield",
+                item: (
+                    kind: "Flipper",
+                    center: (x: 60.000, y: 550.000),
+                    start_angle_deg: 115.0,
+                    swing_angle_deg: -55.0,
+                    length_mm: 60.98,
+                    base_radius_mm: 13.24,
+                    end_radius_mm: 9.17,
+                    height_mm: 20.9,
+                ),
+                visual: {
+                    "core": (mesh: "vpp::bat_bally_3_core", material: "vpp::bat_white", bind: (effect: "Ride")),
+                    "rubber": (mesh: "vpp::bat_bally_3_rubber", material: "vpp::rubber_red", bind: (effect: "Ride")),
+                },
+            ),
+            "flipper_bally_3_right_flipper": (
+                layer: "playfield",
+                item: (
+                    kind: "Flipper",
+                    center: (x: 220.000, y: 550.000),
+                    start_angle_deg: -115.0,
+                    swing_angle_deg: 55.0,
+                    length_mm: 60.98,
+                    base_radius_mm: 13.24,
+                    end_radius_mm: 9.17,
+                    height_mm: 20.9,
+                ),
+                visual: {
+                    "core": (mesh: "vpp::bat_bally_3_right_core", material: "vpp::bat_white", bind: (effect: "Ride")),
+                    "rubber": (mesh: "vpp::bat_bally_3_right_rubber", material: "vpp::rubber_red", bind: (effect: "Ride")),
                 },
             ),
         },

@@ -40,6 +40,7 @@
 #   offset_mm moved by this much after the origin, in Blender's axes (+Y away)
 #   turn_deg  turned about the vertical before the origin is taken
 #   join      true: the object's children joined into it
+#   also      other objects of the .blend joined into it, each where it stands
 #   tris      a budget of its own, below the profile's
 #   mirror_x  true: the other hand, mirrored across the part's own axis
 #   smooth_deg  smooth where faces meet flatter than this, sharp beyond
@@ -2750,6 +2751,29 @@ mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
 params = { length_mm = 43.19, base_radius_mm = 11.56, end_radius_mm = 7.93, height_mm = 26.0 }
+
+[[part]]
+name = "bat_bally_3"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Bally 3" - Plastic'
+also = ['Flipper Bally 3" - Rubber']
+origin = "axis"
+offset_mm = [0.0, 0.0, -10.25]
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 60.98, base_radius_mm = 13.24, end_radius_mm = 9.17, height_mm = 20.9 }
+
+[[part]]
+name = "bat_bally_3_right"
+blend = "Flipper/Flippers.blend"
+object = 'Flipper Bally 3" - Plastic'
+also = ['Flipper Bally 3" - Rubber']
+origin = "axis"
+offset_mm = [0.0, 0.0, -10.25]
+mirror_x = true
+kind = "Flipper"
+slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
+params = { length_mm = 60.98, base_radius_mm = 13.24, end_radius_mm = 9.17, height_mm = 20.9 }
 
 [[part]]
 name = "bat_bally_2"

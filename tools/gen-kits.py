@@ -442,6 +442,7 @@ BATS = [
      "bat_white", "rubber_red"),
     ("flipper_mini_1", "A mini bat, white, red rubber.", "bat_mini_1", "bat_white", "rubber_red"),
     ("flipper_mini_2", "A mini bat, white, black rubber.", "bat_mini_2", "bat_white", "rubber_black"),
+    ("flipper_bally_3", 'A Bally 3" bat, white, red rubber.', "bat_bally_3", "bat_white", "rubber_red"),
     ("flipper_bally_2", 'A Bally 2" bat, white, white rubber.', "bat_bally_2", "bat_white", "rubber_white"),
     ("flipper_bally_2_text", 'A Bally 2" bat with its name raised in blue, white rubber.', "bat_bally_2_text",
      "bat_white", "rubber_white"),

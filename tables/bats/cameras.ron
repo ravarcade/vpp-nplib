@@ -5,8 +5,8 @@
         // The whole board, from the player's end.
         (
             name: "all",
-            eye: (x: 260.0, y: 1060.0, z: 650.0),
-            target: (x: 260.0, y: 330.0, z: 0.0),
+            eye: (x: 260.0, y: 1170.0, z: 650.0),
+            target: (x: 260.0, y: 385.0, z: 0.0),
             fov_deg: 45.0,
         ),
         // flipper_2in_left, flipper_2in_right, flipper_2_1_4in_left, flipper_2_1_4in_right.
@@ -35,6 +35,13 @@
             name: "row 440",
             eye: (x: 260.0, y: 740.0, z: 230.0),
             target: (x: 260.0, y: 440.0, z: 0.0),
+            fov_deg: 45.0,
+        ),
+        // flipper_bally_3_left, flipper_bally_3_right.
+        (
+            name: "row 550",
+            eye: (x: 260.0, y: 850.0, z: 230.0),
+            target: (x: 260.0, y: 550.0, z: 0.0),
             fov_deg: 45.0,
         ),
     ],

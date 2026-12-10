@@ -57,6 +57,7 @@ written by `python tools/gen-kits.py`, the lamp styles by
 `python tools/gen-lights.py`, the few textures we draw ourselves by
 `python tools/gen-textures.py` (into `library/*/textures/`, with the few
 pictures taken from upstream's shared textures; `CREDITS.md` says whose), and
+each bat's collider by `python tools/fit-bats.py`, fitted to its models' outline, and
 `project.ron` by the converter, which also keeps each insert's lens outline
 in `tools/outlines.json` for the kits.
 

@@ -2373,7 +2373,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.6]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.0, height_mm = 26.0 }
+params = { length_mm = 64.0, base_radius_mm = 10.5, end_radius_mm = 5.7, height_mm = 26.0 }
 
 [[part]]
 name = "bat_williams_3_right"
@@ -2384,7 +2384,7 @@ offset_mm = [0.0, 0.0, -13.6]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.0, height_mm = 26.0 }
+params = { length_mm = 64.0, base_radius_mm = 10.5, end_radius_mm = 5.7, height_mm = 26.0 }
 
 [[part]]
 name = "bat_williams_2"
@@ -2394,7 +2394,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.6]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 40.7, base_radius_mm = 10.2, end_radius_mm = 4.7, height_mm = 26.0 }
+params = { length_mm = 38.6, base_radius_mm = 10.3, end_radius_mm = 6.8, height_mm = 26.0 }
 
 [[part]]
 name = "bat_williams_2_right"
@@ -2405,7 +2405,7 @@ offset_mm = [0.0, 0.0, -13.6]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 40.7, base_radius_mm = 10.2, end_radius_mm = 4.7, height_mm = 26.0 }
+params = { length_mm = 38.6, base_radius_mm = 10.3, end_radius_mm = 6.8, height_mm = 26.0 }
 
 [[part]]
 name = "bat_williams_lightning"
@@ -2415,7 +2415,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.6]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 63.3, base_radius_mm = 11.8, end_radius_mm = 4.8, height_mm = 26.0 }
+params = { length_mm = 61.3, base_radius_mm = 11.8, end_radius_mm = 6.7, height_mm = 26.0 }
 
 [[part]]
 name = "bat_williams_lightning_right"
@@ -2426,7 +2426,7 @@ offset_mm = [0.0, 0.0, -13.6]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 63.3, base_radius_mm = 11.8, end_radius_mm = 4.8, height_mm = 26.0 }
+params = { length_mm = 61.3, base_radius_mm = 11.8, end_radius_mm = 6.7, height_mm = 26.0 }
 
 [[part]]
 name = "bat_bally_3_80s"
@@ -2436,7 +2436,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.2]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 68.8, base_radius_mm = 12.1, end_radius_mm = 4.4, height_mm = 25.2 }
+params = { length_mm = 65.8, base_radius_mm = 11.6, end_radius_mm = 6.5, height_mm = 25.2 }
 
 [[part]]
 name = "bat_bally_3_80s_right"
@@ -2447,7 +2447,7 @@ offset_mm = [0.0, 0.0, -13.2]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 68.8, base_radius_mm = 12.1, end_radius_mm = 4.4, height_mm = 25.2 }
+params = { length_mm = 65.8, base_radius_mm = 11.6, end_radius_mm = 6.5, height_mm = 25.2 }
 
 [[part]]
 name = "bat_data_east_3"
@@ -2457,7 +2457,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.7]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 65.3, base_radius_mm = 11.0, end_radius_mm = 4.1, height_mm = 26.0 }
+params = { length_mm = 62.5, base_radius_mm = 10.7, end_radius_mm = 6.3, height_mm = 26.0 }
 
 [[part]]
 name = "bat_data_east_3_right"
@@ -2468,7 +2468,7 @@ offset_mm = [0.0, 0.0, -13.7]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 65.3, base_radius_mm = 11.0, end_radius_mm = 4.1, height_mm = 26.0 }
+params = { length_mm = 62.5, base_radius_mm = 10.7, end_radius_mm = 6.3, height_mm = 26.0 }
 
 [[part]]
 name = "bat_capcom_3"
@@ -2478,7 +2478,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.45]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.1, height_mm = 25.9 }
+params = { length_mm = 64.0, base_radius_mm = 10.5, end_radius_mm = 5.7, height_mm = 25.9 }
 
 [[part]]
 name = "bat_capcom_3_right"
@@ -2489,7 +2489,7 @@ offset_mm = [0.0, 0.0, -13.45]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 65.8, base_radius_mm = 10.6, end_radius_mm = 4.1, height_mm = 25.9 }
+params = { length_mm = 64.0, base_radius_mm = 10.5, end_radius_mm = 5.7, height_mm = 25.9 }
 
 [[part]]
 name = "bat_capcom_2_35"
@@ -2499,7 +2499,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -12.35]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 43.7, base_radius_mm = 10.9, end_radius_mm = 5.1, height_mm = 24.7 }
+params = { length_mm = 43.5, base_radius_mm = 10.6, end_radius_mm = 5.2, height_mm = 24.7 }
 
 [[part]]
 name = "bat_capcom_2_35_right"
@@ -2510,7 +2510,7 @@ offset_mm = [0.0, 0.0, -12.35]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 43.7, base_radius_mm = 10.9, end_radius_mm = 5.1, height_mm = 24.7 }
+params = { length_mm = 43.5, base_radius_mm = 10.6, end_radius_mm = 5.2, height_mm = 24.7 }
 
 [[part]]
 name = "bat_gottlieb_3"
@@ -2520,7 +2520,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -12.0]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 63.2, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.6 }
+params = { length_mm = 61.4, base_radius_mm = 12.9, end_radius_mm = 8.1, height_mm = 23.6 }
 
 [[part]]
 name = "bat_gottlieb_3_right"
@@ -2531,7 +2531,7 @@ offset_mm = [0.0, 0.0, -12.0]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 63.2, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.6 }
+params = { length_mm = 61.4, base_radius_mm = 12.9, end_radius_mm = 8.1, height_mm = 23.6 }
 
 [[part]]
 name = "bat_gottlieb_mini"
@@ -2541,7 +2541,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.3]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 46.2, base_radius_mm = 10.7, end_radius_mm = 4.9, height_mm = 26.0 }
+params = { length_mm = 44.1, base_radius_mm = 10.5, end_radius_mm = 6.7, height_mm = 26.0 }
 
 [[part]]
 name = "bat_gottlieb_mini_right"
@@ -2552,7 +2552,7 @@ offset_mm = [0.0, 0.0, -13.3]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 46.2, base_radius_mm = 10.7, end_radius_mm = 4.9, height_mm = 26.0 }
+params = { length_mm = 44.1, base_radius_mm = 10.5, end_radius_mm = 6.7, height_mm = 26.0 }
 
 [[part]]
 name = "bat_2in"
@@ -2562,7 +2562,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.30]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 48.0, base_radius_mm = 11.6, end_radius_mm = 3.6, height_mm = 25.4 }
+params = { length_mm = 38.6, base_radius_mm = 10.3, end_radius_mm = 6.8, height_mm = 25.4 }
 
 [[part]]
 name = "bat_2in_right"
@@ -2573,7 +2573,7 @@ offset_mm = [0.0, 0.0, -13.30]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 48.0, base_radius_mm = 11.6, end_radius_mm = 3.6, height_mm = 25.4 }
+params = { length_mm = 38.6, base_radius_mm = 10.3, end_radius_mm = 6.8, height_mm = 25.4 }
 
 [[part]]
 name = "bat_2_1_4in"
@@ -2583,7 +2583,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.30]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 50.0, base_radius_mm = 8.7, end_radius_mm = 3.6, height_mm = 25.4 }
+params = { length_mm = 48.5, base_radius_mm = 8.7, end_radius_mm = 5.0, height_mm = 25.4 }
 
 [[part]]
 name = "bat_2_1_4in_right"
@@ -2594,7 +2594,7 @@ offset_mm = [0.0, 0.0, -13.30]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 50.0, base_radius_mm = 8.7, end_radius_mm = 3.6, height_mm = 25.4 }
+params = { length_mm = 48.5, base_radius_mm = 8.7, end_radius_mm = 5.0, height_mm = 25.4 }
 
 [[part]]
 name = "bat_3in"
@@ -2604,7 +2604,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.20]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 64.0, base_radius_mm = 10.6, end_radius_mm = 5.8, height_mm = 25.4 }
+params = { length_mm = 64.0, base_radius_mm = 10.5, end_radius_mm = 5.7, height_mm = 25.4 }
 
 [[part]]
 name = "bat_3in_right"
@@ -2615,7 +2615,7 @@ offset_mm = [0.0, 0.0, -13.20]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 64.0, base_radius_mm = 10.6, end_radius_mm = 5.8, height_mm = 25.4 }
+params = { length_mm = 64.0, base_radius_mm = 10.5, end_radius_mm = 5.7, height_mm = 25.4 }
 
 [[part]]
 name = "bat_2in_text"
@@ -2625,7 +2625,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -12.70]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 49.0, base_radius_mm = 11.6, end_radius_mm = 2.6, height_mm = 24.2 }
+params = { length_mm = 43.7, base_radius_mm = 11.1, end_radius_mm = 7.8, height_mm = 24.2 }
 
 [[part]]
 name = "bat_2in_text_right"
@@ -2636,7 +2636,7 @@ offset_mm = [0.0, 0.0, -12.70]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 49.0, base_radius_mm = 11.6, end_radius_mm = 2.6, height_mm = 24.2 }
+params = { length_mm = 43.7, base_radius_mm = 11.1, end_radius_mm = 7.8, height_mm = 24.2 }
 
 [[part]]
 name = "bat_gottlieb_3_v2"
@@ -2646,7 +2646,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -12.45]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 63.0, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.4 }
+params = { length_mm = 61.4, base_radius_mm = 12.9, end_radius_mm = 8.1, height_mm = 23.4 }
 
 [[part]]
 name = "bat_gottlieb_3_v2_right"
@@ -2657,7 +2657,7 @@ offset_mm = [0.0, 0.0, -12.45]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 63.0, base_radius_mm = 12.9, end_radius_mm = 6.5, height_mm = 23.4 }
+params = { length_mm = 61.4, base_radius_mm = 12.9, end_radius_mm = 8.1, height_mm = 23.4 }
 
 [[part]]
 name = "bat_gottlieb_3_v3"
@@ -2667,7 +2667,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -10.80]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 66.1, base_radius_mm = 11.2, end_radius_mm = 1.6, height_mm = 20.6 }
+params = { length_mm = 62.1, base_radius_mm = 10.9, end_radius_mm = 5.6, height_mm = 20.6 }
 
 [[part]]
 name = "bat_gottlieb_3_v3_right"
@@ -2678,7 +2678,7 @@ offset_mm = [0.0, 0.0, -10.80]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 66.1, base_radius_mm = 11.2, end_radius_mm = 1.6, height_mm = 20.6 }
+params = { length_mm = 62.1, base_radius_mm = 10.9, end_radius_mm = 5.6, height_mm = 20.6 }
 
 [[part]]
 name = "bat_mini_1"
@@ -2688,7 +2688,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -12.70]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 49.0, base_radius_mm = 10.9, end_radius_mm = 2.5, height_mm = 24.2 }
+params = { length_mm = 44.4, base_radius_mm = 10.9, end_radius_mm = 7.1, height_mm = 24.2 }
 
 [[part]]
 name = "bat_mini_1_right"
@@ -2699,7 +2699,7 @@ offset_mm = [0.0, 0.0, -12.70]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 49.0, base_radius_mm = 10.9, end_radius_mm = 2.5, height_mm = 24.2 }
+params = { length_mm = 44.4, base_radius_mm = 10.9, end_radius_mm = 7.1, height_mm = 24.2 }
 
 [[part]]
 name = "bat_mini_2"
@@ -2709,7 +2709,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -13.60]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 48.0, base_radius_mm = 11.5, end_radius_mm = 3.1, height_mm = 26.0 }
+params = { length_mm = 43.2, base_radius_mm = 11.4, end_radius_mm = 7.8, height_mm = 26.0 }
 
 [[part]]
 name = "bat_mini_2_right"
@@ -2720,7 +2720,7 @@ offset_mm = [0.0, 0.0, -13.60]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Bat - Plastic White with Gottlieb logo" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 48.0, base_radius_mm = 11.5, end_radius_mm = 3.1, height_mm = 26.0 }
+params = { length_mm = 43.2, base_radius_mm = 11.4, end_radius_mm = 7.8, height_mm = 26.0 }
 
 [[part]]
 name = "bat_bally_2"
@@ -2730,7 +2730,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -12.0]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 45.0, base_radius_mm = 10.0, end_radius_mm = 7.1, height_mm = 24.0 }
+params = { length_mm = 43.5, base_radius_mm = 9.9, end_radius_mm = 8.5, height_mm = 24.0 }
 
 [[part]]
 name = "bat_bally_2_right"
@@ -2741,7 +2741,7 @@ offset_mm = [0.0, 0.0, -12.0]
 mirror_x = true
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 45.0, base_radius_mm = 10.0, end_radius_mm = 7.1, height_mm = 24.0 }
+params = { length_mm = 43.5, base_radius_mm = 9.9, end_radius_mm = 8.5, height_mm = 24.0 }
 
 [[part]]
 name = "bat_bally_2_text"
@@ -2751,7 +2751,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -11.9]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 45.1, base_radius_mm = 10.0, end_radius_mm = 7.0, height_mm = 24.2 }
+params = { length_mm = 43.5, base_radius_mm = 9.9, end_radius_mm = 8.5, height_mm = 24.2 }
 
 [[part]]
 name = "bat_bally_2_text_right"
@@ -2761,7 +2761,7 @@ origin = "axis"
 offset_mm = [0.0, 0.0, -11.9]
 kind = "Flipper"
 slots = { "Bat - Plastic Yellow" = "core", "Bat - Plastic White" = "core", "Bat - Plastic Rough Yellow" = "core", "Metal - Steel with AO dirt" = "core", "Bat - Plastic Blue" = "text", "Bat - Rubber Red" = "rubber", "Bat - Rubber Black" = "rubber", "Bat - Rubber Blue" = "rubber", "Rubber - White" = "rubber", "Rubber - Black" = "rubber" }
-params = { length_mm = 45.1, base_radius_mm = 10.0, end_radius_mm = 7.0, height_mm = 24.2 }
+params = { length_mm = 43.5, base_radius_mm = 9.9, end_radius_mm = 8.5, height_mm = 24.2 }
 
 # --- miscellaneous: decoration, met by nothing --------------------------------
 #

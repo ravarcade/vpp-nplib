@@ -43,6 +43,8 @@
 #   join      true: the object's children joined into it
 #   also      other objects of the .blend joined into it, each where it stands
 #   tris      a budget of its own, below the profile's
+#   subsurf   the level a subdivided part is taken at, not its render's: one
+#             the budget would decimate from many times over
 #   mirror_x  true: the other hand, mirrored across the part's own axis
 #   smooth_deg  smooth where faces meet flatter than this, sharp beyond
 #   blend_order  true: triangles ordered for a see-through material, which
@@ -1294,8 +1296,10 @@ name = "insert_rollover_1"
 blend = "Inserts/Inserts.blend"
 object = "Insert - Rollover - 1\""
 origin = "axis"
+subsurf = 0
 outline_of = "lens"
-split_top = { role = "lens", under = "facets", flip = true, top_uv = true, sink = "wall", clear = "wall" }
+split_top = { role = "lens", under = "facets", top_uv = true, sink = "wall", clear = "wall" }
+blend_order = true
 kind = "Insert"
 slots = { "Insert - White Clear" = "lens", "Insert - Red" = "lens", "Insert - Green" = "lens", "Insert - Blue" = "lens", "Insert - Yellow" = "lens", "Insert - Amber" = "lens", "Insert - Plastic White" = "lens", "Insert - Stipple - White" = "lens", "Insert - Wood" = "wall", "Insert - Light Dispersion" = "diffuser" }
 drop = ["Insert - Light Stopper", "Insert - Reflector"]

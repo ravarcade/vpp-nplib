@@ -60,14 +60,16 @@ def triangles(obj):
     return n
 
 
-def as_mesh(obj, name):
+def as_mesh(obj, name, subsurf=None):
     """A new mesh object of what `obj` draws, with its world matrix: its
     modifiers as the render applies them, as export.py would evaluate them —
-    the copy carries none, so it is evaluated here or nowhere."""
+    the copy carries none, so it is evaluated here or nowhere. `subsurf`, a
+    level of the part's own: a subdivided part the budget would otherwise
+    decimate from many times its triangles, which broke its curves."""
     for modifier in obj.modifiers:
         modifier.show_viewport = modifier.show_render
         if modifier.type in ("SUBSURF", "MULTIRES"):
-            modifier.levels = modifier.render_levels
+            modifier.levels = modifier.render_levels if subsurf is None else subsurf
     ev = obj.evaluated_get(deps())
     me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=deps())
     made = bpy.data.objects.new(name, me)
@@ -263,11 +265,32 @@ def blend_order(obj):
     bm.normal_update()
     bm.faces.index_update()
     tree = BVHTree.FromBMesh(bm)
-    inside = set()
+    hit = set()
     for face in bm.faces:
         start = face.calc_center_median() + face.normal * 1e-5
         if tree.ray_cast(start, face.normal)[0] is not None:
-            inside.add(face.index)
+            hit.add(face.index)
+    # One answer for a whole smooth surface, by most of its faces: asked face
+    # by face, the two triangles of one quad of a hole's wall could answer
+    # apart, a ray from one grazing what the other's missed, and the wall
+    # drew in teeth over what lay behind it.
+    inside = set()
+    seen = set()
+    for face in bm.faces:
+        if face.index in seen:
+            continue
+        surface, todo = [], [face]
+        seen.add(face.index)
+        while todo:
+            f = todo.pop()
+            surface.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in seen and f.normal.angle(g.normal, 0.0) < math.radians(30.0):
+                        seen.add(g.index)
+                        todo.append(g)
+        if 2 * sum(1 for f in surface if f.index in hit) > len(surface):
+            inside.update(f.index for f in surface)
     # One number, as bmesh asks: facing up adds a metre, more than any part is
     # tall, and the outer skin two.
     bm.faces.sort(key=lambda f: (0.0 if f.index in inside else 2.0) + (1.0 if f.normal.z > 0.3 else 0.0)
@@ -441,7 +464,7 @@ def convert(part):
     src = bpy.data.objects.get(part["object"])
     if src is None:
         sys.exit("%s: no object %r in %s" % (part["name"], part["object"], bpy.data.filepath))
-    obj = as_mesh(src, part["name"])
+    obj = as_mesh(src, part["name"], part.get("subsurf"))
     if part.get("join", False):
         join(obj, [c for c in src.children_recursive if c.type in ("MESH", "CURVE")])
     if part.get("also"):

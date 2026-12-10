@@ -30,6 +30,9 @@ TAKEN = [
     ("wood_planks_rough.png", "Shared/Textures/blue_painted_planks_rough_1k.jpg", 1024, 512),
     ("wood_kitchen_n.png", "Shared/Textures/kitchen_wood_nor_gl_1k.exr", 1024, 512),
     ("wear_scratches_n.png", "Shared/Textures/Scratches.jpeg", 1024, 512),
+    # Two bumper caps' prints, laid on the caps' own unwrap.
+    ("bumper_cap_sun_print.png", "Bumpers/Textures/Bumper Cap T2.png", 256, 256),
+    ("bumper_cap_1000_print.png", "Bumpers/Textures/Bumper Cap T5.png", 128, 128),
 ]
 #: Upstream's speckles, white where clean, turned into a roughness map: half
 #: the material's roughness where clean, all of it on a speck — Neopin

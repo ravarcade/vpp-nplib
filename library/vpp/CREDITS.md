@@ -37,9 +37,9 @@ form.
 
 ## Pictures
 
-Most textures here are drawn for this library (`tools/gen-textures.py`). Six
-are pictures taken from pinball-parts' `Shared/Textures`, resized, and its
-OpenEXR normal maps written as PNG:
+Most textures here are drawn for this library (`tools/gen-textures.py`). Nine
+are pictures taken from pinball-parts' `Shared/Textures` and
+`Bumpers/Textures`, resized, and its OpenEXR normal maps written as PNG:
 
 - `wood_planks_n`, `wood_planks_rough` (blue painted planks), `wood_kitchen_n`
   (kitchen wood) and `wood_plywood_n` (plywood): by their names, Poly Haven's
@@ -47,3 +47,7 @@ OpenEXR normal maps written as PNG:
 - `wood_maple` (Natural-Maple): pinball-parts does not say where it comes
   from; it is shared here under pinball-parts' own CC BY-SA 4.0, as
   everything else taken from it is.
+- `wear_scratches_n` (Scratches) and `wear_speckles_rough` (Speckles, turned
+  into roughness), and the two bumper caps' prints `bumper_cap_sun_print` (Bumper
+  Cap T2) and `bumper_cap_1000_print` (Bumper Cap T5): pinball-parts' own, under
+  its CC BY-SA 4.0.

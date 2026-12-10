@@ -422,6 +422,67 @@ kind = "Bumper"
 slot = "cap"
 
 [[part]]
+name = "bumper_cap_sun"
+blend_order = true
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Sun"
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_1000"
+blend_order = true
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Round Clip 1000"
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+[[part]]
+name = "bumper_cap_1000_small"
+blend_order = true
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Round Clip 1000 Small"
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+# Two layers of stippled plastic, one over the other; their masks upstream
+# only separate them in its bake.
+[[part]]
+name = "bumper_cap_de_stippled"
+blend_order = true
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Data East Stippled.Top"
+also = ["Bumper Cap - Data East Stippled.Bot"]
+drop = ["Layer Separator"]
+origin = "axis"
+kind = "Bumper"
+slot = "cap"
+
+# A flat clear cap over a disc a table lays its own picture on.
+[[part]]
+name = "bumper_cap_flat"
+blend_order = true
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Flat decal"
+also = ["Bumper Cap - Flat decal - Image"]
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Cap Clear" = "cap", "Bumper - Cap Decal" = "decal" }
+
+[[part]]
+name = "bumper_cap_flat_hole"
+blend_order = true
+blend = "Bumpers/Bumpers.blend"
+object = "Bumper Cap - Flat decal with hole"
+also = ["Bumper Cap - Flat decal with hole - Image"]
+origin = "axis"
+kind = "Bumper"
+slots = { "Bumper - Cap Clear" = "cap", "Bumper - Cap Decal" = "decal" }
+
+[[part]]
 name = "bumper_cap_gottlieb"
 blend_order = true
 blend = "Bumpers/Bumpers.blend"

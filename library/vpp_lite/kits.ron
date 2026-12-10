@@ -990,6 +990,152 @@
                 ),
             },
         ),
+        // An older bumper under a sun cap: black rays on white.
+        "bumper_sun": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_sun", material: "bumper_cap_sun", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a clear cap printed 1000 points.
+        "bumper_1000": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_1000", material: "bumper_cap_1000", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a small clear cap printed 1000 points.
+        "bumper_1000_small": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_1000_small", material: "bumper_cap_1000", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // A bumper under a two-layer stippled violet cap.
+        "bumper_de_stippled": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.0,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_de_stippled", material: "bumper_cap_violet", bind: (effect: "Emission")),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a flat clear cap: lay a picture on its decal.
+        "bumper_flat_decal": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_flat_cap", material: "bumper_cap_glass", bind: (effect: "Emission")),
+                        "decal": (mesh: "bumper_cap_flat_decal", material: "bumper_decal"),
+                    },
+                ),
+            },
+        ),
+        // An older bumper under a flat clear cap with a hole: lay a picture on its decal.
+        "bumper_flat_decal_hole": (
+            category: "Bumper",
+            elements: {
+                "bumper": (
+                    item: (
+                        kind: "Bumper",
+                        center: (x: 0.0, y: 0.0),
+                        body_radius_mm: 16.0,
+                        skirt_radius_mm: 25.0,
+                        ring_radius_mm: 30.0,
+                        height_mm: 37.5,
+                        ring_drop_mm: 18.0,
+                        physics_profile: "pop",
+                    ),
+                    visual: {
+                        "body": (mesh: "bumper_body_classic", material: "bumper_body"),
+                        "skirt": (mesh: "bumper_skirt", material: "bumper_red", bind: (effect: "Tilt")),
+                        "ring": (mesh: "bumper_ring", material: "bumper_ring", bind: (effect: "Stroke")),
+                        "cap": (mesh: "bumper_cap_flat_hole_cap", material: "bumper_cap_glass", bind: (effect: "Emission")),
+                        "decal": (mesh: "bumper_cap_flat_hole_decal", material: "bumper_decal"),
+                    },
+                ),
+            },
+        ),
         // A Gottlieb-style bumper, its body screwed down with a copper screw.
         "bumper_gottlieb_screw": (
             category: "Bumper",

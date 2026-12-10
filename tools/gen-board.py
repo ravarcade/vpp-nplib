@@ -28,6 +28,8 @@ BOARDS = {
                  ("solenoid", 320.0), ("wire_collar", 400.0), ("wires", 460.0)]),
         (1080.0, [("bulb_555_sleeved", 50.0), ("bulb_86", 90.0), ("light_socket", 140.0), ("spotlight", 210.0),
                   ("flasher_rivet", 280.0), ("bumper_gottlieb_screw", 400.0)]),
+        (1210.0, [("bumper_sun", 50.0), ("bumper_1000", 130.0), ("bumper_1000_small", 210.0),
+                  ("bumper_de_stippled", 290.0), ("bumper_flat_decal", 380.0), ("bumper_flat_decal_hole", 470.0)]),
     ]),
     "bats": (520.0, [
         (110.0, [("flipper_2in_left", 60.0), ("flipper_2in_right", 220.0),

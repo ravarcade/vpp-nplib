@@ -368,6 +368,65 @@
             backlight_sharpness: 12.0,
             casts_shadow: false,
         ),
+        // A bumper cap printed with a black sun on white, lit from inside.
+        "bumper_cap_sun": (
+            uv: "Model",
+            albedo: (r: 1.000, g: 1.000, b: 1.000, a: 1.00),
+            albedo_texture: "bumper_cap_sun_print",
+            metallic: 0.0,
+            roughness: 0.10,
+            backlight: (r: 0.60, g: 0.60, b: 0.60),
+            backlight_scatter: 0.6,
+            backlight_clear: 0.3,
+            backlight_sharpness: 12.0,
+            casts_shadow: false,
+        ),
+        // A clear bumper cap printed 1000 points, lit from inside.
+        "bumper_cap_1000": (
+            uv: "Model",
+            albedo: (r: 1.000, g: 1.000, b: 1.000, a: 0.72),
+            albedo_texture: "bumper_cap_1000_print",
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+            backlight: (r: 0.60, g: 0.60, b: 0.60),
+            backlight_scatter: 0.6,
+            backlight_clear: 0.3,
+            backlight_sharpness: 12.0,
+            casts_shadow: false,
+        ),
+        // Data East's stippled violet cap, two layers, seen through.
+        "bumper_cap_violet": (
+            albedo: (r: 0.701, g: 0.506, b: 0.680, a: 0.45),
+            metallic: 0.0,
+            roughness: 0.10,
+            transparency: "Blend",
+            backlight: (r: 0.30, g: 0.30, b: 0.30),
+            backlight_scatter: 0.6,
+            backlight_clear: 0.3,
+            backlight_sharpness: 12.0,
+            casts_shadow: false,
+        ),
+        // A flat bumper cap's clear disc, seen through to its decal.
+        "bumper_cap_glass": (
+            albedo: (r: 0.955, g: 0.955, b: 0.955, a: 0.12),
+            metallic: 0.0,
+            roughness: 0.05,
+            transparency: "Blend",
+            casts_shadow: false,
+        ),
+        // A bumper cap's decal: lay a picture on its slot; red with none.
+        "bumper_decal": (
+            uv: "Model",
+            albedo: (r: 0.678, g: 0.081, b: 0.085, a: 1.00),
+            metallic: 0.0,
+            roughness: 0.2,
+            backlight: (r: 0.60, g: 0.60, b: 0.60),
+            backlight_scatter: 0.6,
+            backlight_clear: 0.3,
+            backlight_sharpness: 12.0,
+            casts_shadow: false,
+        ),
         // --- targets: a drop target's plate, a standing target's face ---------
         // A target's red plastic.
         "target_red": (

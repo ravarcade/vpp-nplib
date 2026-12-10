@@ -251,6 +251,26 @@ def main():
             ("albedo", rgba(CLEAR_COLOURS[colour], CAP_COLOURLESS_ALPHA if colour == "clear" else CAP_ALPHA)),
             ("metallic", "0.0"), ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"'),
             *backlight(0.6), ("casts_shadow", "false")]))
+    # Printed caps: the print on the cap's own unwrap (gen-textures.py).
+    out.append(entry("bumper_cap_sun", "A bumper cap printed with a black sun on white, lit from inside.", [
+        ("uv", '"Model"'), ("albedo", rgba((1.0, 1.0, 1.0))), ("albedo_texture", '"bumper_cap_sun_print"'),
+        ("metallic", "0.0"), ("roughness", "%.2f" % CLEAR_ROUGHNESS), *backlight(0.6), ("casts_shadow", "false")]))
+    out.append(entry("bumper_cap_1000", "A clear bumper cap printed 1000 points, lit from inside.", [
+        ("uv", '"Model"'), ("albedo", rgba((1.0, 1.0, 1.0), CAP_ALPHA)), ("albedo_texture", '"bumper_cap_1000_print"'),
+        ("metallic", "0.0"), ("roughness", "%.2f" % CLEAR_ROUGHNESS), ("transparency", '"Blend"'),
+        *backlight(0.6), ("casts_shadow", "false")]))
+    # Upstream's own colour darkened, thinner than a cap's cover and less lit
+    # through: two layers of it, which upstream renders a dusky violet the
+    # floor shows through.
+    out.append(entry("bumper_cap_violet", "Data East's stippled violet cap, two layers, seen through.", [
+        ("albedo", rgba((0.45, 0.22, 0.42), 0.45)), ("metallic", "0.0"), ("roughness", "%.2f" % CLEAR_ROUGHNESS),
+        ("transparency", '"Blend"'), *backlight(0.3), ("casts_shadow", "false")]))
+    out.append(entry("bumper_cap_glass", "A flat bumper cap's clear disc, seen through to its decal.", [
+        ("albedo", rgba((0.9, 0.9, 0.9), 0.12)), ("metallic", "0.0"), ("roughness", "0.05"),
+        ("transparency", '"Blend"'), ("casts_shadow", "false")]))
+    out.append(entry("bumper_decal", "A bumper cap's decal: lay a picture on its slot; red with none.", [
+        ("uv", '"Model"'), ("albedo", rgba((0.4172, 0.0073, 0.0079))), ("metallic", "0.0"), ("roughness", "0.2"),
+        *backlight(0.6), ("casts_shadow", "false")]))
     out.append("        // --- targets: a drop target's plate, a standing target's face " + "-" * 9)
     for colour, lin in TARGET_COLOURS.items():
         out.append(entry("target_" + colour, "A target's %s plastic." % colour, [

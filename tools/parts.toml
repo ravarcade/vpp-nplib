@@ -957,6 +957,7 @@ name = "kicker_sys7"
 blend = "Kickers/Kickers.blend"
 object = 'Kicker - Sys7'
 origin = "axis"
+smooth_deg = 40
 kind = "Kicker"
 slots = { "kickerseat" = "cup", "Metal - Steel with AO dirt" = "blade" }
 

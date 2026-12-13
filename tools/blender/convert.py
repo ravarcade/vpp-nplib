@@ -77,6 +77,10 @@ def as_mesh(obj, name, subsurf=None, node_group=None):
         modifier.show_viewport = modifier.show_render
         if modifier.type in ("SUBSURF", "MULTIRES"):
             modifier.levels = modifier.render_levels if subsurf is None else subsurf
+    if obj.type == "CURVE" and obj.data.bevel_depth > 0.0:
+        # A wire's ends closed: upstream leaves its tube open there, which
+        # its renders never show and a gate's swinging wire does.
+        obj.data.use_fill_caps = True
     ev = obj.evaluated_get(deps())
     me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=deps())
     made = bpy.data.objects.new(name, me)
@@ -250,6 +254,97 @@ def place(obj, part):
     # How high above upstream's z = 0 the origin ends up (pivot: the pivot's).
     rise = (at.z - offset.z + (0.0 if origin_mode == "pivot" else floor))
     return (lo - at + offset) * scale, (hi - at + offset) * scale, rise
+
+
+def outward(obj):
+    """Turn right side out every closed piece upstream drew inside out (a
+    gate flap's axle, a spinner's plate): Cycles draws both sides of a face,
+    Neopin only its front, and such a piece showed its far inside. A piece
+    is inside out when its volume comes out negative, unless it lies inside
+    another piece: a hollow's wall faces in. Custom normals are turned with
+    their faces. Returns how many pieces were turned."""
+    me = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.faces.ensure_lookup_table()
+    pieces, seen = [], set()
+    for face in bm.faces:
+        if face.index in seen:
+            continue
+        piece, todo = [], [face]
+        seen.add(face.index)
+        while todo:
+            f = todo.pop()
+            piece.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in seen:
+                        seen.add(g.index)
+                        todo.append(g)
+        pieces.append(piece)
+
+    def closed(piece):
+        return all(len(e.link_faces) == 2 for f in piece for e in f.edges)
+
+    def volume(piece):
+        v = 0.0
+        for f in piece:
+            a = f.verts[0].co
+            for b, c in zip(f.verts[1:-1], f.verts[2:]):
+                v += a.dot(b.co.cross(c.co)) / 6.0
+        return v
+
+    # Against its area: a flat sheet with two sides in one place (a
+    # spotlight mount's, 0.0005) has no inside to face; the thinnest solid
+    # turned so far, a gate flap's axle, is 0.025.
+    def flat(piece):
+        return -volume(piece) < 0.005 * sum(f.calc_area() for f in piece) ** 1.5
+
+    turned = [p for p in pieces if closed(p) and volume(p) < 0.0 and not flat(p)]
+    if not turned:
+        bm.free()
+        return 0
+    flip = []
+    for piece in turned:
+        mine = {f.index for f in piece}
+        coords, polys = [], []
+        for f in bm.faces:
+            if f.index not in mine:
+                polys.append(list(range(len(coords), len(coords) + len(f.verts))))
+                coords.extend(v.co.copy() for v in f.verts)
+        tree = BVHTree.FromPolygons(coords, polys) if polys else None
+        # Inside another piece when a ray from it crosses the rest an odd
+        # number of times.
+        crossings = 0
+        if tree is not None:
+            at, ray = piece[0].calc_center_median(), Vector((0.31, 0.47, 0.83)).normalized()
+            while True:
+                hit = tree.ray_cast(at, ray)
+                if hit[0] is None:
+                    break
+                crossings += 1
+                at = hit[0] + ray * 1e-7
+        if crossings % 2 == 0:
+            flip.append(piece)
+    flip_ids = {f.index for piece in flip for f in piece}
+    kept = None
+    if me.has_custom_normals:
+        kept = {}
+        for poly in me.polygons:
+            sign = -1.0 if poly.index in flip_ids else 1.0
+            for li in poly.loop_indices:
+                kept[(poly.index, me.loops[li].vertex_index)] = tuple(sign * c for c in me.corner_normals[li].vector)
+    bmesh.ops.reverse_faces(bm, faces=[f for piece in flip for f in piece])
+    bm.to_mesh(me)
+    bm.free()
+    if kept is not None:
+        normals = [None] * len(me.loops)
+        for poly in me.polygons:
+            for li in poly.loop_indices:
+                normals[li] = kept[(poly.index, me.loops[li].vertex_index)]
+        me.normals_split_custom_set(normals)
+    me.update()
+    return len(flip)
 
 
 def blend_order(obj):
@@ -503,6 +598,7 @@ def convert(part):
         obj.data.update()
     roles(obj, part.get("slots", {}))
     lo, hi, rise = place(obj, part)
+    turned = outward(obj)
     floor = split_top(obj, part["split_top"]) if "split_top" in part else None
     lens = outline(obj, part["outline_of"]) if "outline_of" in part else None
 
@@ -556,6 +652,7 @@ def convert(part):
         "files": written,
         **({"outline_mm": lens} if lens else {}),
         **({"floor_mm": round(floor * 1000.0, 2)} if floor is not None else {}),
+        **({"turned_outward": turned} if turned else {}),
     }
 
 

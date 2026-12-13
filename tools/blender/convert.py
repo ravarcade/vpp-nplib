@@ -296,7 +296,7 @@ def outward(obj):
 
     # Against its area: a flat sheet with two sides in one place (a
     # spotlight mount's, 0.0005) has no inside to face; the thinnest solid
-    # turned so far, a gate flap's axle, is 0.025.
+    # turned so far, a Capcom spinner's plate, is 0.020.
     def flat(piece):
         return -volume(piece) < 0.005 * sum(f.calc_area() for f in piece) ** 1.5
 

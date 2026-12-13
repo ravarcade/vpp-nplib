@@ -649,6 +649,18 @@ kind = "Gate"
 slot = "bracket"
 
 [[part]]
+# Upstream draws only the right one: the left, its leg on the gate's other side.
+name = "gate_bracket_a8096_mirrored"
+blend = "Switches/Switches.blend"
+object = 'Gate A-8096 - Bracket Right'
+origin = "pivot"
+pivot = 'Gate A-8096 - Flap'
+turn_deg = -45
+mirror_x = true
+kind = "Gate"
+slot = "bracket"
+
+[[part]]
 name = "gate_flap"
 blend = "Switches/Switches.blend"
 object = 'Gate Flap'

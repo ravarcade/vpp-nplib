@@ -105,6 +105,7 @@
         "sling_switch": (path: "assets/sling_switch.npmesh", kind: "Mesh", fits: (kind: "Rubber", slot: "detector")),
         "gate_flap_a8096": (path: "assets/gate_flap_a8096.npmesh", kind: "Mesh", fits: (kind: "Gate", slot: "plate"), params: {"collider.height_mm": 30.4, "collider.offset_mm": 0.0, "collider.thickness_mm": 1.0, "collider.width_mm": 12.8}),
         "gate_bracket_a8096": (path: "assets/gate_bracket_a8096.npmesh", kind: "Mesh", fits: (kind: "Gate", slot: "bracket")),
+        "gate_bracket_a8096_mirrored": (path: "assets/gate_bracket_a8096_mirrored.npmesh", kind: "Mesh", fits: (kind: "Gate", slot: "bracket")),
         "gate_flap": (path: "assets/gate_flap.npmesh", kind: "Mesh", fits: (kind: "Gate", slot: "plate"), params: {"collider.height_mm": 30.5, "collider.offset_mm": 0.0, "collider.thickness_mm": 1.0, "collider.width_mm": 13.0}),
         "gate_bracket_3": (path: "assets/gate_bracket_3.npmesh", kind: "Mesh", fits: (kind: "Gate", slot: "bracket")),
         "gate_wire_u": (path: "assets/gate_wire_u.npmesh", kind: "Mesh", fits: (kind: "Gate", slot: "plate"), params: {"collider.height_mm": 29.7, "collider.offset_mm": 0.0, "collider.thickness_mm": 1.0, "collider.width_mm": 24.0}),

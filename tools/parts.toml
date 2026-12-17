@@ -1049,6 +1049,7 @@ boxes = [
 
 [[part]]
 name = "bulb_44"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R44"
 origin = "axis"
@@ -1057,6 +1058,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_44_sleeved"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R44.Sleeved"
 origin = "axis"
@@ -1065,6 +1067,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_555"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R555"
 origin = "axis"
@@ -1073,6 +1076,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_555_sleeved"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R555.Sleeved"
 origin = "axis"
@@ -1081,6 +1085,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_89"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R89"
 origin = "axis"
@@ -1089,6 +1094,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_906"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R906"
 origin = "axis"
@@ -1097,6 +1103,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_flat_head"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb Flat Head"
 origin = "axis"
@@ -1105,6 +1112,7 @@ slots = { "Bulb - Glass" = "bulb", "Bulb - Frost Glass" = "bulb", "Bulb - Filame
 
 [[part]]
 name = "bulb_86"
+blend_order = true
 blend = "Bulbs/Bulbs.blend"
 object = "Bulb.R86"
 origin = "axis"

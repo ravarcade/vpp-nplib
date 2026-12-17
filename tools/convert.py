@@ -173,6 +173,12 @@ def steady(chosen, listed, profile, rows, assets, cook):
     open(report, "w").close()
     blender(chosen, listed, profile, again, report)
     differ = []
+    # What the report keeps for the kits is built too: an insert's outline.
+    with open(report, encoding="utf-8") as f:
+        kept = {row["name"]: row for row in map(json.loads, f)}
+    for row in rows:
+        if any(row.get(k) != kept[row["name"]].get(k) for k in ("outline_mm", "floor_mm")):
+            differ.append(row["name"] + " (outline)")
     for ron in [ron for row in rows for ron in row["files"]]:
         stem = os.path.splitext(ron)[0]
         out = os.path.join(again, stem + ".npmesh")

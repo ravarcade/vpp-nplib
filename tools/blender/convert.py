@@ -653,7 +653,11 @@ def outline(obj, role, tolerance_mm=0.1):
     mine = [f for f in bm.faces if names[f.material_index] == role]
     top = max(v.co.z for f in mine for v in f.verts)
     faces = {f for f in mine if f.normal.z > 0.5 and all(v.co.z > top - 0.0005 for v in f.verts)}
-    edges = [e for e in {e for f in faces for e in f.edges} if sum(1 for f in e.link_faces if f in faces) == 1]
+    # In the mesh's own order: a set of edges iterates as they lie in memory,
+    # and the loop would start, and be simplified, elsewhere each run.
+    bm.edges.index_update()
+    edges = sorted((e for e in {e for f in faces for e in f.edges} if sum(1 for f in e.link_faces if f in faces) == 1),
+                   key=lambda e: e.index)
     nexts = {}
     for e in edges:
         a, b = e.verts

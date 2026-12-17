@@ -849,6 +849,7 @@ blend = "Switches/Switches.blend"
 object = "Target Round 80's"
 origin = "middle"
 middle_of = "plate"
+subsurf = 0
 kind = "LeafTarget"
 slots = { "Target - Plastic Red" = "plate", "Rubber - Black" = "pad", "Metal - Steel with AO dirt" = "spring" }
 params = { "collider.width_mm" = 25.2, "collider.height_mm" = 25.2, "collider.offset_mm" = 1.0, "collider.thickness_mm" = 3.5 }

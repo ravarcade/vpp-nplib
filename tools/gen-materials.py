@@ -294,25 +294,31 @@ def main():
             ("albedo", rgba(lin, seen(0.7))), *backlight(0.6), ("metallic", "0.0"), ("roughness", "0.15"),
             ("transparency", '"Blend"'), *lamp, ("diffuser", '"Glass"')]))
     # An insert's lens is two surfaces: a flat top the eye looks through,
-    # tinted, reflecting little; and the moulding under it, turned to face
-    # the eye, whose facets catch the light each its own way, which is what
-    # draws the pattern. No backlight on the moulding: through it, the facets
-    # burnt to one white whether the lamp was lit or not (first insert stills).
-    # The numbers are the author's, set by eye on a lit insert in the editor.
+    # nearly clear; and the moulding under it, turned to face the eye, whose
+    # facets catch the light each its own way, which is what draws the
+    # pattern. Both are glass (Neopin's `glass`): what they reflect stays
+    # whole however clear they are. The facets are a tinted mirror, so unlit
+    # they give the room back in the lens's colour; what is seen through them
+    # is multiplied by that colour, never veiled in it; and their own lamp
+    # lights them from inside on every face (`backlight_glow`), not only the
+    # faces it shines through. The numbers are the author's, chosen on a bench
+    # of inserts in room light, lit and unlit, a bulb beside, against renders
+    # of real ones (2026-12-16).
     for colour, lin in INSERT_COLOURS.items():
         # On the model's own coordinates, which lay one picture over the top:
         # a print the author lays on the lens's slot.
         out.append(entry("insert_" + colour, "An insert's %s lens: its top, looked through." % colour, [
-            ("uv", '"Model"'), ("albedo", rgba(lin, seen(0.15))), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("uv", '"Model"'), ("albedo", rgba(lin, 0.08)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
             ("backlight_scatter", "0.1"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"),
             # A print laid on it hides the moulding's light where it is whole
             # (author: prints read better so; Neopin's opaque_parts).
-            ("roughness", "0.05"), ("transparency", '"Blend"'), ("opaque_parts", "true"), *lamp]))
+            ("roughness", "0.05"), ("transparency", '"Blend"'), ("opaque_parts", "true"), ("glass", "true"),
+            *lamp]))
         moulding = [
-            ("albedo", rgba(lin, seen(0.7))), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
+            ("albedo", rgba(lin, 0.25)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
             ("backlight_scatter", "0.42"), ("backlight_clear", "0.56"), ("backlight_sharpness", "12.46"),
-            ("metallic", "0.0"), ("roughness", "0.25"), ("transparency", '"Blend"'), *lamp,
-            ("diffuser", '"Patterned"')]
+            ("backlight_glow", "0.5"), ("metallic", "1.0"), ("roughness", "0.05"), ("transparency", '"Blend"'),
+            ("glass", "true"), ("refraction", "0.01"), *lamp, ("diffuser", '"Patterned"')]
         out.append(entry("insert_%s_moulding" % colour, "The moulding under an insert's %s lens, lit through "
                          "from its lamp below." % colour, moulding))
         out.append(entry("insert_%s_stipple" % colour, "The %s moulding cast in a grid, as a stippled "
@@ -344,9 +350,11 @@ def main():
     out.append(entry("insert_wall", "The wall of an insert's hole: black, lacquered, as upstream's.", [
         ("albedo", rgba((0.0, 0.0, 0.0))), ("metallic", "0.0"), ("roughness", "0.3"),
         ("clearcoat", "0.25"), *lamp, ("cull", '"Disabled"')]))
+    # Dark, 0.15 as written (sRGB): seen through the clear glass above it, a
+    # paler one lit the unlit insert from inside (the bench, 2026-12-16).
     out.append(entry("insert_diffuser", "The diffuser under an insert's lens: dark until its lamp, below "
                      "it, lights it through.", [
-        ("albedo", rgba((0.8, 0.8, 0.8))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "1.0"),
+        ("albedo", rgba((0.0196, 0.0196, 0.0196))), *backlight(0.8), ("metallic", "0.0"), ("roughness", "1.0"),
         *lamp, ("cull", '"Disabled"'), ("diffuser", '"Matte"')]))
     out.append(entry("lane_stippled_red", "A lane guide's red plastic, cast in a grid: insert_stipple_n.", [
         ("albedo", rgba(CLEAR_COLOURS["red"], CLEAR_ALPHA)), ("metallic", "0.0"),

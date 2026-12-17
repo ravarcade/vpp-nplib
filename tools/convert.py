@@ -1,6 +1,6 @@
 """Build the library's models from upstream/pinball-parts.
 
-    python tools/convert.py [--profile full|lite] [--only <name> ...]
+    python tools/convert.py [--profile full|lite] [--only <name> ...] [--steady]
     python tools/convert.py --index     # project.ron alone, both profiles
 
 Reads tools/parts.toml. For every .blend it names, one Blender run

@@ -51,6 +51,16 @@ scripts disabled, writes Neopin's intermediate through Neopin's own
 come from the Neopin checkout. `tools/blender/inventory.py` lists what a .blend
 holds, for finding an object's name and materials.
 
+A build is the same bytes every time: `--steady` builds the chosen parts a
+second time, into `build/<profile>-again`, and fails naming every model that
+came out otherwise. Two things in Blender are not: a bevel averages the UVs
+of a corner it makes in an order that follows memory, and a subdivision
+works out UVs on several threads, each a float's last bit apart from run to
+run, which moves the subdivided points and then what the budget's collapse
+keeps. So Blender runs on one thread, and a bevelled mesh's UVs are carried
+past its bevel beside it and averaged in a fixed order (`bevelled` in
+`tools/blender/convert.py`).
+
 Materials are not converted: `library/vpp/materials.ron` is written by
 `python tools/gen-materials.py` from a palette of upstream's own numbers,
 which `tools/blender/materials.py` reads out of a .blend. The kits are

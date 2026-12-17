@@ -33,6 +33,8 @@ def main():
     ap.add_argument("--profile", default="full")
     ap.add_argument("--only", nargs="*", help="build only these parts")
     ap.add_argument("--index", action="store_true", help="write project.ron alone, from the models there")
+    ap.add_argument("--steady", action="store_true",
+                    help="build the same parts a second time, apart, and fail on any model not the same bytes")
     a = ap.parse_args()
 
     parts_path = os.path.join(ROOT, "tools", "parts.toml")
@@ -64,21 +66,7 @@ def main():
         with open(listed, "w", encoding="utf-8") as f:
             f.write(to_toml({"profile": parts["profile"], "part": chosen}))
 
-    for blend in sorted({p["blend"] for p in chosen}):
-        path = os.path.join(UPSTREAM, blend)
-        if not os.path.exists(path):
-            sys.exit("%s: not in upstream (tools/fetch-upstream.ps1)" % blend)
-        run = subprocess.run(
-            [BLENDER, "--background", "--disable-autoexec", path,
-             "--python", os.path.join(ROOT, "tools", "blender", "convert.py"),
-             "--", listed, a.profile, build, NP, report, UPSTREAM],
-            capture_output=True, text=True, encoding="utf-8", errors="replace",
-        )
-        said = [l for l in run.stdout.splitlines() if l.startswith(("VPP", "Error", "Traceback"))]
-        print("\n".join(said) or blend)
-        if run.returncode != 0 or not any(l.startswith("VPP") for l in said):
-            sys.stderr.write(run.stdout[-3000:] + run.stderr[-3000:])
-            sys.exit("%s: Blender failed" % blend)
+    blender(chosen, listed, a.profile, build, report)
 
     cook = cook_mesh()
     library = os.path.join(ROOT, "library", profile["library"])
@@ -115,6 +103,55 @@ def main():
             src = os.path.join(ROOT, "library", MAIN, name)
             if os.path.exists(src):
                 shutil.copyfile(src, os.path.join(library, name))
+    if a.steady:
+        steady(chosen, listed, a.profile, rows, assets, cook)
+
+
+def blender(chosen, listed, profile, build, report):
+    """One Blender run per .blend the chosen parts come from, writing their
+    intermediates into `build` and a row each to `report`."""
+    for blend in sorted({p["blend"] for p in chosen}):
+        path = os.path.join(UPSTREAM, blend)
+        if not os.path.exists(path):
+            sys.exit("%s: not in upstream (tools/fetch-upstream.ps1)" % blend)
+        # One thread: a subdivision's UVs, worked out on several, come out a
+        # float's last bit apart from run to run, and so would the models.
+        run = subprocess.run(
+            [BLENDER, "--background", "--threads", "1", "--disable-autoexec", path,
+             "--python", os.path.join(ROOT, "tools", "blender", "convert.py"),
+             "--", listed, profile, build, NP, report, UPSTREAM],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        said = [l for l in run.stdout.splitlines() if l.startswith(("VPP", "Error", "Traceback"))]
+        print("\n".join(said) or blend)
+        if run.returncode != 0 or not any(l.startswith("VPP") for l in said):
+            sys.stderr.write(run.stdout[-3000:] + run.stderr[-3000:])
+            sys.exit("%s: Blender failed" % blend)
+
+
+def steady(chosen, listed, profile, rows, assets, cook):
+    """The same parts built again, into build/<profile>-again, and each model
+    held against the one just written to the library: a build is the same
+    bytes every time, or a rebuild changes models nobody changed."""
+    again = os.path.join(ROOT, "build", profile + "-again")
+    shutil.rmtree(again, ignore_errors=True)
+    os.makedirs(again)
+    report = os.path.join(again, "report.jsonl")
+    open(report, "w").close()
+    blender(chosen, listed, profile, again, report)
+    differ = []
+    for ron in [ron for row in rows for ron in row["files"]]:
+        stem = os.path.splitext(ron)[0]
+        out = os.path.join(again, stem + ".npmesh")
+        done = subprocess.run([cook, os.path.join(again, ron), out], capture_output=True, text=True)
+        if done.returncode != 0:
+            sys.exit("%s (again): %s" % (ron, done.stderr.strip()))
+        with open(out, "rb") as f, open(os.path.join(assets, stem + ".npmesh"), "rb") as g:
+            if f.read() != g.read():
+                differ.append(stem)
+    if differ:
+        sys.exit("not the same twice: %s" % " ".join(differ))
+    print("steady: %d models the same twice" % sum(len(row["files"]) for row in rows))
 
 
 #: The library the documents are written into; other profiles copy them.

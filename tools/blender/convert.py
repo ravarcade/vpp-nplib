@@ -81,12 +81,91 @@ def as_mesh(obj, name, subsurf=None, node_group=None):
         # A wire's ends closed: upstream leaves its tube open there, which
         # its renders never show and a gate's swinging wire does.
         obj.data.use_fill_caps = True
-    ev = obj.evaluated_get(deps())
-    me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=deps())
+    bevels = [i for i, m in enumerate(obj.modifiers) if m.type == "BEVEL" and m.show_viewport]
+    if obj.type == "MESH" and bevels and obj.data.uv_layers:
+        me = bevelled(obj, bevels[-1])
+    else:
+        ev = obj.evaluated_get(deps())
+        me = bpy.data.meshes.new_from_object(ev, preserve_all_data_layers=True, depsgraph=deps())
     made = bpy.data.objects.new(name, me)
     made.matrix_world = obj.matrix_world.copy()
     bpy.context.scene.collection.objects.link(made)
     return made
+
+
+#: The prefix a UV map is kept under while a bevel runs (bevelled).
+UNMERGED = "vpp unmerged "
+
+
+def bevelled(obj, last):
+    """What `obj` draws, as as_mesh evaluates it, for a mesh whose modifiers
+    bevel it (`last`, the index of the last Bevel) and which wears UV maps:
+    the same mesh, the same each run.
+
+    Blender's bevel averages the UVs that meet at a corner it makes in an
+    order that follows where its loops lie in memory, which changes from run
+    to run: the average comes out a float's last bit apart. A subdivision
+    after it smooths the UVs and its positions with them, and the budget's
+    collapse, given points a last bit apart, collapses other edges: another
+    model each build. So the stack is evaluated in two: up to the last bevel,
+    with a copy of each UV map carried beside it as a plain corner attribute,
+    which the bevel interpolates and does not average; then each group of
+    corners the bevel gave one UV is given the mean of their copies, summed
+    in corner order (merge_uvs), and the rest of the stack runs on that."""
+    names = [uv.name for uv in obj.data.uv_layers]
+    first = obj.copy()
+    first.data = obj.data.copy()
+    bpy.context.scene.collection.objects.link(first)
+    me = first.data
+    for name in names:
+        flat = [0.0] * (2 * len(me.loops))
+        me.uv_layers[name].data.foreach_get("uv", flat)
+        me.attributes.new(UNMERGED + name, "FLOAT_VECTOR", "CORNER").data.foreach_set(
+            "vector", [c for i in range(0, len(flat), 2) for c in (flat[i], flat[i + 1], 0.0)])
+    for i, modifier in enumerate(first.modifiers):
+        if i > last:
+            modifier.show_viewport = False
+    mid = bpy.data.meshes.new_from_object(first.evaluated_get(deps()), preserve_all_data_layers=True,
+                                          depsgraph=deps())
+    copied = first.data
+    bpy.data.objects.remove(first)
+    bpy.data.meshes.remove(copied)
+    for name in names:
+        merge_uvs(mid, name, UNMERGED + name)
+    second = obj.copy()
+    second.data = mid
+    for modifier in list(second.modifiers)[:last + 1]:
+        second.modifiers.remove(modifier)
+    bpy.context.scene.collection.objects.link(second)
+    me = bpy.data.meshes.new_from_object(second.evaluated_get(deps()), preserve_all_data_layers=True,
+                                         depsgraph=deps())
+    bpy.data.objects.remove(second)
+    bpy.data.meshes.remove(mid)
+    return me
+
+
+def merge_uvs(me, name, copy):
+    """Set UV map `name` from the attribute `copy` and drop the copy: each
+    group of corners of one vertex that the map gives one UV (as the bevel
+    merged them, a float's last bit apart from run to run but one value
+    within a run) gets the mean of their copies, summed in corner order; a
+    corner alone, its own copy."""
+    layer = me.uv_layers[name]
+    merged = [0.0] * (2 * len(me.loops))
+    layer.data.foreach_get("uv", merged)
+    attr = me.attributes[copy]
+    flat = [0.0] * (3 * len(me.loops))
+    attr.data.foreach_get("vector", flat)
+    groups = {}
+    for li, loop in enumerate(me.loops):
+        groups.setdefault((loop.vertex_index, merged[2 * li], merged[2 * li + 1]), []).append(li)
+    for members in groups.values():
+        u = sum(flat[3 * li] for li in members) / len(members)
+        v = sum(flat[3 * li + 1] for li in members) / len(members)
+        for li in members:
+            merged[2 * li], merged[2 * li + 1] = u, v
+    me.attributes.remove(attr)
+    me.uv_layers[name].data.foreach_set("uv", merged)
 
 
 def join(target, others, from_origin=False):

@@ -309,7 +309,10 @@ def main():
         # a print the author lays on the lens's slot.
         out.append(entry("insert_" + colour, "An insert's %s lens: its top, looked through." % colour, [
             ("uv", '"Model"'), ("albedo", rgba(lin, 0.08)), ("backlight", "(r: 1.00, g: 1.00, b: 1.00)"),
-            ("backlight_scatter", "0.1"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"),
+            # Its lamp's light through a print on it, in the print's colour:
+            # a white legend lit, a black one not (the author, on a bench of
+            # printed inserts, 2026-12-17).
+            ("backlight_scatter", "1.5"), ("backlight_sharpness", "0.0"), ("metallic", "0.0"),
             # A print laid on it hides the moulding's light where it is whole
             # (author: prints read better so; Neopin's opaque_parts).
             ("roughness", "0.05"), ("transparency", '"Blend"'), ("opaque_parts", "true"), ("glass", "true"),

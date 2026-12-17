@@ -55,7 +55,7 @@ A build is the same bytes every time: `--steady` builds the chosen parts a
 second time, into `build/<profile>-again`, and fails naming every model that
 came out otherwise. Left to itself Blender is not the same twice: why, and
 what is done about it, is said at `bevelled` in `tools/blender/convert.py`
-and at its call in `tools/convert.py`.
+and at the Blender call in `tools/convert.py`.
 
 Materials are not converted: `library/vpp/materials.ron` is written by
 `python tools/gen-materials.py` from a palette of upstream's own numbers,

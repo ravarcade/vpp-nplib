@@ -67,6 +67,9 @@ def main():
             f.write(to_toml({"profile": parts["profile"], "part": chosen}))
 
     blender(chosen, listed, a.profile, build, report)
+    wrong = misshapen(report, {p["name"]: p for p in chosen})
+    if wrong:
+        sys.exit("the budget broke them (nothing written to the library):\n  " + "\n  ".join(wrong))
 
     cook = cook_mesh()
     library = os.path.join(ROOT, "library", profile["library"])
@@ -127,6 +130,36 @@ def blender(chosen, listed, profile, build, report):
         if run.returncode != 0 or not any(l.startswith("VPP") for l in said):
             sys.stderr.write(run.stdout[-3000:] + run.stderr[-3000:])
             sys.exit("%s: Blender failed" % blend)
+
+
+#: How far, mm, the budget's decimate may move any point of a model (from
+#: before it to after it, or back) unless the part allows more (`departs_mm`).
+#: Over every part in both builds the most, but one, is 1.5 mm, a ridge's
+#: rounded end gone sharp; a round target's plate collapsed to a triangle
+#: moved 7.9.
+DEPARTS_MM = 2.0
+
+
+def misshapen(report, parts):
+    """What the budget broke, a line each: a part the collapse could not bring
+    down to its limit (it goes on collapsing what it still can, flat faces
+    first, and eats their outlines), and a role it moved farther than allowed
+    or left nothing of."""
+    wrong = []
+    with open(report, encoding="utf-8") as f:
+        rows = [json.loads(line) for line in f]
+    for row in rows:
+        name = row["name"]
+        if row["tris"] > row["limit"]:
+            wrong.append("%s: %d triangles, over its limit of %d: the collapse goes no lower"
+                         % (name, row["tris"], row["limit"]))
+        allowed = float(parts[name].get("departs_mm", DEPARTS_MM))
+        for role, far in row.get("departs_mm", {}).items():
+            if far is None:
+                wrong.append("%s: %s has no face left" % (name, role))
+            elif far > allowed:
+                wrong.append("%s: %s moved %.2f mm, over %.2f" % (name, role, far, allowed))
+    return wrong
 
 
 def steady(chosen, listed, profile, rows, assets, cook):

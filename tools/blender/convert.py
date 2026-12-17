@@ -426,6 +426,47 @@ def outward(obj):
     return len(flip)
 
 
+def departure(obj):
+    """How far the budget's decimate moved the model, mm, by role: the
+    farthest a point of the mesh before it lies from the same role's faces
+    after it (an outline eaten away) or one after from those before (a corner
+    pushed out), each triangle's corners and middle asked: in triangles, as
+    the export writes them, since the middle of a face with a hole in it lies
+    in the hole. A role the collapse left no face of is None."""
+    def by_role(me):
+        coords = [v.co.copy() for v in me.vertices]
+        me.calc_loop_triangles()
+        faces = {}
+        for tri in me.loop_triangles:
+            faces.setdefault(me.polygons[tri.polygon_index].material_index, []).append(list(tri.vertices))
+        return coords, faces
+
+    def farthest(coords, polys, tree):
+        far = 0.0
+        for poly in polys:
+            pts = [coords[i] for i in poly]
+            for p in pts + [sum(pts, Vector()) / len(pts)]:
+                far = max(far, (tree.find_nearest(p)[0] - p).length)
+        return far
+
+    before_coords, before = by_role(obj.data)
+    ev = obj.evaluated_get(deps())
+    me = ev.to_mesh()
+    after_coords, after = by_role(me)
+    ev.to_mesh_clear()
+    names = [s.material.name if s.material else "" for s in obj.material_slots]
+    out = {}
+    for index, polys in sorted(before.items()):
+        role = names[index] if index < len(names) else str(index)
+        if index not in after:
+            out[role] = None
+            continue
+        far = max(farthest(before_coords, polys, BVHTree.FromPolygons(after_coords, after[index])),
+                  farthest(after_coords, after[index], BVHTree.FromPolygons(before_coords, polys)))
+        out[role] = round(far * 1000.0, 3)
+    return out
+
+
 def blend_order(obj):
     """Order the triangles for a see-through part, which Neopin composites in
     triangle order within one model: what lies inside first — a face looking
@@ -693,6 +734,7 @@ def convert(part):
         while triangles(obj) > limit and mod.ratio > 0.01:
             mod.ratio *= 0.97
     after = triangles(obj)
+    departs = departure(obj) if obj.modifiers else {}
     if "smooth_deg" in part:
         # Smooth between faces meeting flatter than this, sharp beyond it:
         # upstream draws its hardware flat and smooths it with a normal map
@@ -722,6 +764,8 @@ def convert(part):
         "object": part["object"],
         "tris_before": before,
         "tris": after,
+        "limit": limit,
+        **({"departs_mm": departs} if departs else {}),
         "size_mm": [round((hi[i] - lo[i]) * 1000.0, 1) for i in range(3)],
         "lo_mm": [round(lo[i] * 1000.0, 1) for i in range(3)],
         "hi_mm": [round(hi[i] * 1000.0, 1) for i in range(3)],

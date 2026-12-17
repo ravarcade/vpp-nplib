@@ -47,6 +47,8 @@
 #             origin: each placed in the object's frame where it stands there
 #   also      other objects of the .blend joined into it, each where it stands
 #   tris      a budget of its own, below the profile's
+#   departs_mm  how far the budget may move it, mm, where more than the
+#             converter's own allowance is seen to do no harm; say where
 #   subsurf   the level a subdivided part is taken at, not its render's: one
 #             the budget would decimate from many times over
 #   mirror_x  true: the other hand, mirrored across the part's own axis
@@ -987,6 +989,9 @@ origin = "axis"
 join_from_origin = true
 turn_deg = 180
 offset_mm = [0.05, 4.65, 0.0]
+# Lite's 1000 move it 4.1 mm; every point moved over a millimetre lies
+# below the playfield.
+departs_mm = 4.5
 kind = "Kicker"
 slots = { "Metal - Aluminium Polished" = "hood", "Metal - Steel" = "hood", "Metal - Zinc with AO dirt" = "hood", "Plastic - White Translucent" = "cup" }
 # The hood's back in two pieces along its curve, and its lip.

@@ -465,6 +465,28 @@ def mend_normals(obj):
     return mended
 
 
+def keep_whole(obj, mod, roles):
+    """Leave what `roles` wear above the origin out of the budget's collapse,
+    so the rest is cut instead: for a part set into the playfield, the little
+    of it that shows above it. A collapse weighs a shape by how far it moves,
+    and a bulb's rim tops out in a ring 0.2 mm wide that moves no farther than
+    that when it goes, though it is the edge that catches the light; with it
+    gone, what was left of the rim showed in teeth."""
+    names = [s.material.name if s.material else "" for s in obj.material_slots]
+    missing = set(roles) - set(names)
+    if missing:
+        sys.exit("%s: keep_above %s are none of its roles %s" % (obj.name, sorted(missing), names))
+    me = obj.data
+    kept = {i for p in me.polygons if names[p.material_index] in roles
+            and min(me.vertices[i].co.z for i in p.vertices) > -0.0005 for i in p.vertices}
+    group = obj.vertex_groups.new(name="vpp kept")
+    group.add(sorted(kept), 1.0, "REPLACE")
+    # Inverted, a vertex of weight one is never collapsed; a lighter weight
+    # was tried, and spared nothing.
+    mod.vertex_group = group.name
+    mod.invert_vertex_group = True
+
+
 def face_normals(obj, cut_from):
     """Shade the decimated `obj` by its own faces, `cut_from` being the mesh
     it was cut from: each corner's normal weighted by the area of the faces
@@ -491,6 +513,19 @@ def face_normals(obj, cut_from):
     bm = bmesh.new()
     bm.from_mesh(me)
     bm.normal_update()
+    # A face the collapse turned over: `cut_from` has a surface within 0.3 mm
+    # of its middle facing the other way and none facing its way. Drawn from
+    # its back, a fold in a narrow strip (a bulb's rim) showed the inside, in
+    # teeth. Turned back; the other side of a thin sheet faces its own way.
+    turned = []
+    for face in bm.faces:
+        near = tree.find_nearest_range(face.calc_center_median(), 0.0003)
+        if near and not any(n.dot(face.normal) > 0.5 for _, n, _, _ in near) \
+                and any(n.dot(face.normal) < -0.5 for _, n, _, _ in near):
+            turned.append(face)
+    if turned:
+        bmesh.ops.reverse_faces(bm, faces=turned)
+        bm.normal_update()
     bm.faces.index_update()
     flat = {}
 
@@ -519,6 +554,7 @@ def face_normals(obj, cut_from):
     mod.mode = "FACE_AREA"
     mod.keep_sharp = True
     bake(obj)
+    return len(turned)
 
 
 def departure(obj):
@@ -824,6 +860,8 @@ def convert(part):
     if before > limit:
         mod = obj.modifiers.new("vpp budget", "DECIMATE")
         mod.decimate_type = "COLLAPSE"
+        if part.get("keep_above"):
+            keep_whole(obj, mod, part["keep_above"])
         mod.use_collapse_triangulate = True
         mod.ratio = limit / before
         # Collapse lands near the ratio, not on it: step down until it fits.
@@ -831,9 +869,10 @@ def convert(part):
             mod.ratio *= 0.97
     after = triangles(obj)
     departs = departure(obj) if obj.modifiers else {}
+    folds = 0
     if obj.modifiers:
         cut_from = obj.data.copy()
-        face_normals(obj, cut_from)
+        folds = face_normals(obj, cut_from)
         bpy.data.meshes.remove(cut_from)
     if "smooth_deg" in part:
         # Smooth between faces meeting flatter than this, sharp beyond it:
@@ -872,6 +911,7 @@ def convert(part):
         **({"outline_mm": lens} if lens else {}),
         **({"floor_mm": round(floor * 1000.0, 2)} if floor is not None else {}),
         **({"turned_outward": turned} if turned else {}),
+        **({"folds_turned_back": folds} if folds else {}),
         **({"normals_mended": mended} if mended else {}),
     }
 

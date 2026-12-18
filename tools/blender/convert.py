@@ -16,7 +16,8 @@ taken from this file it works on a copy, so the upstream file is never changed
    `turn_deg` turns it about the vertical first.
 3. **Its budget.** Over the smallest of the profile's triangle count, its
    kind's in that profile and its own, a collapse decimation brings it down
-   to it, applied as the render applies modifiers.
+   to it, applied as the render applies modifiers. A corner the collapse
+   leaves without a normal (a fold: faces that cancel) takes its face's.
 4. **Export.** Neopin's own `asset-gen/blender/export.py` writes it: authoring
    axes, millimetres, the model's unwrap, one file per material it wears.
 
@@ -426,6 +427,44 @@ def outward(obj):
     return len(flip)
 
 
+def bake(obj):
+    """Apply the object's modifiers (the budget's decimate) into its mesh, as
+    the render applies them; nothing to do without any."""
+    if not obj.modifiers:
+        return
+    dg = bpy.context.evaluated_depsgraph_get()
+    baked = bpy.data.meshes.new_from_object(obj.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+    obj.modifiers.clear()
+    old, obj.data = obj.data, baked
+    bpy.data.meshes.remove(old)
+
+
+def mend_normals(obj):
+    """Give a corner whose normal comes out zero its own face's normal, and
+    say how many did. A collapse folds a thin piece flat onto itself, two
+    faces back to back or a fin turned over, and a smooth corner there
+    averages normals that cancel: a zero the renderer normalises into NaN,
+    which its glow spreads over the whole picture. Every other corner keeps
+    the normal it had, and a model without such a corner is not touched."""
+    ev = obj.evaluated_get(deps())
+    me = ev.to_mesh()
+    flat = any(c.vector.length < 1e-6 for c in me.corner_normals)
+    ev.to_mesh_clear()
+    if not flat:
+        return 0
+    bake(obj)
+    me = obj.data
+    normals = [c.vector.copy() for c in me.corner_normals]
+    mended = 0
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            if normals[li].length < 1e-6:
+                normals[li] = poly.normal.copy()
+                mended += 1
+    me.normals_split_custom_set([tuple(n) for n in normals])
+    return mended
+
+
 def departure(obj):
     """How far the budget's decimate moved the model, mm, by role: the
     farthest a point of the mesh before it lies from the same role's faces
@@ -480,11 +519,8 @@ def blend_order(obj):
 
     The modifiers (the budget's decimate) are applied first: the order is the
     final mesh's."""
-    dg = bpy.context.evaluated_depsgraph_get()
-    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
-    obj.modifiers.clear()
-    old, obj.data = obj.data, mesh
-    bpy.data.meshes.remove(old)
+    bake(obj)
+    mesh = obj.data
     bm = bmesh.new()
     bm.from_mesh(mesh)
     bm.normal_update()
@@ -743,13 +779,7 @@ def convert(part):
         # Smooth between faces meeting flatter than this, sharp beyond it:
         # upstream draws its hardware flat and smooths it with a normal map
         # this library does not take.
-        if obj.modifiers:
-            dg = bpy.context.evaluated_depsgraph_get()
-            baked = bpy.data.meshes.new_from_object(obj.evaluated_get(dg), preserve_all_data_layers=True,
-                                                    depsgraph=dg)
-            obj.modifiers.clear()
-            old, obj.data = obj.data, baked
-            bpy.data.meshes.remove(old)
+        bake(obj)
         if obj.data.has_custom_normals:
             bpy.context.view_layer.objects.active = obj
             bpy.ops.mesh.customdata_custom_splitnormals_clear()
@@ -757,6 +787,8 @@ def convert(part):
         obj.data.set_sharp_from_angle(angle=math.radians(part["smooth_deg"]))
     if part.get("blend_order", False):
         blend_order(obj)
+    # Last, on the mesh as it is exported: what came before may fold it.
+    mended = mend_normals(obj)
 
     # The build directory starts empty each run (convert.ps1), so what is new
     # after the export is exactly what this part wrote.
@@ -780,6 +812,7 @@ def convert(part):
         **({"outline_mm": lens} if lens else {}),
         **({"floor_mm": round(floor * 1000.0, 2)} if floor is not None else {}),
         **({"turned_outward": turned} if turned else {}),
+        **({"normals_mended": mended} if mended else {}),
     }
 
 

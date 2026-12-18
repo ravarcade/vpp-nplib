@@ -16,8 +16,10 @@ that run on load.
 
 import argparse
 import json
+import math
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tomllib
@@ -86,10 +88,14 @@ def main():
             done = subprocess.run([cook, os.path.join(build, ron), out], capture_output=True, text=True)
             if done.returncode != 0:
                 sys.exit("%s: %s" % (ron, done.stderr.strip()))
+            wrong = unsound(out)
+            if wrong:
+                sys.exit("%s: %s" % (os.path.relpath(out, ROOT), wrong))
             row.setdefault("cooked", []).append(done.stdout.strip().split(" — ")[-1])
         cut = "" if row["tris"] == row["tris_before"] else " (from %d)" % row["tris_before"]
-        print("%-24s %6d tris%s  %s mm" % (row["name"], row["tris"], cut,
-                                         "x".join("%g" % v for v in row["size_mm"])))
+        mended = " (%d normals mended)" % row["normals_mended"] if "normals_mended" in row else ""
+        print("%-24s %6d tris%s  %s mm%s" % (row["name"], row["tris"], cut,
+                                           "x".join("%g" % v for v in row["size_mm"]), mended))
         for ron, cooked in zip(row["files"], row["cooked"]):
             print("    %-36s %s" % (os.path.splitext(ron)[0], cooked))
     with open(report, "w", encoding="utf-8") as f:
@@ -197,6 +203,37 @@ def steady(chosen, listed, profile, rows, assets, cook):
 MAIN = "vpp"
 #: What a second build takes from the main one unchanged.
 SHARED = ("LICENSE.md", "CREDITS.md", "materials.ron", "kits.ron", "physics.ron", "lights.ron")
+
+
+#: The per-vertex blocks of a cooked model (Neopin's docs/notes/mesh-container.md),
+#: by tag: floats per vertex, and whether each is a direction that must not be
+#: zero.
+BLOCKS = {b"POSI": (3, False), b"NORM": (3, True), b"TANG": (4, True), b"UVSF": (2, False), b"UVMD": (2, False)}
+
+
+def unsound(path):
+    """What is wrong with a cooked model, or "" when nothing is: a float that
+    is not finite, or a normal or tangent of no length. Either is NaN in the
+    renderer, which its glow spreads over the whole picture."""
+    with open(path, "rb") as f:
+        data = f.read()
+    vertices = struct.unpack_from("<I", data, 8)[0]
+    at, wrong = 16, []
+    while at + 8 <= len(data):
+        tag, size = data[at:at + 4], struct.unpack_from("<I", data, at + 4)[0]
+        body, at = data[at + 8:at + 8 + size], at + 8 + size
+        if tag not in BLOCKS:
+            continue
+        width, direction = BLOCKS[tag]
+        values = struct.unpack("<%df" % (len(body) // 4), body)
+        bad = sum(not math.isfinite(v) for v in values)
+        if bad:
+            wrong.append("%d %s values not finite" % (bad, tag.decode()))
+        if direction:
+            flat = sum(sum(c * c for c in values[i:i + 3]) < 1e-12 for i in range(0, len(values), width))
+            if flat:
+                wrong.append("%d of %d %s of no length" % (flat, vertices, tag.decode()))
+    return "; ".join(wrong)
 
 
 def keep_outlines(report, path):

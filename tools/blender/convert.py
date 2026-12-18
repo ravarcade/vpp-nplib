@@ -465,6 +465,62 @@ def mend_normals(obj):
     return mended
 
 
+def face_normals(obj, cut_from):
+    """Shade the decimated `obj` by its own faces, `cut_from` being the mesh
+    it was cut from: each corner's normal weighted by the area of the faces
+    round it, and sharp at an edge whose faces meet at over 30 degrees (the
+    least a bevel takes by Blender's default) of which one at least is flat in
+    `cut_from`.
+
+    Upstream draws such an edge as a bevel, a strip of narrow faces turning
+    from one side to the other; the collapse takes the strip down to one
+    corner whose normal is the average of both sides, and a large flat face
+    reaching that corner shades as if it bulged: a polished face reflecting in
+    waves. A face is flat where `cut_from` under it, at its middle and halfway
+    to each of its corners, faces within 10 degrees one way. A round surface
+    the collapse cut into a few wide faces turns under each of them, and stays
+    smooth across them."""
+    bake(obj)
+    if obj.data.has_custom_normals:
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    cut_from.calc_loop_triangles()
+    tree = BVHTree.FromPolygons([v.co.copy() for v in cut_from.vertices],
+                                [list(t.vertices) for t in cut_from.loop_triangles])
+    me = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.normal_update()
+    bm.faces.index_update()
+    flat = {}
+
+    def is_flat(face):
+        if face.index not in flat:
+            middle = face.calc_center_median()
+            seen = []
+            for at in [middle] + [(middle + v.co) / 2.0 for v in face.verts]:
+                hit = tree.find_nearest(at)
+                if hit[0] is not None and hit[1].dot(face.normal) > 0.0:
+                    seen.append(hit[1])
+            flat[face.index] = len(seen) > 1 and all(n.angle(seen[0], 0.0) < math.radians(10.0) for n in seen)
+        return flat[face.index]
+
+    for edge in bm.edges:
+        if len(edge.link_faces) != 2:
+            continue
+        f, g = edge.link_faces
+        if f.normal.angle(g.normal, 0.0) > math.radians(30.0) and (is_flat(f) or is_flat(g)):
+            edge.smooth = False
+    for face in bm.faces:
+        face.smooth = True
+    bm.to_mesh(me)
+    bm.free()
+    mod = obj.modifiers.new("vpp normals", "WEIGHTED_NORMAL")
+    mod.mode = "FACE_AREA"
+    mod.keep_sharp = True
+    bake(obj)
+
+
 def departure(obj):
     """How far the budget's decimate moved the model, mm, by role: the
     farthest a point of the mesh before it lies from the same role's faces
@@ -775,6 +831,10 @@ def convert(part):
             mod.ratio *= 0.97
     after = triangles(obj)
     departs = departure(obj) if obj.modifiers else {}
+    if obj.modifiers:
+        cut_from = obj.data.copy()
+        face_normals(obj, cut_from)
+        bpy.data.meshes.remove(cut_from)
     if "smooth_deg" in part:
         # Smooth between faces meeting flatter than this, sharp beyond it:
         # upstream draws its hardware flat and smooths it with a normal map

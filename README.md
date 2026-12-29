@@ -15,9 +15,13 @@ tables/samples/ its worn materials at several normal strengths (tools/gen-sample
 tables/samples_brushed/ upstream's brushed metal maps tried on its metals (tools/gen-brushed.py)
 tables/fittings/ its rails, ramp flaps, wooden guides, trough, on a board (tools/gen-board.py)
 tables/bats/   the bats the flippers table has no room for, on a board
+docs/          the library on a table of your own; the demo, and what to look at
 tools/         the converter and helpers
 upstream/      the source .blend files (not committed: tools/fetch-upstream.ps1)
 ```
+
+- [docs/using.md](docs/using.md): the library on a table of your own, and all its parts
+- [docs/testing.md](docs/testing.md): the demo in the Player, and what to look at
 
 ## Running
 
@@ -101,13 +105,27 @@ which lite does not lower, are what a weak machine will feel first.
 
 ## Packing
 
-`python tools/pack.py` writes both builds as packages, `vpp.nplib` and
-`vpp_lite.nplib`, into `build/dist/<version>/`, after checking that the lite
-build holds the same documents, models and pictures as the full one. Each is
-named after its library, as a host looks one up: drop it into a library folder
-as it is, or put it there with `np install`.
+`python tools/pack.py` writes into `build/dist/<version>/`:
+
+- both builds as packages, `vpp.nplib` and `vpp_lite.nplib`, after checking
+  that the lite build holds the same documents, models and pictures as the
+  full one. Each is named after its library, as a host looks one up: drop it
+  into a library folder as it is, or put it there with `np install`.
+- `neopin-vpp-demo-<version>.zip`, to unpack into a Neopin Player's folder:
+  both libraries, the tables but `samples` and `samples_brushed`, packed, the
+  terms of both, and both documents of `docs/`. Each table is checked in the
+  package, finding `vpp` there and nowhere else, and again on `vpp_lite`
+  renamed `vpp.nplib`, as `docs/testing.md` has a tester swap them.
+
+It builds Neopin's `np` in release first. `docs/testing.md` names the Player
+build the demo asks for: the Neopin checkout has to hold that build.
 
 ## Licence
 
-`library/vpp` is CC BY-SA 4.0, as the models it is made from are: see its
-`LICENSE.md` and `CREDITS.md`, which travel inside its package.
+See [LICENSE.md](LICENSE.md). In short:
+
+- `library/`, `tables/`, `docs/`: CC BY-SA 4.0, as the models the library is
+  made from are. The library's `LICENSE.md` and `CREDITS.md` travel inside its
+  package; `tables/LICENSE.md` says whose the tables are.
+- `tools/` and the tables' scripts: MIT or Apache 2.0, at your choice
+  (`LICENSE-MIT`, `LICENSE-APACHE`).
